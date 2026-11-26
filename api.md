@@ -2,7 +2,7 @@
 
 Version: `3.0.3`
 
-Total endpoints: **110**
+Total endpoints: **112**
 
 ---
 
@@ -14,14 +14,14 @@ Total endpoints: **110**
 - [Content](#content) (4 endpoints)
 - [Crypto Others](#crypto-others) (1 endpoints)
 - [Cryptocurrency](#cryptocurrency) (19 endpoints)
-- [Deprecated](#deprecated) (22 endpoints)
+- [Deprecated](#deprecated) (23 endpoints)
 - [Derivatives](#derivatives) (6 endpoints)
 - [Exchange](#exchange) (7 endpoints)
 - [Global Metrics](#global-metrics) (6 endpoints)
 - [Holder](#holder) (5 endpoints)
 - [OHLCV](#ohlcv) (2 endpoints)
 - [Platform](#platform) (2 endpoints)
-- [Real World Assets](#real-world-assets) (7 endpoints)
+- [Real World Assets](#real-world-assets) (8 endpoints)
 - [Token](#token) (16 endpoints)
 - [Tools](#tools) (4 endpoints)
 
@@ -491,30 +491,6 @@ Function: `getV2CryptocurrencyMarketpairsLatest`
 
 ---
 
-### `GET` /v2/cryptocurrency/ohlcv/historical
-
-**OHLCV Historical**
-
-Function: `getV2CryptocurrencyOhlcvHistorical`
-
-**Query parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `id` | string | No | One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: "1,1027" |
-| `slug` | string | No | Alternatively pass a comma-separated list of cryptocurrency slugs. Example: "bit |
-| `symbol` | string | No | Alternatively pass one or more comma-separated cryptocurrency symbols. Example:  |
-| `time_period` | string | No | Time period to return OHLCV data for. The default is "daily". If hourly, the ope |
-| `time_start` | string | No | Timestamp (Unix or ISO 8601) to start returning OHLCV time periods for. Only the |
-| `time_end` | string | No | Timestamp (Unix or ISO 8601) to stop returning OHLCV time periods for (inclusive |
-| `count` | number | No | Optionally limit the number of time periods to return results for. The default i |
-| `interval` | string | No | Optionally adjust the interval that "time_period" is sampled. For example with i |
-| `convert` | string | No | By default market quotes are returned in USD. Optionally calculate market quotes |
-| `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This o |
-| `skip_invalid` | boolean | No | Pass `true` to relax request validation rules. When requesting records on multip |
-
----
-
 ### `GET` /v2/cryptocurrency/ohlcv/latest
 
 **OHLCV Latest**
@@ -650,6 +626,26 @@ Function: `getV3CryptocurrencyQuotesLatest`
 | `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. |
 | `aux` | string | No | Optionally specify a comma-separated list of supplemental data fields to return. |
 | `skip_invalid` | string | No | Pass true to relax request validation rules. When requesting records on multiple |
+
+---
+
+### `GET` /v5/cryptocurrency/ohlcv/historical
+
+**OHLCV Historical**
+
+Function: `getV5CryptocurrencyOhlcvHistorical`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `id` | string | No | One CoinMarketCap cryptocurrency ID. Example: `1`. Send either `id` or `slug`. |
+| `slug` | string | No | Alternatively, one cryptocurrency slug. Example: `bitcoin`. Send either `id` or  |
+| `interval` | string | Yes | Candle period. `15m`, `1h` and `4h` start on UTC quarter-hours, hours and 4-hour |
+| `time_start` | string | No | Start of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to |
+| `time_end` | string | No | End of the window, inclusive, as a Unix timestamp or ISO 8601. When you also sen |
+| `count` | integer | No | Number of candle periods to return, from 1 to 10000. Defaults to 10 unless you s |
+| `convert_id` | string | No | One CoinMarketCap currency ID to return prices, volume and market cap in. Exampl |
 
 ---
 
@@ -933,6 +929,30 @@ Function: `getV1ToolsPriceconversion`
 | `time` | string | No | Optional timestamp (Unix or ISO 8601) to reference historical pricing during con |
 | `convert` | string | No | Pass up to 120 comma-separated fiat or cryptocurrency symbols to convert the sou |
 | `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This o |
+
+---
+
+### `GET` /v2/cryptocurrency/ohlcv/historical
+
+**OHLCV Historical v2 (deprecated)**
+
+Function: `getV2CryptocurrencyOhlcvHistorical`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `id` | string | No | One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: "1,1027" |
+| `slug` | string | No | Alternatively pass a comma-separated list of cryptocurrency slugs. Example: "bit |
+| `symbol` | string | No | Alternatively pass one or more comma-separated cryptocurrency symbols. Example:  |
+| `time_period` | string | No | Time period to return OHLCV data for. The default is "daily". If hourly, the ope |
+| `time_start` | string | No | Timestamp (Unix or ISO 8601) to start returning OHLCV time periods for. Only the |
+| `time_end` | string | No | Timestamp (Unix or ISO 8601) to stop returning OHLCV time periods for (inclusive |
+| `count` | number | No | Optionally limit the number of time periods to return results for. The default i |
+| `interval` | string | No | Optionally adjust the interval that "time_period" is sampled. For example with i |
+| `convert` | string | No | By default market quotes are returned in USD. Optionally calculate market quotes |
+| `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This o |
+| `skip_invalid` | boolean | No | Pass `true` to relax request validation rules. When requesting records on multip |
 
 ---
 
@@ -1716,6 +1736,29 @@ Function: `getV5RealWorldAssetsMarketPairsList`
 | `limit` | integer | No | Optionally specify the number of results to return. Use this parameter and the " |
 | `convert` | string | No | Optionally calculate market quotes in up to 120 currencies at once by passing a  |
 | `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This o |
+
+---
+
+### `GET` /v5/real-world-assets/quotes/historical
+
+**Quotes Historical**
+
+Function: `getV5RealWorldAssetsQuotesHistorical`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `rwa_id` | string | No | One or more comma-separated RWA asset IDs. Example: `1,2`. Only one identifier t |
+| `rwa_slug` | string | No | Alternatively pass RWA asset slugs. Example: `nvidia,gold`. |
+| `symbol` | string | No | Alternatively pass RWA asset symbols / tickers. Example: `NVDA,GOLD`. |
+| `time_start` | string | No | Start of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to |
+| `time_end` | string | No | End of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to t |
+| `count` | integer | No | Number of interval periods to return, from 1 to 10000. Defaults to 10 unless you |
+| `interval` | string | No | Interval between data points. Calendar intervals (`hourly`, `daily`, `weekly`, ` |
+| `convert` | string | No | Calculate the tokenized values in up to 3 fiat or cryptocurrency currencies, as  |
+| `convert_id` | string | No | Calculate the tokenized values by CoinMarketCap ID instead of symbol, up to 3 ID |
+| `skip_invalid` | string | No | Pass `true` to relax request validation rules. When requesting records on multip |
 
 ---
 

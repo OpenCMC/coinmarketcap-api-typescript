@@ -6,6 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The TypeScript and Python SDKs share one version number (see Versioning in the README).
 
+## [6.0.0] - 2026-11-20
+
+Rebuilt from the OpenAPI spec published at
+https://coinmarketcap.com/api/documentation/openapi.json (spec version `3.0.3`,
+sha256 `177fcc41…32ae`).
+
+### Added
+
+- `cryptocurrency.ohlcvHistorical` now calls `GET /v5/cryptocurrency/ohlcv/historical`
+  (see Changed). Each candle is a row of 10 values: open, high, low, close, volume,
+  market cap, then the open, high, low and close times.
+- `realWorldAssets.quotesHistorical`: `GET /v5/real-world-assets/quotes/historical`,
+  historical quotes for tokenized real-world assets.
+- `Status` has `category` and `error_detail`, which some v5 endpoints return with an error.
+
+### Changed (breaking)
+
+- `cryptocurrency.ohlcvHistorical` calls v5 instead of the deprecated v2 endpoint. It takes
+  `id` or `slug`, a required `interval` (`15m`, `1h`, `4h`, `1d`, `1w`, `1M`), `time_start`,
+  `time_end`, `count` and `convert_id`; v5 rejects `symbol`, `convert`, `time_period` and
+  `skip_invalid` with a `400`. The response type is `CryptocurrencyOhlcvHistoricalV5ResponseModel`.
+  To keep calling v2, use `deprecated.getV2CryptocurrencyOhlcvHistorical`.
+- RWA market pairs: `market_pair_quotes` is `market_pair_quote`, the name the API returns.
+- Each value in the `data` map is one object, or an array of objects when you request by
+  `symbol` and several assets match. This changes `cryptocurrency.quotesHistorical` (v3),
+  `deprecated.cryptocurrencyQuotesHistorical` (v1), `deprecated.getV2CryptocurrencyQuotesHistorical`,
+  `deprecated.cryptocurrencyOhlcvHistorical` (v1) and `deprecated.getV2CryptocurrencyOhlcvHistorical`.
+- `Quote.price`, `Quote.market_cap` and `cmc_rank` on v3 quotes can be `null`.
+- `Status.error_code` is `number | string`: v5 endpoints send it as a string.
+
 ## [5.0.1] - 2026-10-30
 
 Rebuilt from the OpenAPI spec published at

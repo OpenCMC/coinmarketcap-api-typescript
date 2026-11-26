@@ -1,6 +1,6 @@
 {
   "name": "@coinmarketcap/sdk",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "Official CoinMarketCap Pro API TypeScript/JavaScript SDK",
   "author": "CoinMarketCap <api@coinmarketcap.com>",
   "license": "MIT",

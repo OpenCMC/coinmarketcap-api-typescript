@@ -102,6 +102,7 @@ import {
   getV5CmcAiCoinsMap,
   getV5CmcAiLatest,
   getV5CryptocurrencyDerivativesMarketPairsListLatest,
+  getV5CryptocurrencyOhlcvHistorical,
   getV5DerivativesLiquidationsCryptocurrencyListLatest,
   getV5DerivativesLiquidationsExchangeListLatest,
   getV5DerivativesLiquidationsQuotesLatest,
@@ -113,6 +114,7 @@ import {
   getV5RealWorldAssetsIssuersList,
   getV5RealWorldAssetsMap,
   getV5RealWorldAssetsMarketPairsList,
+  getV5RealWorldAssetsQuotesHistorical,
   getV5RealWorldAssetsQuotesLatest,
   queryTokenLiquidity,
   search,
@@ -191,8 +193,8 @@ export function createNamespaces(client: Client) {
       quotesHistorical: ((opts: Omit<Parameters<typeof getV3CryptocurrencyQuotesHistorical>[0], 'client'>) => getV3CryptocurrencyQuotesHistorical({ ...opts, client })) as OmitClient<typeof getV3CryptocurrencyQuotesHistorical>,
       /** GET /v2/cryptocurrency/ohlcv/latest — OHLCV Latest */
       ohlcvLatest: ((opts: Omit<Parameters<typeof getV2CryptocurrencyOhlcvLatest>[0], 'client'>) => getV2CryptocurrencyOhlcvLatest({ ...opts, client })) as OmitClient<typeof getV2CryptocurrencyOhlcvLatest>,
-      /** GET /v2/cryptocurrency/ohlcv/historical — OHLCV Historical */
-      ohlcvHistorical: ((opts: Omit<Parameters<typeof getV2CryptocurrencyOhlcvHistorical>[0], 'client'>) => getV2CryptocurrencyOhlcvHistorical({ ...opts, client })) as OmitClient<typeof getV2CryptocurrencyOhlcvHistorical>,
+      /** GET /v5/cryptocurrency/ohlcv/historical — OHLCV Historical */
+      ohlcvHistorical: ((opts: Omit<Parameters<typeof getV5CryptocurrencyOhlcvHistorical>[0], 'client'>) => getV5CryptocurrencyOhlcvHistorical({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyOhlcvHistorical>,
       /** GET /v2/cryptocurrency/market-pairs/latest — Market Pairs Latest */
       marketpairsLatest: ((opts: Omit<Parameters<typeof getV2CryptocurrencyMarketpairsLatest>[0], 'client'>) => getV2CryptocurrencyMarketpairsLatest({ ...opts, client })) as OmitClient<typeof getV2CryptocurrencyMarketpairsLatest>,
       /** GET /v2/cryptocurrency/price-performance-stats/latest — Price Performance Stats */
@@ -232,6 +234,8 @@ export function createNamespaces(client: Client) {
       cryptocurrencyMarketpairsLatest: ((opts: Omit<Parameters<typeof getV1CryptocurrencyMarketpairsLatest>[0], 'client'>) => getV1CryptocurrencyMarketpairsLatest({ ...opts, client })) as OmitClient<typeof getV1CryptocurrencyMarketpairsLatest>,
       /** GET /v1/cryptocurrency/ohlcv/historical — OHLCV Historical v1 (deprecated) */
       cryptocurrencyOhlcvHistorical: ((opts: Omit<Parameters<typeof getV1CryptocurrencyOhlcvHistorical>[0], 'client'>) => getV1CryptocurrencyOhlcvHistorical({ ...opts, client })) as OmitClient<typeof getV1CryptocurrencyOhlcvHistorical>,
+      /** GET /v2/cryptocurrency/ohlcv/historical — OHLCV Historical v2 (deprecated) */
+      getV2CryptocurrencyOhlcvHistorical: ((opts: Omit<Parameters<typeof getV2CryptocurrencyOhlcvHistorical>[0], 'client'>) => getV2CryptocurrencyOhlcvHistorical({ ...opts, client })) as OmitClient<typeof getV2CryptocurrencyOhlcvHistorical>,
       /** GET /v1/cryptocurrency/ohlcv/latest — OHLCV Latest v1 (deprecated) */
       cryptocurrencyOhlcvLatest: ((opts: Omit<Parameters<typeof getV1CryptocurrencyOhlcvLatest>[0], 'client'>) => getV1CryptocurrencyOhlcvLatest({ ...opts, client })) as OmitClient<typeof getV1CryptocurrencyOhlcvLatest>,
       /** GET /v1/cryptocurrency/price-performance-stats/latest — Price Performance Stats v1 (deprecated) */
@@ -349,6 +353,8 @@ export function createNamespaces(client: Client) {
       marketPairsList: ((opts: Omit<Parameters<typeof getV5RealWorldAssetsMarketPairsList>[0], 'client'>) => getV5RealWorldAssetsMarketPairsList({ ...opts, client })) as OmitClient<typeof getV5RealWorldAssetsMarketPairsList>,
       /** GET /v5/real-world-assets/quotes/latest — Quotes Latest */
       quotesLatest: ((opts: Omit<Parameters<typeof getV5RealWorldAssetsQuotesLatest>[0], 'client'>) => getV5RealWorldAssetsQuotesLatest({ ...opts, client })) as OmitClient<typeof getV5RealWorldAssetsQuotesLatest>,
+      /** GET /v5/real-world-assets/quotes/historical — Quotes Historical */
+      quotesHistorical: ((opts: Omit<Parameters<typeof getV5RealWorldAssetsQuotesHistorical>[0], 'client'>) => getV5RealWorldAssetsQuotesHistorical({ ...opts, client })) as OmitClient<typeof getV5RealWorldAssetsQuotesHistorical>,
       /** GET /v5/real-world-assets/issuers/list — Issuers List */
       issuersList: ((opts: Omit<Parameters<typeof getV5RealWorldAssetsIssuersList>[0], 'client'>) => getV5RealWorldAssetsIssuersList({ ...opts, client })) as OmitClient<typeof getV5RealWorldAssetsIssuersList>,
       /** GET /v5/real-world-assets/issuers — Issuer */

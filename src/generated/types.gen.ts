@@ -706,7 +706,7 @@ export type RwaIdMapResultsObject = {
          */
         has_tokens?: boolean;
         /**
-         * ISO 8601 timestamp of the earliest historical data point available; `null` if none.
+         * ISO 8601 timestamp of the earliest price data CoinMarketCap holds for the underlying asset, for example 2009 for gold; `null` if none. The tokenized history in [/v5/real-world-assets/quotes/historical](/pro-api-reference/real-world-assets#quotes-historical-4) starts later, no earlier than January 1, 2020.
          */
         first_historical_data?: string | null;
         /**
@@ -1100,7 +1100,7 @@ export type RwaMarketPairsResultsObject = {
         /**
          * Quote side of the pair.
          */
-        market_pair_quotes?: {
+        market_pair_quote?: {
             /**
              * Underlying token's CoinMarketCap cryptocurrency ID.
              */
@@ -1336,6 +1336,79 @@ export type RwaQuotesLatestResponseModel = {
     status?: ApiStatusObject;
 };
 
+/**
+ * Results of your query returned as an object.
+ */
+export type RwaQuotesHistoricalResultsObject = {
+    /**
+     * One object per requested RWA asset, in the order requested.
+     */
+    rwa_assets?: Array<{
+        /**
+         * Asset display name.
+         */
+        name?: string;
+        /**
+         * Asset symbol / ticker.
+         */
+        symbol?: string;
+        /**
+         * URL-friendly lowercase slug.
+         */
+        slug?: string;
+        /**
+         * The time series: one entry per data point per convert currency, oldest first and grouped by currency in the order requested. Empty when the asset has no tokens or no data in the window.
+         */
+        quotes?: Array<{
+            /**
+             * Start of the interval period the data point belongs to (ISO 8601, UTC).
+             */
+            timestamp?: string;
+            /**
+             * CoinMarketCap ID of the convert currency (`2781` for USD).
+             */
+            convert_id?: number;
+            /**
+             * Symbol of the convert currency.
+             */
+            convert_symbol?: string;
+            /**
+             * Aggregate price across the underlying tokens, in the convert currency.
+             */
+            average_tokenized_price?: number;
+            /**
+             * Aggregate tokenized market cap, in the convert currency.
+             */
+            tokenized_market_cap?: number;
+            /**
+             * Aggregate trailing 24h tokenized volume, in the convert currency.
+             */
+            tokenized_volume_24h?: number;
+        }>;
+        /**
+         * RWA asset ID; the stable identifier to use across the RWA family.
+         */
+        rwa_id?: number;
+        /**
+         * Asset type. One of `stock`, `commodity`, `currency`, `government_security`, `etf`, `real_estate`.
+         */
+        asset_type?: 'stock' | 'commodity' | 'currency' | 'government_security' | 'etf' | 'real_estate';
+        /**
+         * Current RWA market-cap rank (1 = highest), not the rank at each data point. RWA-specific ranking, distinct from `cmc_rank`.
+         */
+        rwa_rank?: number;
+        /**
+         * `true` if at least one token exists for this asset; `false` if there are no tokenized assets, in which case `quotes` is empty.
+         */
+        has_tokens?: boolean;
+    }>;
+};
+
+export type RwaQuotesHistoricalResponseModel = {
+    data: RwaQuotesHistoricalResultsObject;
+    status?: ApiStatusObject;
+};
+
 export type AssetsArray = Array<Assets>;
 
 export type Assets = {
@@ -1363,9 +1436,9 @@ export type Status = {
      */
     timestamp: string;
     /**
-     * An internal error code for the current error. If a unique platform error code is not available the HTTP status code is returned.
+     * An internal error code for the current error. If a unique platform error code is not available the HTTP status code is returned. Some endpoints return this code as a string, for example `"4001"`.
      */
-    error_code: number;
+    error_code: number | string;
     /**
      * An error message to go along with the error code.
      */
@@ -1378,6 +1451,14 @@ export type Status = {
      * Number of API call credits required for this call. Always 0 for errors.
      */
     credit_count: number;
+    /**
+     * Error category on some v5 endpoints, for example `VALIDATION` for an invalid parameter or `AUTH` for a plan limit.
+     */
+    category?: string;
+    /**
+     * On some v5 endpoints, a more specific explanation of the error, such as the parameter that was rejected.
+     */
+    error_detail?: string | null;
 };
 
 export type Coin = {
@@ -4486,7 +4567,7 @@ export type CryptoQuoteV3Dto = {
     max_supply?: number | null;
     date_added?: string;
     num_market_pairs?: number;
-    cmc_rank?: number;
+    cmc_rank?: number | null;
     last_updated?: string;
     /**
      * TVL to market cap ratio
@@ -4540,7 +4621,7 @@ export type Quote = {
     /**
      * Current price in the specified currency
      */
-    price?: number;
+    price?: number | null;
     /**
      * 24-hour trading volume
      */
@@ -4604,7 +4685,7 @@ export type Quote = {
     /**
      * Current market capitalization
      */
-    market_cap?: number;
+    market_cap?: number | null;
     /**
      * Market cap dominance percentage
      */
@@ -6125,7 +6206,7 @@ export type CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedI
 };
 
 /**
- * Results of your query returned as an object map.
+ * One entry per cryptocurrency requested. Requests by `id`, `slug` or `address` are keyed by cryptocurrency ID, and requests by `symbol` are keyed by symbol.
  */
 export type CryptocurrencyInfoResultsMap = {
     [key: string]: CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint | Array<CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint>;
@@ -7572,7 +7653,7 @@ export type CryptocurrencyOhlcvHistoricalIntervalQuoteObject = {
 export type CryptocurrencyOhlcvHistoricalIntervalQuotesArray = Array<CryptocurrencyOhlcvHistoricalIntervalQuoteObject>;
 
 /**
- * Results of your query returned as an object.
+ * A cryptocurrency and its OHLCV quotes.
  */
 export type CryptocurrencyOhlcvHistoricalResultsObject = {
     /**
@@ -7592,13 +7673,56 @@ export type CryptocurrencyOhlcvHistoricalResultsObject = {
 
 export type CryptocurrencyOhlcvHistoricalResponseModel = {
     /**
-     * A single object when you request one cryptocurrency, and an object map keyed by cryptocurrency ID when you request several.
+     * The shape depends on the identifiers you send:
+     *
+     * - **One cryptocurrency** - one `id` or `slug` (or one `symbol` on v1) returns the cryptocurrency object itself.
+     * - **Object map** - several `id`, `slug` or `symbol` values return an object map keyed by the identifiers you sent (IDs, slugs or symbols).
+     * - **Symbol lookups (v2)** - every v2 `symbol` request returns an object map keyed by symbol, and each value is an array of all cryptocurrencies that share the symbol, even when you send one symbol.
      */
     data: {
-        [key: string]: CryptocurrencyOhlcvHistoricalResultsObject;
+        [key: string]: CryptocurrencyOhlcvHistoricalResultsObject | Array<CryptocurrencyOhlcvHistoricalResultsObject>;
     } | CryptocurrencyOhlcvHistoricalResultsObject;
     status?: ApiStatusObject;
 };
+
+export type CryptocurrencyOhlcvHistoricalV5ResponseModel = {
+    /**
+     * Candles, oldest first. Empty when the window has no data.
+     *
+     * Each candle is an array of 10 values. Read them by index:
+     *
+     * | Index | Value |
+     * |---|---|
+     * | 0 | Open price |
+     * | 1 | High price |
+     * | 2 | Low price |
+     * | 3 | Close price |
+     * | 4 | Volume |
+     * | 5 | Market cap |
+     * | 6 | Open time - start of the period (ISO 8601, UTC) |
+     * | 7 | High time - time of the high price |
+     * | 8 | Low time - time of the low price |
+     * | 9 | Close time - end of the period |
+     */
+    data: Array<CryptocurrencyOhlcvHistoricalV5Candle>;
+    status?: ApiStatusObject;
+};
+
+/**
+ * One candle: 10 values in a fixed order. Read them by position.
+ */
+export type CryptocurrencyOhlcvHistoricalV5Candle = [
+    number | null,
+    number | null,
+    number | null,
+    number | null,
+    number | null,
+    number | null,
+    string | null,
+    string | null,
+    string | null,
+    string | null
+];
 
 /**
  * A market quote in each currency conversion option.
@@ -7884,7 +8008,7 @@ export type CryptocurrencyQuotesHistoricalIntervalQuoteObject = {
 export type CryptocurrencyQuotesHistoricalIntervalQuotesArray = Array<CryptocurrencyQuotesHistoricalIntervalQuoteObject>;
 
 /**
- * A results object for each cryptocurrency requested. The map key being the id/symbol used in the request.
+ * A cryptocurrency and its historical quotes.
  */
 export type CryptocurrencyQuotesHistoricalResultObject = {
     /**
@@ -7911,15 +8035,19 @@ export type CryptocurrencyQuotesHistoricalResultObject = {
 };
 
 /**
- * Results of your query returned as an object map.
+ * One entry per identifier you sent, keyed by cryptocurrency ID or symbol.
  */
 export type CryptocurrencyQuotesHistoricalResultsMap = {
-    [key: string]: CryptocurrencyQuotesHistoricalResultObject;
+    [key: string]: CryptocurrencyQuotesHistoricalResultObject | Array<CryptocurrencyQuotesHistoricalResultObject>;
 };
 
 export type CryptocurrencyQuotesHistoricalResponseModel = {
     /**
-     * The v3 endpoint always returns an object map keyed by cryptocurrency ID. The v1 and v2 endpoints return a single object when you request one cryptocurrency, and an object map keyed by ID when you request several.
+     * The shape depends on the endpoint version and on the identifiers you send:
+     *
+     * - **One cryptocurrency (v1 and v2)** - one `id`, or one `symbol` on v1, returns the cryptocurrency object itself.
+     * - **Object map** - several `id` or `symbol` values on v1 and v2, and every v3 request, return an object map keyed by the identifiers you sent (IDs or symbols).
+     * - **Symbol lookups (v2 and v3)** - each map value is an array of all cryptocurrencies that share the symbol, even when you send one symbol.
      */
     data: CryptocurrencyQuotesHistoricalResultsMap | CryptocurrencyQuotesHistoricalResultObject;
     status?: ApiStatusObject;
@@ -8124,7 +8252,7 @@ export type CryptocurrencyQuotesLatestCryptocurrencyObject = {
 };
 
 /**
- * A map of cryptocurrency objects by ID, symbol, or slug (as used in query parameters).
+ * One entry per cryptocurrency requested. Requests by `id` or `slug` are keyed by cryptocurrency ID, and requests by `symbol` are keyed by symbol.
  */
 export type CryptocurrencyQuotesLatestCryptocurrencyResultsMap = {
     [key: string]: CryptocurrencyQuotesLatestCryptocurrencyObject | Array<CryptocurrencyQuotesLatestCryptocurrencyObject>;
@@ -8623,7 +8751,7 @@ export type ExchangeHistoricalQuotesNtervalQuoteObject = {
 export type ExchangeHistoricalQuotesIntervalQuotesArray = Array<ExchangeHistoricalQuotesNtervalQuoteObject>;
 
 /**
- * An exchange object for each exchange requested. The map key being the id/slug used in the request.
+ * An exchange and its historical quotes.
  */
 export type ExchangeHistoricalQuotesExchangeObject = {
     /**
@@ -8642,7 +8770,7 @@ export type ExchangeHistoricalQuotesExchangeObject = {
 };
 
 /**
- * Results of your query returned as an object map.
+ * One entry per exchange requested, keyed by the exchange ID or slug you sent.
  */
 export type ExchangeHistoricalQuotesResultsMap = {
     [key: string]: ExchangeHistoricalQuotesExchangeObject;
@@ -8650,7 +8778,7 @@ export type ExchangeHistoricalQuotesResultsMap = {
 
 export type ExchangeHistoricalQuotesResponseModel = {
     /**
-     * A single object when you request one exchange, and an object map keyed by exchange ID when you request several.
+     * One exchange returns the exchange object itself. Several exchanges return an object map with one entry per exchange, keyed by the identifiers you sent: exchange IDs for `id` requests and slugs for `slug` requests.
      */
     data: ExchangeHistoricalQuotesResultsMap | ExchangeHistoricalQuotesExchangeObject;
     status?: ApiStatusObject;
@@ -10548,59 +10676,43 @@ export type GetV2CryptocurrencyOhlcvLatestResponses = {
 
 export type GetV2CryptocurrencyOhlcvLatestResponse = GetV2CryptocurrencyOhlcvLatestResponses[keyof GetV2CryptocurrencyOhlcvLatestResponses];
 
-export type GetV2CryptocurrencyOhlcvHistoricalData = {
+export type GetV5CryptocurrencyOhlcvHistoricalData = {
     body?: never;
     path?: never;
-    query?: {
+    query: {
         /**
-         * One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: "1,1027"
+         * One CoinMarketCap cryptocurrency ID. Example: `1`. Send either `id` or `slug`.
          */
         id?: string;
         /**
-         * Alternatively pass a comma-separated list of cryptocurrency slugs. Example: "bitcoin,ethereum"
+         * Alternatively, one cryptocurrency slug. Example: `bitcoin`. Send either `id` or `slug`.
          */
         slug?: string;
         /**
-         * Alternatively pass one or more comma-separated cryptocurrency symbols. Example: "BTC,ETH". At least one "id" *or* "slug" *or* "symbol" is required for this request.
+         * Candle period. `15m`, `1h` and `4h` start on UTC quarter-hours, hours and 4-hour blocks, `1d` on UTC days, `1w` on Mondays at 00:00 UTC, and `1M` on the first day of each month at 00:00 UTC. Values are case-sensitive: `1M` is a month, and `1m` is not accepted.
          */
-        symbol?: string;
+        interval: '15m' | '1h' | '4h' | '1d' | '1w' | '1M';
         /**
-         * Time period to return OHLCV data for. The default is "daily". If hourly, the open will be 01:00 and the close will be 01:59. If daily, the open will be 00:00:00 for the day and close will be 23:59:99 for the same day. See the main endpoint description for details.
-         */
-        time_period?: 'daily' | 'hourly';
-        /**
-         * Timestamp (Unix or ISO 8601) to start returning OHLCV time periods for. Only the date portion of the timestamp is used for daily OHLCV so it's recommended to send an ISO date format like "2018-09-19" without time.
+         * Start of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to the start of its interval period. See the time window rules above.
          */
         time_start?: string;
         /**
-         * Timestamp (Unix or ISO 8601) to stop returning OHLCV time periods for (inclusive). Optional, if not passed we'll default to the current time. Only the date portion of the timestamp is used for daily OHLCV so it's recommended to send an ISO date format like "2018-09-19" without time.
+         * End of the window, inclusive, as a Unix timestamp or ISO 8601. When you also send `time_start` and `count`, it does not change the window.
          */
         time_end?: string;
         /**
-         * Optionally limit the number of time periods to return results for. The default is 10 items. The current query limit is 10000 items.
+         * Number of candle periods to return, from 1 to 10000. Defaults to 10 unless you send both `time_start` and `time_end`.
          */
         count?: number;
         /**
-         * Optionally adjust the interval that "time_period" is sampled. For example with interval=monthly&time_period=daily you will see a daily OHLCV record for January, February, March and so on. See main endpoint description for available options.
-         */
-        interval?: 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | '1h' | '2h' | '3h' | '4h' | '6h' | '12h' | '1d' | '2d' | '3d' | '7d' | '14d' | '15d' | '30d' | '60d' | '90d' | '365d';
-        /**
-         * By default market quotes are returned in USD. Optionally calculate market quotes in up to 3 fiat currencies or cryptocurrencies.
-         */
-        convert?: string;
-        /**
-         * Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This option is identical to `convert` outside of ID format. Ex: convert_id=1,2781 would replace convert=BTC,USD in your query. This parameter cannot be used when `convert` is used.
+         * One CoinMarketCap currency ID to return prices, volume and market cap in. Example: `2781` (USD). Defaults to USD. To get more currencies, make one request per currency.
          */
         convert_id?: string;
-        /**
-         * Pass `true` to relax request validation rules. When requesting records on multiple cryptocurrencies an error is returned if any invalid cryptocurrencies are requested or a cryptocurrency does not have matching records in the requested timeframe. If set to true, invalid lookups will be skipped allowing valid cryptocurrencies to still be returned.
-         */
-        skip_invalid?: boolean;
     };
-    url: '/v2/cryptocurrency/ohlcv/historical';
+    url: '/v5/cryptocurrency/ohlcv/historical';
 };
 
-export type GetV2CryptocurrencyOhlcvHistoricalErrors = {
+export type GetV5CryptocurrencyOhlcvHistoricalErrors = {
     /**
      * Bad Request
      */
@@ -10623,16 +10735,16 @@ export type GetV2CryptocurrencyOhlcvHistoricalErrors = {
     500: HttpStatus500ErrorObject;
 };
 
-export type GetV2CryptocurrencyOhlcvHistoricalError = GetV2CryptocurrencyOhlcvHistoricalErrors[keyof GetV2CryptocurrencyOhlcvHistoricalErrors];
+export type GetV5CryptocurrencyOhlcvHistoricalError = GetV5CryptocurrencyOhlcvHistoricalErrors[keyof GetV5CryptocurrencyOhlcvHistoricalErrors];
 
-export type GetV2CryptocurrencyOhlcvHistoricalResponses = {
+export type GetV5CryptocurrencyOhlcvHistoricalResponses = {
     /**
      * Successful
      */
-    200: CryptocurrencyOhlcvHistoricalResponseModel;
+    200: CryptocurrencyOhlcvHistoricalV5ResponseModel;
 };
 
-export type GetV2CryptocurrencyOhlcvHistoricalResponse = GetV2CryptocurrencyOhlcvHistoricalResponses[keyof GetV2CryptocurrencyOhlcvHistoricalResponses];
+export type GetV5CryptocurrencyOhlcvHistoricalResponse = GetV5CryptocurrencyOhlcvHistoricalResponses[keyof GetV5CryptocurrencyOhlcvHistoricalResponses];
 
 export type GetV2CryptocurrencyMarketpairsLatestData = {
     body?: never;
@@ -13051,6 +13163,92 @@ export type GetV1CryptocurrencyOhlcvHistoricalResponses = {
 };
 
 export type GetV1CryptocurrencyOhlcvHistoricalResponse = GetV1CryptocurrencyOhlcvHistoricalResponses[keyof GetV1CryptocurrencyOhlcvHistoricalResponses];
+
+export type GetV2CryptocurrencyOhlcvHistoricalData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: "1,1027"
+         */
+        id?: string;
+        /**
+         * Alternatively pass a comma-separated list of cryptocurrency slugs. Example: "bitcoin,ethereum"
+         */
+        slug?: string;
+        /**
+         * Alternatively pass one or more comma-separated cryptocurrency symbols. Example: "BTC,ETH". At least one "id" *or* "slug" *or* "symbol" is required for this request.
+         */
+        symbol?: string;
+        /**
+         * Time period to return OHLCV data for. The default is "daily". If hourly, the open will be 01:00 and the close will be 01:59. If daily, the open will be 00:00:00 for the day and close will be 23:59:99 for the same day. See the main endpoint description for details.
+         */
+        time_period?: 'daily' | 'hourly';
+        /**
+         * Timestamp (Unix or ISO 8601) to start returning OHLCV time periods for. Only the date portion of the timestamp is used for daily OHLCV so it's recommended to send an ISO date format like "2018-09-19" without time.
+         */
+        time_start?: string;
+        /**
+         * Timestamp (Unix or ISO 8601) to stop returning OHLCV time periods for (inclusive). Optional, if not passed we'll default to the current time. Only the date portion of the timestamp is used for daily OHLCV so it's recommended to send an ISO date format like "2018-09-19" without time.
+         */
+        time_end?: string;
+        /**
+         * Optionally limit the number of time periods to return results for. The default is 10 items. The current query limit is 10000 items.
+         */
+        count?: number;
+        /**
+         * Optionally adjust the interval that "time_period" is sampled. For example with interval=monthly&time_period=daily you will see a daily OHLCV record for January, February, March and so on. See main endpoint description for available options.
+         */
+        interval?: 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | '1h' | '2h' | '3h' | '4h' | '6h' | '12h' | '1d' | '2d' | '3d' | '7d' | '14d' | '15d' | '30d' | '60d' | '90d' | '365d';
+        /**
+         * By default market quotes are returned in USD. Optionally calculate market quotes in up to 3 fiat currencies or cryptocurrencies.
+         */
+        convert?: string;
+        /**
+         * Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This option is identical to `convert` outside of ID format. Ex: convert_id=1,2781 would replace convert=BTC,USD in your query. This parameter cannot be used when `convert` is used.
+         */
+        convert_id?: string;
+        /**
+         * Pass `true` to relax request validation rules. When requesting records on multiple cryptocurrencies an error is returned if any invalid cryptocurrencies are requested or a cryptocurrency does not have matching records in the requested timeframe. If set to true, invalid lookups will be skipped allowing valid cryptocurrencies to still be returned.
+         */
+        skip_invalid?: boolean;
+    };
+    url: '/v2/cryptocurrency/ohlcv/historical';
+};
+
+export type GetV2CryptocurrencyOhlcvHistoricalErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV2CryptocurrencyOhlcvHistoricalError = GetV2CryptocurrencyOhlcvHistoricalErrors[keyof GetV2CryptocurrencyOhlcvHistoricalErrors];
+
+export type GetV2CryptocurrencyOhlcvHistoricalResponses = {
+    /**
+     * Successful
+     */
+    200: CryptocurrencyOhlcvHistoricalResponseModel;
+};
+
+export type GetV2CryptocurrencyOhlcvHistoricalResponse = GetV2CryptocurrencyOhlcvHistoricalResponses[keyof GetV2CryptocurrencyOhlcvHistoricalResponses];
 
 export type GetV1CryptocurrencyOhlcvLatestData = {
     body?: never;
@@ -16208,6 +16406,88 @@ export type GetV5RealWorldAssetsQuotesLatestResponses = {
 };
 
 export type GetV5RealWorldAssetsQuotesLatestResponse = GetV5RealWorldAssetsQuotesLatestResponses[keyof GetV5RealWorldAssetsQuotesLatestResponses];
+
+export type GetV5RealWorldAssetsQuotesHistoricalData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One or more comma-separated RWA asset IDs. Example: `1,2`. Only one identifier type (`rwa_id`, `rwa_slug`, or `symbol`) may be used per request.
+         */
+        rwa_id?: string;
+        /**
+         * Alternatively pass RWA asset slugs. Example: `nvidia,gold`.
+         */
+        rwa_slug?: string;
+        /**
+         * Alternatively pass RWA asset symbols / tickers. Example: `NVDA,GOLD`.
+         */
+        symbol?: string;
+        /**
+         * Start of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to the start of its interval period. See the time window rules above.
+         */
+        time_start?: string;
+        /**
+         * End of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to the start of its interval period. See the time window rules above.
+         */
+        time_end?: string;
+        /**
+         * Number of interval periods to return, from 1 to 10000. Defaults to 10 unless you send both `time_start` and `time_end`.
+         */
+        count?: number;
+        /**
+         * Interval between data points. Calendar intervals (`hourly`, `daily`, `weekly`, `monthly`, `yearly`) return the first value in each calendar period. Relative intervals return the first value every N minutes (`5m` to `45m`), hours (`1h` to `12h`) or days (`1d` to `365d`). Sub-daily intervals have lookback limits, listed above.
+         */
+        interval?: 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | '5m' | '10m' | '15m' | '30m' | '45m' | '1h' | '2h' | '3h' | '4h' | '6h' | '12h' | '1d' | '2d' | '3d' | '7d' | '14d' | '15d' | '30d' | '60d' | '90d' | '365d';
+        /**
+         * Calculate the tokenized values in up to 3 fiat or cryptocurrency currencies, as a comma-separated list of symbols. Each currency beyond the first costs 1 more call credit and returns its own set of `quotes` entries, tagged with `convert_id` and `convert_symbol`. This parameter cannot be used when `convert_id` is used.
+         */
+        convert?: string;
+        /**
+         * Calculate the tokenized values by CoinMarketCap ID instead of symbol, up to 3 IDs. This option is identical to `convert` outside of ID format. Ex: convert_id=2781 would replace convert=USD in your query. This parameter cannot be used when `convert` is used.
+         */
+        convert_id?: string;
+        /**
+         * Pass `true` to relax request validation rules. When requesting records on multiple RWA assets an error is returned if no match is found for one or more requested assets. If set to `true`, invalid lookups will be skipped allowing valid assets to still be returned. Skipped identifiers are listed in `status.notice`. If no identifier is valid, the request fails with `400`.
+         */
+        skip_invalid?: string;
+    };
+    url: '/v5/real-world-assets/quotes/historical';
+};
+
+export type GetV5RealWorldAssetsQuotesHistoricalErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5RealWorldAssetsQuotesHistoricalError = GetV5RealWorldAssetsQuotesHistoricalErrors[keyof GetV5RealWorldAssetsQuotesHistoricalErrors];
+
+export type GetV5RealWorldAssetsQuotesHistoricalResponses = {
+    /**
+     * Successful
+     */
+    200: RwaQuotesHistoricalResponseModel;
+};
+
+export type GetV5RealWorldAssetsQuotesHistoricalResponse = GetV5RealWorldAssetsQuotesHistoricalResponses[keyof GetV5RealWorldAssetsQuotesHistoricalResponses];
 
 export type GetV5RealWorldAssetsIssuersListData = {
     body?: never;
