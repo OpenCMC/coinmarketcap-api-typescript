@@ -103,6 +103,9 @@ import {
   getV5CmcAiLatest,
   getV5CryptocurrencyDerivativesMarketPairsListLatest,
   getV5CryptocurrencyOhlcvHistorical,
+  getV5CryptocurrencyTokenUnlocksAllocations,
+  getV5CryptocurrencyTokenUnlocksLatest,
+  getV5CryptocurrencyTokenUnlocksList,
   getV5DerivativesLiquidationsCryptocurrencyListLatest,
   getV5DerivativesLiquidationsExchangeListLatest,
   getV5DerivativesLiquidationsQuotesLatest,
@@ -217,6 +220,12 @@ export function createNamespaces(client: Client) {
       airdrops: ((opts: Omit<Parameters<typeof getV1CryptocurrencyAirdrops>[0], 'client'>) => getV1CryptocurrencyAirdrops({ ...opts, client })) as OmitClient<typeof getV1CryptocurrencyAirdrops>,
       /** GET /v1/cryptocurrency/airdrop — Airdrop */
       airdrop: ((opts: Omit<Parameters<typeof getV1CryptocurrencyAirdrop>[0], 'client'>) => getV1CryptocurrencyAirdrop({ ...opts, client })) as OmitClient<typeof getV1CryptocurrencyAirdrop>,
+      /** GET /v5/cryptocurrency/token-unlocks/list — Token Unlocks List */
+      tokenUnlocksList: ((opts: Omit<Parameters<typeof getV5CryptocurrencyTokenUnlocksList>[0], 'client'>) => getV5CryptocurrencyTokenUnlocksList({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyTokenUnlocksList>,
+      /** GET /v5/cryptocurrency/token-unlocks/latest — Token Unlocks Latest */
+      tokenUnlocksLatest: ((opts: Omit<Parameters<typeof getV5CryptocurrencyTokenUnlocksLatest>[0], 'client'>) => getV5CryptocurrencyTokenUnlocksLatest({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyTokenUnlocksLatest>,
+      /** GET /v5/cryptocurrency/token-unlocks/allocations — Token Unlock Allocations */
+      tokenUnlocksAllocations: ((opts: Omit<Parameters<typeof getV5CryptocurrencyTokenUnlocksAllocations>[0], 'client'>) => getV5CryptocurrencyTokenUnlocksAllocations({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyTokenUnlocksAllocations>,
     },
     /** Deprecated */
     deprecated: {

@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The TypeScript and Python SDKs share one version number (see Versioning in the README).
 
+## [6.1.0] - 2026-12-10
+
+Rebuilt from the OpenAPI spec published at
+https://coinmarketcap.com/api/documentation/openapi.json (spec version `3.0.3`,
+sha256 `e5614cce…c6d3`). No method is renamed or removed.
+
+### Added
+
+- Token Unlocks, available from the Startup plan:
+  - `cryptocurrency.tokenUnlocksList`: `GET /v5/cryptocurrency/token-unlocks/list`, every
+    cryptocurrency with tracked unlocks, its unlocked, locked and untracked supply and its
+    next unlock.
+  - `cryptocurrency.tokenUnlocksLatest`: `GET /v5/cryptocurrency/token-unlocks/latest`, the
+    same data for the cryptocurrencies you ask for by `crypto_id`, `crypto_slug` or `symbol`.
+  - `cryptocurrency.tokenUnlocksAllocations`: `GET /v5/cryptocurrency/token-unlocks/allocations`,
+    how a cryptocurrency's supply splits between its allocations.
+- `cryptocurrency.ohlcvHistorical` accepts `interval: "1m"` (1-minute candles).
+
 ## [6.0.0] - 2026-11-20
 
 Rebuilt from the OpenAPI spec published at

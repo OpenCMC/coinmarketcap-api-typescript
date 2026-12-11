@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, Options as Options2, TDataShape } from './client/index.js';
-import type { BatchGetTokenPriceData, BatchGetTokenPriceResponses, BatchQueryTokensData, BatchQueryTokensResponses, GetGainerLoserListData, GetGainerLoserListResponses, GetHolderCountData, GetHolderCountResponses, GetHolderDetailData, GetHolderDetailResponses, GetHoldersData, GetHoldersResponses, GetHolderTagCountData, GetHolderTagCountResponses, GetHoldTrendListData, GetHoldTrendListResponses, GetKlineCandlesData, GetKlineCandlesResponses, GetKlinePointsData, GetKlinePointsResponses, GetLatestListingsData, GetLatestListingsResponses, GetLatestPairsQuotesData, GetLatestPairsQuotesResponses, GetLiquidityChangeListData, GetLiquidityChangeListResponses, GetListingsInfoData, GetListingsInfoResponses, GetMemeListData, GetMemeListResponses, GetNetworksData, GetNetworksResponses, GetNewListData, GetNewListResponses, GetPairsHistoricalOhlcvData, GetPairsHistoricalOhlcvResponses, GetPairsLatestOhlcvData, GetPairsLatestOhlcvResponses, GetPairsLatestTradeData, GetPairsLatestTradeResponses, GetPlatformDetailData, GetPlatformDetailResponses, GetPlatformListData, GetPlatformListResponses, GetSecurityDetailData, GetSecurityDetailResponses, GetSpotPairsLatestData, GetSpotPairsLatestResponses, GetSwapListData, GetSwapListResponses, GetTokenData, GetTokenPoolsData, GetTokenPoolsResponses, GetTokenPriceData, GetTokenPriceResponses, GetTokenResponses, GetTrendingListData, GetTrendingListResponses, GetV1AltcoinSeasonIndexHistoricalData, GetV1AltcoinSeasonIndexHistoricalErrors, GetV1AltcoinSeasonIndexHistoricalResponses, GetV1AltcoinSeasonIndexLatestData, GetV1AltcoinSeasonIndexLatestErrors, GetV1AltcoinSeasonIndexLatestResponses, GetV1BlockchainStatisticsLatestData, GetV1BlockchainStatisticsLatestErrors, GetV1BlockchainStatisticsLatestResponses, GetV1CommunityTrendingTokenData, GetV1CommunityTrendingTokenErrors, GetV1CommunityTrendingTokenResponses, GetV1CommunityTrendingTopicData, GetV1CommunityTrendingTopicErrors, GetV1CommunityTrendingTopicResponses, GetV1ContentLatestData, GetV1ContentLatestErrors, GetV1ContentLatestResponses, GetV1ContentPostsCommentsData, GetV1ContentPostsCommentsErrors, GetV1ContentPostsCommentsResponses, GetV1ContentPostsLatestData, GetV1ContentPostsLatestErrors, GetV1ContentPostsLatestResponses, GetV1ContentPostsTopData, GetV1ContentPostsTopErrors, GetV1ContentPostsTopResponses, GetV1CryptocurrencyAirdropData, GetV1CryptocurrencyAirdropErrors, GetV1CryptocurrencyAirdropResponses, GetV1CryptocurrencyAirdropsData, GetV1CryptocurrencyAirdropsErrors, GetV1CryptocurrencyAirdropsResponses, GetV1CryptocurrencyCategoriesData, GetV1CryptocurrencyCategoriesErrors, GetV1CryptocurrencyCategoriesResponses, GetV1CryptocurrencyCategoryData, GetV1CryptocurrencyCategoryErrors, GetV1CryptocurrencyCategoryResponses, GetV1CryptocurrencyInfoData, GetV1CryptocurrencyInfoErrors, GetV1CryptocurrencyInfoResponses, GetV1CryptocurrencyListingsHistoricalData, GetV1CryptocurrencyListingsHistoricalErrors, GetV1CryptocurrencyListingsHistoricalResponses, GetV1CryptocurrencyListingsLatestData, GetV1CryptocurrencyListingsLatestErrors, GetV1CryptocurrencyListingsLatestResponses, GetV1CryptocurrencyListingsNewData, GetV1CryptocurrencyListingsNewErrors, GetV1CryptocurrencyListingsNewResponses, GetV1CryptocurrencyMapData, GetV1CryptocurrencyMapErrors, GetV1CryptocurrencyMapResponses, GetV1CryptocurrencyMarketpairsLatestData, GetV1CryptocurrencyMarketpairsLatestErrors, GetV1CryptocurrencyMarketpairsLatestResponses, GetV1CryptocurrencyMultiplierData, GetV1CryptocurrencyMultiplierErrors, GetV1CryptocurrencyMultiplierResponses, GetV1CryptocurrencyOhlcvHistoricalData, GetV1CryptocurrencyOhlcvHistoricalErrors, GetV1CryptocurrencyOhlcvHistoricalResponses, GetV1CryptocurrencyOhlcvLatestData, GetV1CryptocurrencyOhlcvLatestErrors, GetV1CryptocurrencyOhlcvLatestResponses, GetV1CryptocurrencyPriceperformancestatsLatestData, GetV1CryptocurrencyPriceperformancestatsLatestErrors, GetV1CryptocurrencyPriceperformancestatsLatestResponses, GetV1CryptocurrencyQuotesHistoricalData, GetV1CryptocurrencyQuotesHistoricalErrors, GetV1CryptocurrencyQuotesHistoricalResponses, GetV1CryptocurrencyQuotesLatestData, GetV1CryptocurrencyQuotesLatestErrors, GetV1CryptocurrencyQuotesLatestResponses, GetV1CryptocurrencyTrendingGainerslosersData, GetV1CryptocurrencyTrendingGainerslosersErrors, GetV1CryptocurrencyTrendingGainerslosersResponses, GetV1CryptocurrencyTrendingLatestData, GetV1CryptocurrencyTrendingLatestErrors, GetV1CryptocurrencyTrendingLatestResponses, GetV1CryptocurrencyTrendingMostvisitedData, GetV1CryptocurrencyTrendingMostvisitedErrors, GetV1CryptocurrencyTrendingMostvisitedResponses, GetV1ExchangeAssetsData, GetV1ExchangeAssetsErrors, GetV1ExchangeAssetsResponses, GetV1ExchangeInfoData, GetV1ExchangeInfoErrors, GetV1ExchangeInfoResponses, GetV1ExchangeListingsLatestData, GetV1ExchangeListingsLatestErrors, GetV1ExchangeListingsLatestResponses, GetV1ExchangeMapData, GetV1ExchangeMapErrors, GetV1ExchangeMapResponses, GetV1ExchangeMarketpairsLatestData, GetV1ExchangeMarketpairsLatestErrors, GetV1ExchangeMarketpairsLatestResponses, GetV1ExchangeQuotesHistoricalData, GetV1ExchangeQuotesHistoricalErrors, GetV1ExchangeQuotesHistoricalResponses, GetV1ExchangeQuotesLatestData, GetV1ExchangeQuotesLatestErrors, GetV1ExchangeQuotesLatestResponses, GetV1FiatMapData, GetV1FiatMapErrors, GetV1FiatMapResponses, GetV1GlobalmetricsQuotesHistoricalData, GetV1GlobalmetricsQuotesHistoricalErrors, GetV1GlobalmetricsQuotesHistoricalResponses, GetV1GlobalmetricsQuotesLatestData, GetV1GlobalmetricsQuotesLatestErrors, GetV1GlobalmetricsQuotesLatestResponses, GetV1KeyInfoData, GetV1KeyInfoErrors, GetV1KeyInfoResponses, GetV1PartnersFlipsidecryptoFcasListingsLatestData, GetV1PartnersFlipsidecryptoFcasListingsLatestErrors, GetV1PartnersFlipsidecryptoFcasListingsLatestResponses, GetV1PartnersFlipsidecryptoFcasQuotesLatestData, GetV1PartnersFlipsidecryptoFcasQuotesLatestErrors, GetV1PartnersFlipsidecryptoFcasQuotesLatestResponses, GetV1SimplePriceData, GetV1SimplePriceErrors, GetV1SimplePriceResponses, GetV1ToolsPostmanData, GetV1ToolsPostmanErrors, GetV1ToolsPriceconversionData, GetV1ToolsPriceconversionErrors, GetV1ToolsPriceconversionResponses, GetV2CryptocurrencyInfoData, GetV2CryptocurrencyInfoErrors, GetV2CryptocurrencyInfoResponses, GetV2CryptocurrencyMarketpairsLatestData, GetV2CryptocurrencyMarketpairsLatestErrors, GetV2CryptocurrencyMarketpairsLatestResponses, GetV2CryptocurrencyOhlcvHistoricalData, GetV2CryptocurrencyOhlcvHistoricalErrors, GetV2CryptocurrencyOhlcvHistoricalResponses, GetV2CryptocurrencyOhlcvLatestData, GetV2CryptocurrencyOhlcvLatestErrors, GetV2CryptocurrencyOhlcvLatestResponses, GetV2CryptocurrencyPriceperformancestatsLatestData, GetV2CryptocurrencyPriceperformancestatsLatestErrors, GetV2CryptocurrencyPriceperformancestatsLatestResponses, GetV2CryptocurrencyQuotesHistoricalData, GetV2CryptocurrencyQuotesHistoricalErrors, GetV2CryptocurrencyQuotesHistoricalResponses, GetV2CryptocurrencyQuotesLatestData, GetV2CryptocurrencyQuotesLatestErrors, GetV2CryptocurrencyQuotesLatestResponses, GetV2DexMultiplierData, GetV2DexMultiplierErrors, GetV2DexMultiplierResponses, GetV2SimplePriceData, GetV2SimplePriceErrors, GetV2SimplePriceResponses, GetV2ToolsPriceconversionData, GetV2ToolsPriceconversionErrors, GetV2ToolsPriceconversionResponses, GetV3CryptocurrencyListingsLatestData, GetV3CryptocurrencyListingsLatestErrors, GetV3CryptocurrencyListingsLatestResponses, GetV3CryptocurrencyQuotesHistoricalData, GetV3CryptocurrencyQuotesHistoricalErrors, GetV3CryptocurrencyQuotesHistoricalResponses, GetV3CryptocurrencyQuotesLatestData, GetV3CryptocurrencyQuotesLatestResponses, GetV3FearandgreedHistoricalData, GetV3FearandgreedHistoricalErrors, GetV3FearandgreedHistoricalResponses, GetV3FearandgreedLatestData, GetV3FearandgreedLatestErrors, GetV3FearandgreedLatestResponses, GetV3IndexCmc100HistoricalData, GetV3IndexCmc100HistoricalErrors, GetV3IndexCmc100HistoricalResponses, GetV3IndexCmc100LatestData, GetV3IndexCmc100LatestErrors, GetV3IndexCmc100LatestResponses, GetV3IndexCmc20HistoricalData, GetV3IndexCmc20HistoricalErrors, GetV3IndexCmc20HistoricalResponses, GetV3IndexCmc20LatestData, GetV3IndexCmc20LatestErrors, GetV3IndexCmc20LatestResponses, GetV5CmcAiCoinsLatestData, GetV5CmcAiCoinsLatestErrors, GetV5CmcAiCoinsLatestResponses, GetV5CmcAiCoinsMapData, GetV5CmcAiCoinsMapErrors, GetV5CmcAiCoinsMapResponses, GetV5CmcAiLatestData, GetV5CmcAiLatestErrors, GetV5CmcAiLatestResponses, GetV5CryptocurrencyDerivativesMarketPairsListLatestData, GetV5CryptocurrencyDerivativesMarketPairsListLatestErrors, GetV5CryptocurrencyDerivativesMarketPairsListLatestResponses, GetV5CryptocurrencyOhlcvHistoricalData, GetV5CryptocurrencyOhlcvHistoricalErrors, GetV5CryptocurrencyOhlcvHistoricalResponses, GetV5DerivativesLiquidationsCryptocurrencyListLatestData, GetV5DerivativesLiquidationsCryptocurrencyListLatestErrors, GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses, GetV5DerivativesLiquidationsExchangeListLatestData, GetV5DerivativesLiquidationsExchangeListLatestErrors, GetV5DerivativesLiquidationsExchangeListLatestResponses, GetV5DerivativesLiquidationsQuotesLatestData, GetV5DerivativesLiquidationsQuotesLatestErrors, GetV5DerivativesLiquidationsQuotesLatestResponses, GetV5ExchangeDerivativesListData, GetV5ExchangeDerivativesListErrors, GetV5ExchangeDerivativesListResponses, GetV5ExchangeDerivativesMarketPairsListLatestData, GetV5ExchangeDerivativesMarketPairsListLatestErrors, GetV5ExchangeDerivativesMarketPairsListLatestResponses, GetV5RealWorldAssetsAssetsListData, GetV5RealWorldAssetsAssetsListErrors, GetV5RealWorldAssetsAssetsListResponses, GetV5RealWorldAssetsInfoData, GetV5RealWorldAssetsInfoErrors, GetV5RealWorldAssetsInfoResponses, GetV5RealWorldAssetsIssuersData, GetV5RealWorldAssetsIssuersErrors, GetV5RealWorldAssetsIssuersListData, GetV5RealWorldAssetsIssuersListErrors, GetV5RealWorldAssetsIssuersListResponses, GetV5RealWorldAssetsIssuersResponses, GetV5RealWorldAssetsMapData, GetV5RealWorldAssetsMapErrors, GetV5RealWorldAssetsMapResponses, GetV5RealWorldAssetsMarketPairsListData, GetV5RealWorldAssetsMarketPairsListErrors, GetV5RealWorldAssetsMarketPairsListResponses, GetV5RealWorldAssetsQuotesHistoricalData, GetV5RealWorldAssetsQuotesHistoricalErrors, GetV5RealWorldAssetsQuotesHistoricalResponses, GetV5RealWorldAssetsQuotesLatestData, GetV5RealWorldAssetsQuotesLatestErrors, GetV5RealWorldAssetsQuotesLatestResponses, QueryTokenLiquidityData, QueryTokenLiquidityResponses, SearchData, SearchResponses } from './types.gen.js';
+import type { BatchGetTokenPriceData, BatchGetTokenPriceResponses, BatchQueryTokensData, BatchQueryTokensResponses, GetGainerLoserListData, GetGainerLoserListResponses, GetHolderCountData, GetHolderCountResponses, GetHolderDetailData, GetHolderDetailResponses, GetHoldersData, GetHoldersResponses, GetHolderTagCountData, GetHolderTagCountResponses, GetHoldTrendListData, GetHoldTrendListResponses, GetKlineCandlesData, GetKlineCandlesResponses, GetKlinePointsData, GetKlinePointsResponses, GetLatestListingsData, GetLatestListingsResponses, GetLatestPairsQuotesData, GetLatestPairsQuotesResponses, GetLiquidityChangeListData, GetLiquidityChangeListResponses, GetListingsInfoData, GetListingsInfoResponses, GetMemeListData, GetMemeListResponses, GetNetworksData, GetNetworksResponses, GetNewListData, GetNewListResponses, GetPairsHistoricalOhlcvData, GetPairsHistoricalOhlcvResponses, GetPairsLatestOhlcvData, GetPairsLatestOhlcvResponses, GetPairsLatestTradeData, GetPairsLatestTradeResponses, GetPlatformDetailData, GetPlatformDetailResponses, GetPlatformListData, GetPlatformListResponses, GetSecurityDetailData, GetSecurityDetailResponses, GetSpotPairsLatestData, GetSpotPairsLatestResponses, GetSwapListData, GetSwapListResponses, GetTokenData, GetTokenPoolsData, GetTokenPoolsResponses, GetTokenPriceData, GetTokenPriceResponses, GetTokenResponses, GetTrendingListData, GetTrendingListResponses, GetV1AltcoinSeasonIndexHistoricalData, GetV1AltcoinSeasonIndexHistoricalErrors, GetV1AltcoinSeasonIndexHistoricalResponses, GetV1AltcoinSeasonIndexLatestData, GetV1AltcoinSeasonIndexLatestErrors, GetV1AltcoinSeasonIndexLatestResponses, GetV1BlockchainStatisticsLatestData, GetV1BlockchainStatisticsLatestErrors, GetV1BlockchainStatisticsLatestResponses, GetV1CommunityTrendingTokenData, GetV1CommunityTrendingTokenErrors, GetV1CommunityTrendingTokenResponses, GetV1CommunityTrendingTopicData, GetV1CommunityTrendingTopicErrors, GetV1CommunityTrendingTopicResponses, GetV1ContentLatestData, GetV1ContentLatestErrors, GetV1ContentLatestResponses, GetV1ContentPostsCommentsData, GetV1ContentPostsCommentsErrors, GetV1ContentPostsCommentsResponses, GetV1ContentPostsLatestData, GetV1ContentPostsLatestErrors, GetV1ContentPostsLatestResponses, GetV1ContentPostsTopData, GetV1ContentPostsTopErrors, GetV1ContentPostsTopResponses, GetV1CryptocurrencyAirdropData, GetV1CryptocurrencyAirdropErrors, GetV1CryptocurrencyAirdropResponses, GetV1CryptocurrencyAirdropsData, GetV1CryptocurrencyAirdropsErrors, GetV1CryptocurrencyAirdropsResponses, GetV1CryptocurrencyCategoriesData, GetV1CryptocurrencyCategoriesErrors, GetV1CryptocurrencyCategoriesResponses, GetV1CryptocurrencyCategoryData, GetV1CryptocurrencyCategoryErrors, GetV1CryptocurrencyCategoryResponses, GetV1CryptocurrencyInfoData, GetV1CryptocurrencyInfoErrors, GetV1CryptocurrencyInfoResponses, GetV1CryptocurrencyListingsHistoricalData, GetV1CryptocurrencyListingsHistoricalErrors, GetV1CryptocurrencyListingsHistoricalResponses, GetV1CryptocurrencyListingsLatestData, GetV1CryptocurrencyListingsLatestErrors, GetV1CryptocurrencyListingsLatestResponses, GetV1CryptocurrencyListingsNewData, GetV1CryptocurrencyListingsNewErrors, GetV1CryptocurrencyListingsNewResponses, GetV1CryptocurrencyMapData, GetV1CryptocurrencyMapErrors, GetV1CryptocurrencyMapResponses, GetV1CryptocurrencyMarketpairsLatestData, GetV1CryptocurrencyMarketpairsLatestErrors, GetV1CryptocurrencyMarketpairsLatestResponses, GetV1CryptocurrencyMultiplierData, GetV1CryptocurrencyMultiplierErrors, GetV1CryptocurrencyMultiplierResponses, GetV1CryptocurrencyOhlcvHistoricalData, GetV1CryptocurrencyOhlcvHistoricalErrors, GetV1CryptocurrencyOhlcvHistoricalResponses, GetV1CryptocurrencyOhlcvLatestData, GetV1CryptocurrencyOhlcvLatestErrors, GetV1CryptocurrencyOhlcvLatestResponses, GetV1CryptocurrencyPriceperformancestatsLatestData, GetV1CryptocurrencyPriceperformancestatsLatestErrors, GetV1CryptocurrencyPriceperformancestatsLatestResponses, GetV1CryptocurrencyQuotesHistoricalData, GetV1CryptocurrencyQuotesHistoricalErrors, GetV1CryptocurrencyQuotesHistoricalResponses, GetV1CryptocurrencyQuotesLatestData, GetV1CryptocurrencyQuotesLatestErrors, GetV1CryptocurrencyQuotesLatestResponses, GetV1CryptocurrencyTrendingGainerslosersData, GetV1CryptocurrencyTrendingGainerslosersErrors, GetV1CryptocurrencyTrendingGainerslosersResponses, GetV1CryptocurrencyTrendingLatestData, GetV1CryptocurrencyTrendingLatestErrors, GetV1CryptocurrencyTrendingLatestResponses, GetV1CryptocurrencyTrendingMostvisitedData, GetV1CryptocurrencyTrendingMostvisitedErrors, GetV1CryptocurrencyTrendingMostvisitedResponses, GetV1ExchangeAssetsData, GetV1ExchangeAssetsErrors, GetV1ExchangeAssetsResponses, GetV1ExchangeInfoData, GetV1ExchangeInfoErrors, GetV1ExchangeInfoResponses, GetV1ExchangeListingsLatestData, GetV1ExchangeListingsLatestErrors, GetV1ExchangeListingsLatestResponses, GetV1ExchangeMapData, GetV1ExchangeMapErrors, GetV1ExchangeMapResponses, GetV1ExchangeMarketpairsLatestData, GetV1ExchangeMarketpairsLatestErrors, GetV1ExchangeMarketpairsLatestResponses, GetV1ExchangeQuotesHistoricalData, GetV1ExchangeQuotesHistoricalErrors, GetV1ExchangeQuotesHistoricalResponses, GetV1ExchangeQuotesLatestData, GetV1ExchangeQuotesLatestErrors, GetV1ExchangeQuotesLatestResponses, GetV1FiatMapData, GetV1FiatMapErrors, GetV1FiatMapResponses, GetV1GlobalmetricsQuotesHistoricalData, GetV1GlobalmetricsQuotesHistoricalErrors, GetV1GlobalmetricsQuotesHistoricalResponses, GetV1GlobalmetricsQuotesLatestData, GetV1GlobalmetricsQuotesLatestErrors, GetV1GlobalmetricsQuotesLatestResponses, GetV1KeyInfoData, GetV1KeyInfoErrors, GetV1KeyInfoResponses, GetV1PartnersFlipsidecryptoFcasListingsLatestData, GetV1PartnersFlipsidecryptoFcasListingsLatestErrors, GetV1PartnersFlipsidecryptoFcasListingsLatestResponses, GetV1PartnersFlipsidecryptoFcasQuotesLatestData, GetV1PartnersFlipsidecryptoFcasQuotesLatestErrors, GetV1PartnersFlipsidecryptoFcasQuotesLatestResponses, GetV1SimplePriceData, GetV1SimplePriceErrors, GetV1SimplePriceResponses, GetV1ToolsPostmanData, GetV1ToolsPostmanErrors, GetV1ToolsPriceconversionData, GetV1ToolsPriceconversionErrors, GetV1ToolsPriceconversionResponses, GetV2CryptocurrencyInfoData, GetV2CryptocurrencyInfoErrors, GetV2CryptocurrencyInfoResponses, GetV2CryptocurrencyMarketpairsLatestData, GetV2CryptocurrencyMarketpairsLatestErrors, GetV2CryptocurrencyMarketpairsLatestResponses, GetV2CryptocurrencyOhlcvHistoricalData, GetV2CryptocurrencyOhlcvHistoricalErrors, GetV2CryptocurrencyOhlcvHistoricalResponses, GetV2CryptocurrencyOhlcvLatestData, GetV2CryptocurrencyOhlcvLatestErrors, GetV2CryptocurrencyOhlcvLatestResponses, GetV2CryptocurrencyPriceperformancestatsLatestData, GetV2CryptocurrencyPriceperformancestatsLatestErrors, GetV2CryptocurrencyPriceperformancestatsLatestResponses, GetV2CryptocurrencyQuotesHistoricalData, GetV2CryptocurrencyQuotesHistoricalErrors, GetV2CryptocurrencyQuotesHistoricalResponses, GetV2CryptocurrencyQuotesLatestData, GetV2CryptocurrencyQuotesLatestErrors, GetV2CryptocurrencyQuotesLatestResponses, GetV2DexMultiplierData, GetV2DexMultiplierErrors, GetV2DexMultiplierResponses, GetV2SimplePriceData, GetV2SimplePriceErrors, GetV2SimplePriceResponses, GetV2ToolsPriceconversionData, GetV2ToolsPriceconversionErrors, GetV2ToolsPriceconversionResponses, GetV3CryptocurrencyListingsLatestData, GetV3CryptocurrencyListingsLatestErrors, GetV3CryptocurrencyListingsLatestResponses, GetV3CryptocurrencyQuotesHistoricalData, GetV3CryptocurrencyQuotesHistoricalErrors, GetV3CryptocurrencyQuotesHistoricalResponses, GetV3CryptocurrencyQuotesLatestData, GetV3CryptocurrencyQuotesLatestResponses, GetV3FearandgreedHistoricalData, GetV3FearandgreedHistoricalErrors, GetV3FearandgreedHistoricalResponses, GetV3FearandgreedLatestData, GetV3FearandgreedLatestErrors, GetV3FearandgreedLatestResponses, GetV3IndexCmc100HistoricalData, GetV3IndexCmc100HistoricalErrors, GetV3IndexCmc100HistoricalResponses, GetV3IndexCmc100LatestData, GetV3IndexCmc100LatestErrors, GetV3IndexCmc100LatestResponses, GetV3IndexCmc20HistoricalData, GetV3IndexCmc20HistoricalErrors, GetV3IndexCmc20HistoricalResponses, GetV3IndexCmc20LatestData, GetV3IndexCmc20LatestErrors, GetV3IndexCmc20LatestResponses, GetV5CmcAiCoinsLatestData, GetV5CmcAiCoinsLatestErrors, GetV5CmcAiCoinsLatestResponses, GetV5CmcAiCoinsMapData, GetV5CmcAiCoinsMapErrors, GetV5CmcAiCoinsMapResponses, GetV5CmcAiLatestData, GetV5CmcAiLatestErrors, GetV5CmcAiLatestResponses, GetV5CryptocurrencyDerivativesMarketPairsListLatestData, GetV5CryptocurrencyDerivativesMarketPairsListLatestErrors, GetV5CryptocurrencyDerivativesMarketPairsListLatestResponses, GetV5CryptocurrencyOhlcvHistoricalData, GetV5CryptocurrencyOhlcvHistoricalErrors, GetV5CryptocurrencyOhlcvHistoricalResponses, GetV5CryptocurrencyTokenUnlocksAllocationsData, GetV5CryptocurrencyTokenUnlocksAllocationsErrors, GetV5CryptocurrencyTokenUnlocksAllocationsResponses, GetV5CryptocurrencyTokenUnlocksLatestData, GetV5CryptocurrencyTokenUnlocksLatestErrors, GetV5CryptocurrencyTokenUnlocksLatestResponses, GetV5CryptocurrencyTokenUnlocksListData, GetV5CryptocurrencyTokenUnlocksListErrors, GetV5CryptocurrencyTokenUnlocksListResponses, GetV5DerivativesLiquidationsCryptocurrencyListLatestData, GetV5DerivativesLiquidationsCryptocurrencyListLatestErrors, GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses, GetV5DerivativesLiquidationsExchangeListLatestData, GetV5DerivativesLiquidationsExchangeListLatestErrors, GetV5DerivativesLiquidationsExchangeListLatestResponses, GetV5DerivativesLiquidationsQuotesLatestData, GetV5DerivativesLiquidationsQuotesLatestErrors, GetV5DerivativesLiquidationsQuotesLatestResponses, GetV5ExchangeDerivativesListData, GetV5ExchangeDerivativesListErrors, GetV5ExchangeDerivativesListResponses, GetV5ExchangeDerivativesMarketPairsListLatestData, GetV5ExchangeDerivativesMarketPairsListLatestErrors, GetV5ExchangeDerivativesMarketPairsListLatestResponses, GetV5RealWorldAssetsAssetsListData, GetV5RealWorldAssetsAssetsListErrors, GetV5RealWorldAssetsAssetsListResponses, GetV5RealWorldAssetsInfoData, GetV5RealWorldAssetsInfoErrors, GetV5RealWorldAssetsInfoResponses, GetV5RealWorldAssetsIssuersData, GetV5RealWorldAssetsIssuersErrors, GetV5RealWorldAssetsIssuersListData, GetV5RealWorldAssetsIssuersListErrors, GetV5RealWorldAssetsIssuersListResponses, GetV5RealWorldAssetsIssuersResponses, GetV5RealWorldAssetsMapData, GetV5RealWorldAssetsMapErrors, GetV5RealWorldAssetsMapResponses, GetV5RealWorldAssetsMarketPairsListData, GetV5RealWorldAssetsMarketPairsListErrors, GetV5RealWorldAssetsMarketPairsListResponses, GetV5RealWorldAssetsQuotesHistoricalData, GetV5RealWorldAssetsQuotesHistoricalErrors, GetV5RealWorldAssetsQuotesHistoricalResponses, GetV5RealWorldAssetsQuotesLatestData, GetV5RealWorldAssetsQuotesLatestErrors, GetV5RealWorldAssetsQuotesLatestResponses, QueryTokenLiquidityData, QueryTokenLiquidityResponses, SearchData, SearchResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -103,7 +103,7 @@ export const getV1CryptocurrencyMap = <ThrowOnError extends boolean = false>(opt
  *
  * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
  *
- * **Cache / Update frequency:** Every 15 seconds.
+ * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \`convert\` option beyond the first.
  * **CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).
  *
@@ -127,7 +127,7 @@ export const getV3CryptocurrencyListingsLatest = <ThrowOnError extends boolean =
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 15 seconds for quotes. Newly added cryptocurrencies usually appear in the list within 10 minutes.
+ * **Cache / Update frequency:** Every 5 seconds for the quotes of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others. Newly added cryptocurrencies usually appear in the list within 10 minutes.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our "new" cryptocurrency page [coinmarketcap.com/new/](https://coinmarketcap.com/new)
  *
@@ -204,7 +204,7 @@ export const getV1CryptocurrencyListingsHistorical = <ThrowOnError extends boole
  *
  * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
  *
- * **Cache / Update frequency:** Every 15 to 25 seconds.
+ * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \`convert\` option beyond the first.
  * **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).
  *
@@ -286,7 +286,7 @@ export const getV3CryptocurrencyQuotesHistorical = <ThrowOnError extends boolean
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 15 to 25 seconds for `close`, and every 5 to 7 minutes for `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the future.
+ * **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the future.
  * **Plan credit use:** 1 call credit per 250 OHLCV values returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** No equivalent, this data is only available via API.
  */
@@ -301,13 +301,6 @@ export const getV2CryptocurrencyOhlcvLatest = <ThrowOnError extends boolean = fa
  *
  * Returns historical OHLCV (open, high, low, close, volume) candles for one cryptocurrency, together with the market cap and the times of the high and the low in each candle. Each candle is a compact row of 10 values instead of a nested object, so long histories stay small and load straight into charting and analysis tools.
  *
- * Compared with the deprecated [/v2/cryptocurrency/ohlcv/historical](/pro-api-reference/deprecated#ohlcv-historical-v2-deprecated), this endpoint:
- *
- * - returns one cryptocurrency per request, by `id` or `slug`, in one currency set with `convert_id`.
- * - uses the interval names `15m`, `1h`, `4h`, `1d`, `1w` and `1M`. `1w` is a calendar week starting on Monday and `1M` is a calendar month.
- * - uses `time_start` and `count` when you send `time_start`, `time_end` and `count` together, instead of working out `count` from the time range.
- * - rejects parameters it does not support, such as `symbol`, `convert`, `time_period` and `skip_invalid`, with a `400` error instead of ignoring them.
- *
  * **Candle rows**
  *
  * `data` is an array of candles, oldest first. Each candle is an array of 10 values in this fixed order, so read the values by position:
@@ -318,11 +311,11 @@ export const getV2CryptocurrencyOhlcvLatest = <ThrowOnError extends boolean = fa
  * | 1 | `highPrice` | number | High price: the highest price in the period. |
  * | 2 | `lowPrice` | number | Low price: the lowest price in the period. |
  * | 3 | `closePrice` | number | Close price: the last price in the period. |
- * | 4 | `volume` | number | Trading volume in the period. |
+ * | 4 | `volume` | number | Trading volume in the period for `1d`, `1w` and `1M`. For `1m`, `15m`, `1h` and `4h`, the rolling 24-hour volume at the close of the period. |
  * | 5 | `marketcap` | number | Market cap at the close of the period. |
  * | 6 | `openTime` | string | Start of the period (ISO 8601, UTC). |
- * | 7 | `highTime` | string | Time of the high price (ISO 8601, UTC). |
- * | 8 | `lowTime` | string | Time of the low price (ISO 8601, UTC). |
+ * | 7 | `highTime` | string | Time of the high price, to the minute (ISO 8601, UTC). `null` for `1m`. |
+ * | 8 | `lowTime` | string | Time of the low price, to the minute (ISO 8601, UTC). `null` for `1m`. |
  * | 9 | `closeTime` | string | End of the period (ISO 8601, UTC), for example `2025-01-02T23:59:59.999Z`. |
  *
  * Prices, volume and market cap are in the currency set by `convert_id`. A value that is not available is returned as `null` in its position. Periods with no data, future periods and the period that is still open are left out, so a request with no data returns an empty `data` array.
@@ -345,11 +338,15 @@ export const getV2CryptocurrencyOhlcvLatest = <ThrowOnError extends boolean = fa
  * - Startup (intraday: 1 month, daily: from 2010)
  * - Growth (intraday: 3 months, daily: from 2010)
  * - Professional (intraday: 12 months, daily: from 2010)
- * - Enterprise (intraday: from 2010, daily: from 2010)
+ * - Enterprise (1m: from 2024, 15m-4h: from 2010, daily: from 2010)
  *
- * **Note:** Intraday = `15m`, `1h` and `4h` intervals, Daily = `1d`, `1w` and `1M` intervals
+ * **Note:**
  *
- * **Cache / Update frequency:** Each candle is returned once its period has closed.
+ * - Intraday = `1m`, `15m`, `1h` and `4h` intervals, Daily = `1d`, `1w` and `1M` intervals.
+ * - `1m` history starts at 2024-01-09 14:45 UTC.
+ * - For `1m`, `highTime` and `lowTime` are `null`.
+ *
+ * **Cache / Update frequency:** Each candle is returned once its period has closed. A `1m` candle appears about 20 seconds after its minute ends: to poll the latest one, request `count=2` and use the newest row.
  * **Plan credit use:** 1 call credit per 100 candles returned (rounded up). A request that returns no candles costs 0 credits.
  * **CMC equivalent pages:** Our historical cryptocurrency data pages like [coinmarketcap.com/currencies/bitcoin/historical-data/](https://coinmarketcap.com/currencies/bitcoin/historical-data/).
  */
@@ -531,7 +528,7 @@ export const getV1CryptocurrencyTrendingMostvisited = <ThrowOnError extends bool
  *
  * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
  *
- * **Cache / Update frequency:** Every 15 to 25 seconds.
+ * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.
  */
 export const getV2SimplePrice = <ThrowOnError extends boolean = false>(options?: Options<GetV2SimplePriceData, ThrowOnError>) => (options?.client ?? client).get<GetV2SimplePriceResponses, GetV2SimplePriceErrors, ThrowOnError>({
@@ -606,7 +603,7 @@ export const getV1CryptocurrencyCategories = <ThrowOnError extends boolean = fal
  *
  * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/category`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
  *
- * **Cache / Update frequency:** Every 15 seconds for cryptocurrency quotes, and every 5 to 15 minutes for category statistics.
+ * **Cache / Update frequency:** For cryptocurrency quotes, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 15 minutes for category statistics.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our Cryptocurrency Category page [coinmarketcap.com/cryptocurrency-category/](https://coinmarketcap.com/cryptocurrency-category/).
  */
@@ -657,6 +654,83 @@ export const getV1CryptocurrencyAirdrops = <ThrowOnError extends boolean = false
 export const getV1CryptocurrencyAirdrop = <ThrowOnError extends boolean = false>(options: Options<GetV1CryptocurrencyAirdropData, ThrowOnError>) => (options.client ?? client).get<GetV1CryptocurrencyAirdropResponses, GetV1CryptocurrencyAirdropErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
     url: '/v1/cryptocurrency/airdrop',
+    ...options
+});
+
+/**
+ * Token Unlocks List
+ *
+ * Returns a paginated list of every active cryptocurrency with a token unlock (vesting) schedule that CoinMarketCap tracks. Each coin shows how much of its max supply is unlocked, still locked and not covered by the schedule, and the date, size and value of its next unlock. This is the table on the [CoinMarketCap Token Unlocks page](https://coinmarketcap.com/token-unlocks/). When you call it without any filters, it returns coins sorted by their next unlock date, soonest first.
+ *
+ * By default, the list leaves out coins whose next unlock is a small unlock and coins with no upcoming unlock, like the website with its **Small Unlocks** toggle switched off. Pass `include_small_unlocks=true` to include them. `total_size` counts the coins after this filter.
+ *
+ * Every `*_amount` field is a number of tokens, and every `*_percentage` field is percentage points of the coin's max supply (`41.8721` means 41.8721%). Prices and values are in `quotes[]`, one entry per convert currency: `unlocked_market_cap` is `price` × `unlocked_amount`, and `next_unlock_value` is `price` × `next_unlock.amount`.
+ *
+ * To look up specific coins without paging or sorting, including inactive coins, use [/v5/cryptocurrency/token-unlocks/latest](/pro-api-reference/cryptocurrency#token-unlocks-latest). For how each coin's supply is split between holder groups, use [/v5/cryptocurrency/token-unlocks/allocations](/pro-api-reference/cryptocurrency#token-unlock-allocations).
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * **Cache / Update frequency:** Every 60 seconds or faster. `schedule_last_updated` shows when CoinMarketCap last updated a coin's unlock schedule.
+ * **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first.
+ * **CMC equivalent page:** [coinmarketcap.com/token-unlocks/](https://coinmarketcap.com/token-unlocks/)
+ */
+export const getV5CryptocurrencyTokenUnlocksList = <ThrowOnError extends boolean = false>(options?: Options<GetV5CryptocurrencyTokenUnlocksListData, ThrowOnError>) => (options?.client ?? client).get<GetV5CryptocurrencyTokenUnlocksListResponses, GetV5CryptocurrencyTokenUnlocksListErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/cryptocurrency/token-unlocks/list',
+    ...options
+});
+
+/**
+ * Token Unlocks Latest
+ *
+ * Returns the current token unlock state of the cryptocurrencies you pass by `crypto_id`, `crypto_slug` or `symbol`: unlocked, locked and untracked supply, the unlocked market cap, the next unlock, and whether the project reported the schedule itself. This is the summary at the top of the **Token Unlocks** tab on a coin page. Each coin is the same object that [/v5/cryptocurrency/token-unlocks/list](/pro-api-reference/cryptocurrency#token-unlocks-list) returns, in the order you requested, without paging or sorting. Inactive coins are returned too. You can pass up to 100 identifiers per request.
+ *
+ * By default `next_unlock` skips small unlocks: it is the coin's next unlock that isn't small, or `null` if there is none, for example after vesting has finished. Pass `include_small_unlocks=true` to get the very next unlock, small or not. This setting never leaves a coin out.
+ *
+ * Every `*_amount` field is a number of tokens, and every `*_percentage` field is percentage points of the coin's max supply. Prices and values are in `quotes[]`, one entry per convert currency.
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * **Cache / Update frequency:** Every 60 seconds or faster. `schedule_last_updated` shows when CoinMarketCap last updated a coin's unlock schedule.
+ * **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first.
+ * **CMC equivalent page:** the summary on a coin page's Token Unlocks tab, e.g. [coinmarketcap.com/currencies/arbitrum/#token_unlocks](https://coinmarketcap.com/currencies/arbitrum/#token_unlocks)
+ */
+export const getV5CryptocurrencyTokenUnlocksLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV5CryptocurrencyTokenUnlocksLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV5CryptocurrencyTokenUnlocksLatestResponses, GetV5CryptocurrencyTokenUnlocksLatestErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/cryptocurrency/token-unlocks/latest',
+    ...options
+});
+
+/**
+ * Token Unlock Allocations
+ *
+ * Returns how each cryptocurrency's supply is split between its allocations, for example Investors, Team or Treasury, and how much of each allocation has unlocked so far. This is the **Allocation** chart on a coin page's Token Unlocks tab. Coins are returned in the order you requested and allocations in the project's own order. You can pass up to 100 identifiers per request.
+ *
+ * `total_percentage` and `unlocked_percentage` are percentage points of the coin's max supply, so they match the project's published tokenomics. `unlock_progress` is the exception: it is the share of the allocation's own total that has unlocked, so `100` means the allocation is fully vested. Allocation names are the project's own labels and are not normalised across projects. The totals always count every unlock, small ones included.
+ *
+ * This endpoint returns no prices, so it takes no `convert` or `convert_id`. For the next unlock and its value, use [/v5/cryptocurrency/token-unlocks/latest](/pro-api-reference/cryptocurrency#token-unlocks-latest).
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * **Cache / Update frequency:** Every 60 seconds or faster. `schedule_last_updated` shows when CoinMarketCap last updated a coin's unlock schedule.
+ * **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up).
+ * **CMC equivalent page:** the Allocation chart on a coin page's Token Unlocks tab, e.g. [coinmarketcap.com/currencies/arbitrum/#token_unlocks](https://coinmarketcap.com/currencies/arbitrum/#token_unlocks)
+ */
+export const getV5CryptocurrencyTokenUnlocksAllocations = <ThrowOnError extends boolean = false>(options?: Options<GetV5CryptocurrencyTokenUnlocksAllocationsData, ThrowOnError>) => (options?.client ?? client).get<GetV5CryptocurrencyTokenUnlocksAllocationsResponses, GetV5CryptocurrencyTokenUnlocksAllocationsErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/cryptocurrency/token-unlocks/allocations',
     ...options
 });
 
@@ -745,7 +819,7 @@ export const getV1ExchangeMap = <ThrowOnError extends boolean = false>(options?:
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 1 minute.
+ * **Cache / Update frequency:** Every 1 minute. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 exchanges returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our latest exchange listing and ranking pages like [coinmarketcap.com/rankings/exchanges/](https://coinmarketcap.com/rankings/exchanges/).
  *
@@ -774,7 +848,7 @@ export const getV1ExchangeListingsLatest = <ThrowOnError extends boolean = false
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 60 seconds.
+ * **Cache / Update frequency:** Every 60 seconds. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 exchanges returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Latest market data summary for specific exchanges like [coinmarketcap.com/rankings/exchanges/](https://coinmarketcap.com/rankings/exchanges/).
  *
@@ -1005,7 +1079,7 @@ export const getV1ToolsPostman = <ThrowOnError extends boolean = false>(options?
  * - Professional (Latest market price conversions + 12 months historical)
  * - Enterprise (Latest market price conversions + up to 6 years historical)
  *
- * **Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency rates.
+ * **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.
  * **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).
  */
@@ -1039,7 +1113,7 @@ export const getV1ToolsPriceconversion = <ThrowOnError extends boolean = false>(
  *
  * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
  *
- * **Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency rates.
+ * **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.
  * **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).
  */
@@ -1261,7 +1335,7 @@ export const getV1ContentPostsTop = <ThrowOnError extends boolean = false>(optio
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 60 seconds.
+ * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 200 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).
  *
@@ -1424,7 +1498,7 @@ export const getV2CryptocurrencyOhlcvHistorical = <ThrowOnError extends boolean 
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 10 minutes. Additional OHLCV intervals and 1 minute updates will be available in the future.
+ * **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the future.
  * **Plan credit use:** 1 call credit per 100 OHLCV values returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** No equivalent, this data is only available via API.
  */
@@ -1527,7 +1601,7 @@ export const getV1CryptocurrencyQuotesHistorical = <ThrowOnError extends boolean
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 60 seconds.
+ * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).
  *
@@ -1856,7 +1930,7 @@ export const getV1GlobalmetricsQuotesHistorical = <ThrowOnError extends boolean 
  *
  * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
  *
- * **Cache / Update frequency:** Every 5 minute.
+ * **Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** The latest aggregate global market stats ticker across all CMC pages like [coinmarketcap.com](https://coinmarketcap.com/).
  */
@@ -1936,7 +2010,7 @@ export const getV2CryptocurrencyQuotesHistorical = <ThrowOnError extends boolean
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 60 seconds.
+ * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).
  *
@@ -2856,7 +2930,7 @@ export const getV5RealWorldAssetsInfo = <ThrowOnError extends boolean = false>(o
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 1 minute.
+ * **Cache / Update frequency:** Every 1 minute. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 RWA assets returned (rounded up), plus 1 credit per `convert`/`convert_id` beyond the first.
  */
 export const getV5RealWorldAssetsAssetsList = <ThrowOnError extends boolean = false>(options?: Options<GetV5RealWorldAssetsAssetsListData, ThrowOnError>) => (options?.client ?? client).get<GetV5RealWorldAssetsAssetsListResponses, GetV5RealWorldAssetsAssetsListErrors, ThrowOnError>({
@@ -2900,7 +2974,7 @@ export const getV5RealWorldAssetsMarketPairsList = <ThrowOnError extends boolean
  * - Professional
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 60 seconds.
+ * **Cache / Update frequency:** Every 60 seconds. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 RWA assets returned (rounded up), plus 1 credit per `convert`/`convert_id` beyond the first.
  */
 export const getV5RealWorldAssetsQuotesLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV5RealWorldAssetsQuotesLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV5RealWorldAssetsQuotesLatestResponses, GetV5RealWorldAssetsQuotesLatestErrors, ThrowOnError>({

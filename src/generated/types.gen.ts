@@ -4,6 +4,258 @@ export type ClientOptions = {
     baseUrl: 'https://pro-api.coinmarketcap.com' | (string & {});
 };
 
+/**
+ * One cryptocurrency's token unlock state.
+ */
+export type TokenUnlocksCryptocurrencyObject = {
+    /**
+     * CoinMarketCap cryptocurrency ID.
+     */
+    crypto_id?: number;
+    /**
+     * Cryptocurrency name.
+     */
+    name?: string;
+    /**
+     * Cryptocurrency symbol.
+     */
+    symbol?: string;
+    /**
+     * Cryptocurrency slug.
+     */
+    slug?: string;
+    /**
+     * The coin's CoinMarketCap market-cap rank. `null` when the coin is unranked.
+     */
+    cmc_rank?: number | null;
+    /**
+     * Max supply, the base for every `*_percentage` field. `null` when the supply has no cap.
+     */
+    max_supply?: number | null;
+    /**
+     * `true` when the coin's supply has no cap.
+     */
+    infinite_supply?: boolean;
+    /**
+     * Total supply.
+     */
+    total_supply?: number;
+    /**
+     * Circulating supply verified by CoinMarketCap.
+     */
+    circulating_supply?: number;
+    /**
+     * Circulating supply reported by the project. `null` if the project hasn't reported one.
+     */
+    self_reported_circulating_supply?: number | null;
+    /**
+     * Tokens unlocked to date under the schedule. This is the Unlocked Circulating Supply (UCS) shown on the coin page.
+     */
+    unlocked_amount?: number;
+    /**
+     * Tokens still locked under the schedule.
+     */
+    locked_amount?: number;
+    /**
+     * Part of the max supply that the schedule doesn't cover: max supply minus `unlocked_amount` and `locked_amount`.
+     */
+    untracked_amount?: number;
+    /**
+     * `unlocked_amount` as percentage points of max supply (`41.8721` means 41.8721%).
+     */
+    unlocked_percentage?: number;
+    /**
+     * `locked_amount` as percentage points of max supply.
+     */
+    locked_percentage?: number;
+    /**
+     * `untracked_amount` as percentage points of max supply.
+     */
+    untracked_percentage?: number;
+    /**
+     * `true` when the project supplied the unlock schedule itself.
+     */
+    self_reported?: boolean;
+    /**
+     * When CoinMarketCap last updated this coin's unlock schedule. For the time of the price, see `quotes[].last_updated`.
+     */
+    schedule_last_updated?: string;
+    /**
+     * The coin's next unlock. Unless `include_small_unlocks=true`, it is the next unlock that isn't small. `null` when there is none, for example after vesting has finished.
+     */
+    next_unlock?: {
+        /**
+         * Time of the unlock.
+         */
+        date?: string;
+        /**
+         * Tokens released.
+         */
+        amount?: number;
+        /**
+         * `amount` as percentage points of max supply.
+         */
+        amount_percentage?: number;
+        /**
+         * `true` when CoinMarketCap counts this unlock as small, the same rule as the website's **Small Unlocks** toggle. Can only be `true` with `include_small_unlocks=true`.
+         */
+        is_small_unlock?: boolean;
+        /**
+         * How the unlock splits between the coin's allocations.
+         */
+        allocations?: Array<{
+            /**
+             * The project's own label for the allocation, for example `Investors` or `Team`. Names are not normalised across projects.
+             */
+            allocation_name?: string;
+            /**
+             * How this allocation vests.
+             */
+            vesting_type?: 'linear' | 'cliff' | 'tge' | 'non_linear' | 'inflationary' | 'deflationary';
+            /**
+             * Tokens released from this allocation.
+             */
+            amount?: number;
+        }>;
+    } | null;
+    /**
+     * One entry per requested convert currency.
+     */
+    quotes?: Array<{
+        /**
+         * CoinMarketCap ID of the convert currency (e.g. `2781` for USD).
+         */
+        crypto_id?: number;
+        /**
+         * Symbol of the convert currency (e.g. `USD`).
+         */
+        symbol?: string;
+        /**
+         * The coin's latest price in the convert currency.
+         */
+        price?: number;
+        /**
+         * Unlocked market cap (UMC): `price` × `unlocked_amount`.
+         */
+        unlocked_market_cap?: number;
+        /**
+         * Value of the next unlock: `price` × `next_unlock.amount`. `null` when `next_unlock` is `null`.
+         */
+        next_unlock_value?: number | null;
+        /**
+         * Time of the price used.
+         */
+        last_updated?: string;
+    }>;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type TokenUnlocksListResultsObject = {
+    /**
+     * One object per cryptocurrency, ordered by `sort` / `sort_dir`.
+     */
+    cryptocurrencies?: Array<TokenUnlocksCryptocurrencyObject>;
+    /**
+     * Total number of matching cryptocurrencies across all pages.
+     */
+    total_size?: number;
+    /**
+     * `true` if more records exist beyond this page, else `false`.
+     */
+    has_more?: boolean;
+};
+
+export type TokenUnlocksListResponseModel = {
+    data: TokenUnlocksListResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type TokenUnlocksLatestResultsObject = {
+    /**
+     * One object per requested cryptocurrency, in request order.
+     */
+    cryptocurrencies?: Array<TokenUnlocksCryptocurrencyObject>;
+};
+
+export type TokenUnlocksLatestResponseModel = {
+    data: TokenUnlocksLatestResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type TokenUnlockAllocationsResultsObject = {
+    /**
+     * One object per requested cryptocurrency, in request order.
+     */
+    cryptocurrencies?: Array<{
+        /**
+         * CoinMarketCap cryptocurrency ID.
+         */
+        crypto_id?: number;
+        /**
+         * Cryptocurrency name.
+         */
+        name?: string;
+        /**
+         * Cryptocurrency symbol.
+         */
+        symbol?: string;
+        /**
+         * Cryptocurrency slug.
+         */
+        slug?: string;
+        /**
+         * Max supply, the base for every `*_percentage` field. `null` when the supply has no cap.
+         */
+        max_supply?: number | null;
+        /**
+         * When CoinMarketCap last updated this coin's unlock schedule.
+         */
+        schedule_last_updated?: string;
+        /**
+         * One entry per allocation, in the project's own order.
+         */
+        allocations?: Array<{
+            /**
+             * The project's own label for the allocation, for example `Investors` or `Team`. Names are not normalised across projects.
+             */
+            allocation_name?: string;
+            /**
+             * Tokens assigned to this allocation over the whole schedule.
+             */
+            total_amount?: number;
+            /**
+             * `total_amount` as percentage points of max supply.
+             */
+            total_percentage?: number;
+            /**
+             * Tokens of this allocation unlocked to date.
+             */
+            unlocked_amount?: number;
+            /**
+             * `unlocked_amount` as percentage points of max supply.
+             */
+            unlocked_percentage?: number;
+            /**
+             * Share of this allocation's own total that has unlocked: `unlocked_amount` / `total_amount` × 100. `100` means fully vested.
+             */
+            unlock_progress?: number;
+        }>;
+    }>;
+};
+
+export type TokenUnlockAllocationsResponseModel = {
+    data: TokenUnlockAllocationsResultsObject;
+    status?: ApiStatusObject;
+};
+
 export type V1DexHoldersTrendListResponseModel = {
     data: Array<HolderTrendVo>;
     status?: ApiStatusObject;
@@ -7700,8 +7952,8 @@ export type CryptocurrencyOhlcvHistoricalV5ResponseModel = {
      * | 4 | Volume |
      * | 5 | Market cap |
      * | 6 | Open time - start of the period (ISO 8601, UTC) |
-     * | 7 | High time - time of the high price |
-     * | 8 | Low time - time of the low price |
+     * | 7 | High time - time of the high price (`null` for `1m`) |
+     * | 8 | Low time - time of the low price (`null` for `1m`) |
      * | 9 | Close time - end of the period |
      */
     data: Array<CryptocurrencyOhlcvHistoricalV5Candle>;
@@ -10689,9 +10941,9 @@ export type GetV5CryptocurrencyOhlcvHistoricalData = {
          */
         slug?: string;
         /**
-         * Candle period. `15m`, `1h` and `4h` start on UTC quarter-hours, hours and 4-hour blocks, `1d` on UTC days, `1w` on Mondays at 00:00 UTC, and `1M` on the first day of each month at 00:00 UTC. Values are case-sensitive: `1M` is a month, and `1m` is not accepted.
+         * Candle period. `1m` starts on UTC minutes, `15m`, `1h` and `4h` on UTC quarter-hours, hours and 4-hour blocks, `1d` on UTC days, `1w` on Mondays at 00:00 UTC, and `1M` on the first day of each month at 00:00 UTC. Values are case-sensitive: `1m` is a minute and `1M` is a month.
          */
-        interval: '15m' | '1h' | '4h' | '1d' | '1w' | '1M';
+        interval: '1m' | '15m' | '1h' | '4h' | '1d' | '1w' | '1M';
         /**
          * Start of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to the start of its interval period. See the time window rules above.
          */
@@ -11561,6 +11813,220 @@ export type GetV1CryptocurrencyAirdropResponses = {
 };
 
 export type GetV1CryptocurrencyAirdropResponse = GetV1CryptocurrencyAirdropResponses[keyof GetV1CryptocurrencyAirdropResponses];
+
+export type GetV5CryptocurrencyTokenUnlocksListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Optionally filter to one or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `37456,29370`. Cannot be combined with `crypto_slug` or `symbol`.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively filter by comma-separated cryptocurrency slugs. Example: `openledger,ta-da`. Cannot be combined with `crypto_id` or `symbol`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively filter by comma-separated cryptocurrency symbols. Example: `OPEN,TADA`. Cannot be combined with `crypto_id` or `crypto_slug`.
+         */
+        symbol?: string;
+        /**
+         * Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones. When `false`, any such identifier fails the request with `4001`.
+         */
+        skip_invalid?: boolean;
+        /**
+         * Pass `true` to include coins whose next unlock is a small unlock and coins with no upcoming unlock. By default they are left out, like the website's **Small Unlocks** toggle switched off, and `next_unlock` is the coin's next unlock that isn't small.
+         */
+        include_small_unlocks?: boolean;
+        /**
+         * Field to sort the list by. When sorting by `next_unlock_date`, coins with no upcoming unlock come last.
+         */
+        sort?: 'next_unlock_date' | 'unlocked_percentage' | 'next_unlock_amount_percentage' | 'cmc_rank';
+        /**
+         * Direction to order against the `sort` field.
+         */
+        sort_dir?: 'asc' | 'desc';
+        /**
+         * Optionally offset the start (1-based index) of the paginated list of items to return.
+         */
+        start?: number;
+        /**
+         * Optionally specify the number of results to return. Use with `start` to page through the list.
+         */
+        limit?: number;
+        /**
+         * Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Example: `EUR,BTC`. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.
+         */
+        convert?: string;
+        /**
+         * Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example: `convert_id=2781`. Cannot be used with `convert`. Defaults to `2781` (USD) when both are omitted.
+         */
+        convert_id?: string;
+    };
+    url: '/v5/cryptocurrency/token-unlocks/list';
+};
+
+export type GetV5CryptocurrencyTokenUnlocksListErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksListError = GetV5CryptocurrencyTokenUnlocksListErrors[keyof GetV5CryptocurrencyTokenUnlocksListErrors];
+
+export type GetV5CryptocurrencyTokenUnlocksListResponses = {
+    /**
+     * Successful
+     */
+    200: TokenUnlocksListResponseModel;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksListResponse = GetV5CryptocurrencyTokenUnlocksListResponses[keyof GetV5CryptocurrencyTokenUnlocksListResponses];
+
+export type GetV5CryptocurrencyTokenUnlocksLatestData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `11841,20947`. One of `crypto_id`, `crypto_slug` or `symbol` is required, and only one of them can be used per request.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively pass one or more comma-separated cryptocurrency slugs. Example: `arbitrum,sui`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively pass one or more comma-separated cryptocurrency symbols. Example: `ARB,SUI`.
+         */
+        symbol?: string;
+        /**
+         * Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones. When `false`, any such identifier fails the request with `4001`.
+         */
+        skip_invalid?: boolean;
+        /**
+         * Pass `true` to make `next_unlock` the coin's very next unlock, small or not. By default it skips small unlocks.
+         */
+        include_small_unlocks?: boolean;
+        /**
+         * Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Example: `EUR,BTC`. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.
+         */
+        convert?: string;
+        /**
+         * Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example: `convert_id=2781`. Cannot be used with `convert`. Defaults to `2781` (USD) when both are omitted.
+         */
+        convert_id?: string;
+    };
+    url: '/v5/cryptocurrency/token-unlocks/latest';
+};
+
+export type GetV5CryptocurrencyTokenUnlocksLatestErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksLatestError = GetV5CryptocurrencyTokenUnlocksLatestErrors[keyof GetV5CryptocurrencyTokenUnlocksLatestErrors];
+
+export type GetV5CryptocurrencyTokenUnlocksLatestResponses = {
+    /**
+     * Successful
+     */
+    200: TokenUnlocksLatestResponseModel;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksLatestResponse = GetV5CryptocurrencyTokenUnlocksLatestResponses[keyof GetV5CryptocurrencyTokenUnlocksLatestResponses];
+
+export type GetV5CryptocurrencyTokenUnlocksAllocationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `11841,20947`. One of `crypto_id`, `crypto_slug` or `symbol` is required, and only one of them can be used per request.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively pass one or more comma-separated cryptocurrency slugs. Example: `arbitrum,sui`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively pass one or more comma-separated cryptocurrency symbols. Example: `ARB,SUI`.
+         */
+        symbol?: string;
+        /**
+         * Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones. When `false`, any such identifier fails the request with `4001`.
+         */
+        skip_invalid?: boolean;
+    };
+    url: '/v5/cryptocurrency/token-unlocks/allocations';
+};
+
+export type GetV5CryptocurrencyTokenUnlocksAllocationsErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksAllocationsError = GetV5CryptocurrencyTokenUnlocksAllocationsErrors[keyof GetV5CryptocurrencyTokenUnlocksAllocationsErrors];
+
+export type GetV5CryptocurrencyTokenUnlocksAllocationsResponses = {
+    /**
+     * Successful
+     */
+    200: TokenUnlockAllocationsResponseModel;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksAllocationsResponse = GetV5CryptocurrencyTokenUnlocksAllocationsResponses[keyof GetV5CryptocurrencyTokenUnlocksAllocationsResponses];
 
 export type GetV1CryptocurrencyMultiplierData = {
     body?: never;

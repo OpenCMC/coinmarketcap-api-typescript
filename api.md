@@ -2,7 +2,7 @@
 
 Version: `3.0.3`
 
-Total endpoints: **112**
+Total endpoints: **115**
 
 ---
 
@@ -13,7 +13,7 @@ Total endpoints: **112**
 - [Community](#community) (2 endpoints)
 - [Content](#content) (4 endpoints)
 - [Crypto Others](#crypto-others) (1 endpoints)
-- [Cryptocurrency](#cryptocurrency) (19 endpoints)
+- [Cryptocurrency](#cryptocurrency) (22 endpoints)
 - [Deprecated](#deprecated) (23 endpoints)
 - [Derivatives](#derivatives) (6 endpoints)
 - [Exchange](#exchange) (7 endpoints)
@@ -641,11 +641,72 @@ Function: `getV5CryptocurrencyOhlcvHistorical`
 |------|------|----------|-------------|
 | `id` | string | No | One CoinMarketCap cryptocurrency ID. Example: `1`. Send either `id` or `slug`. |
 | `slug` | string | No | Alternatively, one cryptocurrency slug. Example: `bitcoin`. Send either `id` or  |
-| `interval` | string | Yes | Candle period. `15m`, `1h` and `4h` start on UTC quarter-hours, hours and 4-hour |
+| `interval` | string | Yes | Candle period. `1m` starts on UTC minutes, `15m`, `1h` and `4h` on UTC quarter-h |
 | `time_start` | string | No | Start of the window, inclusive, as a Unix timestamp or ISO 8601. Rounded down to |
 | `time_end` | string | No | End of the window, inclusive, as a Unix timestamp or ISO 8601. When you also sen |
 | `count` | integer | No | Number of candle periods to return, from 1 to 10000. Defaults to 10 unless you s |
 | `convert_id` | string | No | One CoinMarketCap currency ID to return prices, volume and market cap in. Exampl |
+
+---
+
+### `GET` /v5/cryptocurrency/token-unlocks/allocations
+
+**Token Unlock Allocations**
+
+Function: `getV5CryptocurrencyTokenUnlocksAllocations`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `11841,20 |
+| `crypto_slug` | string | No | Alternatively pass one or more comma-separated cryptocurrency slugs. Example: `a |
+| `symbol` | string | No | Alternatively pass one or more comma-separated cryptocurrency symbols. Example:  |
+| `skip_invalid` | boolean | No | Pass `true` to skip identifiers that don't exist or have no token unlock schedul |
+
+---
+
+### `GET` /v5/cryptocurrency/token-unlocks/latest
+
+**Token Unlocks Latest**
+
+Function: `getV5CryptocurrencyTokenUnlocksLatest`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `11841,20 |
+| `crypto_slug` | string | No | Alternatively pass one or more comma-separated cryptocurrency slugs. Example: `a |
+| `symbol` | string | No | Alternatively pass one or more comma-separated cryptocurrency symbols. Example:  |
+| `skip_invalid` | boolean | No | Pass `true` to skip identifiers that don't exist or have no token unlock schedul |
+| `include_small_unlocks` | boolean | No | Pass `true` to make `next_unlock` the coin's very next unlock, small or not. By  |
+| `convert` | string | No | Optionally calculate prices and values in up to 120 fiat or cryptocurrency conve |
+| `convert_id` | string | No | Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example:  |
+
+---
+
+### `GET` /v5/cryptocurrency/token-unlocks/list
+
+**Token Unlocks List**
+
+Function: `getV5CryptocurrencyTokenUnlocksList`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | Optionally filter to one or more comma-separated CoinMarketCap cryptocurrency ID |
+| `crypto_slug` | string | No | Alternatively filter by comma-separated cryptocurrency slugs. Example: `openledg |
+| `symbol` | string | No | Alternatively filter by comma-separated cryptocurrency symbols. Example: `OPEN,T |
+| `skip_invalid` | boolean | No | Pass `true` to skip identifiers that don't exist or have no token unlock schedul |
+| `include_small_unlocks` | boolean | No | Pass `true` to include coins whose next unlock is a small unlock and coins with  |
+| `sort` | string | No | Field to sort the list by. When sorting by `next_unlock_date`, coins with no upc |
+| `sort_dir` | string | No | Direction to order against the `sort` field. |
+| `start` | integer | No | Optionally offset the start (1-based index) of the paginated list of items to re |
+| `limit` | integer | No | Optionally specify the number of results to return. Use with `start` to page thr |
+| `convert` | string | No | Optionally calculate prices and values in up to 120 fiat or cryptocurrency conve |
+| `convert_id` | string | No | Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example:  |
 
 ---
 
