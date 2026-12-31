@@ -58,7 +58,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.0",
     "@types/node": "^20.17.0",
-    "publint": "^0.2.12",
+    "publint": "^0.3.25",
     "tsx": "^4.19.0",
     "typescript": "^5.8.0"
   },
