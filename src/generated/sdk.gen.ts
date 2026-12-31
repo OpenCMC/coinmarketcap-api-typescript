@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, Options as Options2, TDataShape } from './client/index.js';
-import type { BatchGetTokenPriceData, BatchGetTokenPriceResponses, BatchQueryTokensData, BatchQueryTokensResponses, GetGainerLoserListData, GetGainerLoserListResponses, GetHolderCountData, GetHolderCountResponses, GetHolderDetailData, GetHolderDetailResponses, GetHoldersData, GetHoldersResponses, GetHolderTagCountData, GetHolderTagCountResponses, GetHoldTrendListData, GetHoldTrendListResponses, GetKlineCandlesData, GetKlineCandlesResponses, GetKlinePointsData, GetKlinePointsResponses, GetLatestListingsData, GetLatestListingsResponses, GetLatestPairsQuotesData, GetLatestPairsQuotesResponses, GetLiquidityChangeListData, GetLiquidityChangeListResponses, GetListingsInfoData, GetListingsInfoResponses, GetMemeListData, GetMemeListResponses, GetNetworksData, GetNetworksResponses, GetNewListData, GetNewListResponses, GetPairsHistoricalOhlcvData, GetPairsHistoricalOhlcvResponses, GetPairsLatestOhlcvData, GetPairsLatestOhlcvResponses, GetPairsLatestTradeData, GetPairsLatestTradeResponses, GetPlatformDetailData, GetPlatformDetailResponses, GetPlatformListData, GetPlatformListResponses, GetSecurityDetailData, GetSecurityDetailResponses, GetSpotPairsLatestData, GetSpotPairsLatestResponses, GetSwapListData, GetSwapListResponses, GetTokenData, GetTokenPoolsData, GetTokenPoolsResponses, GetTokenPriceData, GetTokenPriceResponses, GetTokenResponses, GetTrendingListData, GetTrendingListResponses, GetV1AltcoinSeasonIndexHistoricalData, GetV1AltcoinSeasonIndexHistoricalErrors, GetV1AltcoinSeasonIndexHistoricalResponses, GetV1AltcoinSeasonIndexLatestData, GetV1AltcoinSeasonIndexLatestErrors, GetV1AltcoinSeasonIndexLatestResponses, GetV1BlockchainStatisticsLatestData, GetV1BlockchainStatisticsLatestErrors, GetV1BlockchainStatisticsLatestResponses, GetV1CommunityTrendingTokenData, GetV1CommunityTrendingTokenErrors, GetV1CommunityTrendingTokenResponses, GetV1CommunityTrendingTopicData, GetV1CommunityTrendingTopicErrors, GetV1CommunityTrendingTopicResponses, GetV1ContentLatestData, GetV1ContentLatestErrors, GetV1ContentLatestResponses, GetV1ContentPostsCommentsData, GetV1ContentPostsCommentsErrors, GetV1ContentPostsCommentsResponses, GetV1ContentPostsLatestData, GetV1ContentPostsLatestErrors, GetV1ContentPostsLatestResponses, GetV1ContentPostsTopData, GetV1ContentPostsTopErrors, GetV1ContentPostsTopResponses, GetV1CryptocurrencyAirdropData, GetV1CryptocurrencyAirdropErrors, GetV1CryptocurrencyAirdropResponses, GetV1CryptocurrencyAirdropsData, GetV1CryptocurrencyAirdropsErrors, GetV1CryptocurrencyAirdropsResponses, GetV1CryptocurrencyCategoriesData, GetV1CryptocurrencyCategoriesErrors, GetV1CryptocurrencyCategoriesResponses, GetV1CryptocurrencyCategoryData, GetV1CryptocurrencyCategoryErrors, GetV1CryptocurrencyCategoryResponses, GetV1CryptocurrencyInfoData, GetV1CryptocurrencyInfoErrors, GetV1CryptocurrencyInfoResponses, GetV1CryptocurrencyListingsHistoricalData, GetV1CryptocurrencyListingsHistoricalErrors, GetV1CryptocurrencyListingsHistoricalResponses, GetV1CryptocurrencyListingsLatestData, GetV1CryptocurrencyListingsLatestErrors, GetV1CryptocurrencyListingsLatestResponses, GetV1CryptocurrencyListingsNewData, GetV1CryptocurrencyListingsNewErrors, GetV1CryptocurrencyListingsNewResponses, GetV1CryptocurrencyMapData, GetV1CryptocurrencyMapErrors, GetV1CryptocurrencyMapResponses, GetV1CryptocurrencyMarketpairsLatestData, GetV1CryptocurrencyMarketpairsLatestErrors, GetV1CryptocurrencyMarketpairsLatestResponses, GetV1CryptocurrencyMultiplierData, GetV1CryptocurrencyMultiplierErrors, GetV1CryptocurrencyMultiplierResponses, GetV1CryptocurrencyOhlcvHistoricalData, GetV1CryptocurrencyOhlcvHistoricalErrors, GetV1CryptocurrencyOhlcvHistoricalResponses, GetV1CryptocurrencyOhlcvLatestData, GetV1CryptocurrencyOhlcvLatestErrors, GetV1CryptocurrencyOhlcvLatestResponses, GetV1CryptocurrencyPriceperformancestatsLatestData, GetV1CryptocurrencyPriceperformancestatsLatestErrors, GetV1CryptocurrencyPriceperformancestatsLatestResponses, GetV1CryptocurrencyQuotesHistoricalData, GetV1CryptocurrencyQuotesHistoricalErrors, GetV1CryptocurrencyQuotesHistoricalResponses, GetV1CryptocurrencyQuotesLatestData, GetV1CryptocurrencyQuotesLatestErrors, GetV1CryptocurrencyQuotesLatestResponses, GetV1CryptocurrencyTrendingGainerslosersData, GetV1CryptocurrencyTrendingGainerslosersErrors, GetV1CryptocurrencyTrendingGainerslosersResponses, GetV1CryptocurrencyTrendingLatestData, GetV1CryptocurrencyTrendingLatestErrors, GetV1CryptocurrencyTrendingLatestResponses, GetV1CryptocurrencyTrendingMostvisitedData, GetV1CryptocurrencyTrendingMostvisitedErrors, GetV1CryptocurrencyTrendingMostvisitedResponses, GetV1ExchangeAssetsData, GetV1ExchangeAssetsErrors, GetV1ExchangeAssetsResponses, GetV1ExchangeInfoData, GetV1ExchangeInfoErrors, GetV1ExchangeInfoResponses, GetV1ExchangeListingsLatestData, GetV1ExchangeListingsLatestErrors, GetV1ExchangeListingsLatestResponses, GetV1ExchangeMapData, GetV1ExchangeMapErrors, GetV1ExchangeMapResponses, GetV1ExchangeMarketpairsLatestData, GetV1ExchangeMarketpairsLatestErrors, GetV1ExchangeMarketpairsLatestResponses, GetV1ExchangeQuotesHistoricalData, GetV1ExchangeQuotesHistoricalErrors, GetV1ExchangeQuotesHistoricalResponses, GetV1ExchangeQuotesLatestData, GetV1ExchangeQuotesLatestErrors, GetV1ExchangeQuotesLatestResponses, GetV1FiatMapData, GetV1FiatMapErrors, GetV1FiatMapResponses, GetV1GlobalmetricsQuotesHistoricalData, GetV1GlobalmetricsQuotesHistoricalErrors, GetV1GlobalmetricsQuotesHistoricalResponses, GetV1GlobalmetricsQuotesLatestData, GetV1GlobalmetricsQuotesLatestErrors, GetV1GlobalmetricsQuotesLatestResponses, GetV1KeyInfoData, GetV1KeyInfoErrors, GetV1KeyInfoResponses, GetV1PartnersFlipsidecryptoFcasListingsLatestData, GetV1PartnersFlipsidecryptoFcasListingsLatestErrors, GetV1PartnersFlipsidecryptoFcasListingsLatestResponses, GetV1PartnersFlipsidecryptoFcasQuotesLatestData, GetV1PartnersFlipsidecryptoFcasQuotesLatestErrors, GetV1PartnersFlipsidecryptoFcasQuotesLatestResponses, GetV1SimplePriceData, GetV1SimplePriceErrors, GetV1SimplePriceResponses, GetV1ToolsPostmanData, GetV1ToolsPostmanErrors, GetV1ToolsPriceconversionData, GetV1ToolsPriceconversionErrors, GetV1ToolsPriceconversionResponses, GetV2CryptocurrencyInfoData, GetV2CryptocurrencyInfoErrors, GetV2CryptocurrencyInfoResponses, GetV2CryptocurrencyMarketpairsLatestData, GetV2CryptocurrencyMarketpairsLatestErrors, GetV2CryptocurrencyMarketpairsLatestResponses, GetV2CryptocurrencyOhlcvHistoricalData, GetV2CryptocurrencyOhlcvHistoricalErrors, GetV2CryptocurrencyOhlcvHistoricalResponses, GetV2CryptocurrencyOhlcvLatestData, GetV2CryptocurrencyOhlcvLatestErrors, GetV2CryptocurrencyOhlcvLatestResponses, GetV2CryptocurrencyPriceperformancestatsLatestData, GetV2CryptocurrencyPriceperformancestatsLatestErrors, GetV2CryptocurrencyPriceperformancestatsLatestResponses, GetV2CryptocurrencyQuotesHistoricalData, GetV2CryptocurrencyQuotesHistoricalErrors, GetV2CryptocurrencyQuotesHistoricalResponses, GetV2CryptocurrencyQuotesLatestData, GetV2CryptocurrencyQuotesLatestErrors, GetV2CryptocurrencyQuotesLatestResponses, GetV2DexMultiplierData, GetV2DexMultiplierErrors, GetV2DexMultiplierResponses, GetV2SimplePriceData, GetV2SimplePriceErrors, GetV2SimplePriceResponses, GetV2ToolsPriceconversionData, GetV2ToolsPriceconversionErrors, GetV2ToolsPriceconversionResponses, GetV3CryptocurrencyListingsLatestData, GetV3CryptocurrencyListingsLatestErrors, GetV3CryptocurrencyListingsLatestResponses, GetV3CryptocurrencyQuotesHistoricalData, GetV3CryptocurrencyQuotesHistoricalErrors, GetV3CryptocurrencyQuotesHistoricalResponses, GetV3CryptocurrencyQuotesLatestData, GetV3CryptocurrencyQuotesLatestResponses, GetV3FearandgreedHistoricalData, GetV3FearandgreedHistoricalErrors, GetV3FearandgreedHistoricalResponses, GetV3FearandgreedLatestData, GetV3FearandgreedLatestErrors, GetV3FearandgreedLatestResponses, GetV3IndexCmc100HistoricalData, GetV3IndexCmc100HistoricalErrors, GetV3IndexCmc100HistoricalResponses, GetV3IndexCmc100LatestData, GetV3IndexCmc100LatestErrors, GetV3IndexCmc100LatestResponses, GetV3IndexCmc20HistoricalData, GetV3IndexCmc20HistoricalErrors, GetV3IndexCmc20HistoricalResponses, GetV3IndexCmc20LatestData, GetV3IndexCmc20LatestErrors, GetV3IndexCmc20LatestResponses, GetV5CmcAiCoinsLatestData, GetV5CmcAiCoinsLatestErrors, GetV5CmcAiCoinsLatestResponses, GetV5CmcAiCoinsMapData, GetV5CmcAiCoinsMapErrors, GetV5CmcAiCoinsMapResponses, GetV5CmcAiLatestData, GetV5CmcAiLatestErrors, GetV5CmcAiLatestResponses, GetV5CryptocurrencyDerivativesMarketPairsListLatestData, GetV5CryptocurrencyDerivativesMarketPairsListLatestErrors, GetV5CryptocurrencyDerivativesMarketPairsListLatestResponses, GetV5CryptocurrencyOhlcvHistoricalData, GetV5CryptocurrencyOhlcvHistoricalErrors, GetV5CryptocurrencyOhlcvHistoricalResponses, GetV5CryptocurrencyTokenUnlocksAllocationsData, GetV5CryptocurrencyTokenUnlocksAllocationsErrors, GetV5CryptocurrencyTokenUnlocksAllocationsResponses, GetV5CryptocurrencyTokenUnlocksLatestData, GetV5CryptocurrencyTokenUnlocksLatestErrors, GetV5CryptocurrencyTokenUnlocksLatestResponses, GetV5CryptocurrencyTokenUnlocksListData, GetV5CryptocurrencyTokenUnlocksListErrors, GetV5CryptocurrencyTokenUnlocksListResponses, GetV5DerivativesLiquidationsCryptocurrencyListLatestData, GetV5DerivativesLiquidationsCryptocurrencyListLatestErrors, GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses, GetV5DerivativesLiquidationsExchangeListLatestData, GetV5DerivativesLiquidationsExchangeListLatestErrors, GetV5DerivativesLiquidationsExchangeListLatestResponses, GetV5DerivativesLiquidationsQuotesLatestData, GetV5DerivativesLiquidationsQuotesLatestErrors, GetV5DerivativesLiquidationsQuotesLatestResponses, GetV5ExchangeDerivativesListData, GetV5ExchangeDerivativesListErrors, GetV5ExchangeDerivativesListResponses, GetV5ExchangeDerivativesMarketPairsListLatestData, GetV5ExchangeDerivativesMarketPairsListLatestErrors, GetV5ExchangeDerivativesMarketPairsListLatestResponses, GetV5RealWorldAssetsAssetsListData, GetV5RealWorldAssetsAssetsListErrors, GetV5RealWorldAssetsAssetsListResponses, GetV5RealWorldAssetsInfoData, GetV5RealWorldAssetsInfoErrors, GetV5RealWorldAssetsInfoResponses, GetV5RealWorldAssetsIssuersData, GetV5RealWorldAssetsIssuersErrors, GetV5RealWorldAssetsIssuersListData, GetV5RealWorldAssetsIssuersListErrors, GetV5RealWorldAssetsIssuersListResponses, GetV5RealWorldAssetsIssuersResponses, GetV5RealWorldAssetsMapData, GetV5RealWorldAssetsMapErrors, GetV5RealWorldAssetsMapResponses, GetV5RealWorldAssetsMarketPairsListData, GetV5RealWorldAssetsMarketPairsListErrors, GetV5RealWorldAssetsMarketPairsListResponses, GetV5RealWorldAssetsQuotesHistoricalData, GetV5RealWorldAssetsQuotesHistoricalErrors, GetV5RealWorldAssetsQuotesHistoricalResponses, GetV5RealWorldAssetsQuotesLatestData, GetV5RealWorldAssetsQuotesLatestErrors, GetV5RealWorldAssetsQuotesLatestResponses, QueryTokenLiquidityData, QueryTokenLiquidityResponses, SearchData, SearchResponses } from './types.gen.js';
+import type { BatchGetTokenPriceData, BatchGetTokenPriceResponses, BatchQueryTokensData, BatchQueryTokensResponses, GetGainerLoserListData, GetGainerLoserListResponses, GetHolderCountData, GetHolderCountResponses, GetHolderDetailData, GetHolderDetailResponses, GetHoldersData, GetHoldersResponses, GetHolderTagCountData, GetHolderTagCountResponses, GetHoldTrendListData, GetHoldTrendListResponses, GetKlineCandlesData, GetKlineCandlesResponses, GetKlinePointsData, GetKlinePointsResponses, GetLatestPairsQuotesData, GetLatestPairsQuotesResponses, GetLiquidityChangeListData, GetLiquidityChangeListResponses, GetMemeListData, GetMemeListResponses, GetNewListData, GetNewListResponses, GetPlatformDetailData, GetPlatformDetailResponses, GetPlatformListData, GetPlatformListResponses, GetSecurityDetailData, GetSecurityDetailResponses, GetSpotPairsLatestData, GetSpotPairsLatestResponses, GetSwapListData, GetSwapListResponses, GetTokenData, GetTokenPoolsData, GetTokenPoolsResponses, GetTokenPriceData, GetTokenPriceResponses, GetTokenResponses, GetTrendingListData, GetTrendingListResponses, GetV1AltcoinSeasonIndexHistoricalData, GetV1AltcoinSeasonIndexHistoricalErrors, GetV1AltcoinSeasonIndexHistoricalResponses, GetV1AltcoinSeasonIndexLatestData, GetV1AltcoinSeasonIndexLatestErrors, GetV1AltcoinSeasonIndexLatestResponses, GetV1BlockchainStatisticsLatestData, GetV1BlockchainStatisticsLatestErrors, GetV1BlockchainStatisticsLatestResponses, GetV1CommunityTrendingTokenData, GetV1CommunityTrendingTokenErrors, GetV1CommunityTrendingTokenResponses, GetV1CommunityTrendingTopicData, GetV1CommunityTrendingTopicErrors, GetV1CommunityTrendingTopicResponses, GetV1ContentLatestData, GetV1ContentLatestErrors, GetV1ContentLatestResponses, GetV1ContentPostsCommentsData, GetV1ContentPostsCommentsErrors, GetV1ContentPostsCommentsResponses, GetV1ContentPostsLatestData, GetV1ContentPostsLatestErrors, GetV1ContentPostsLatestResponses, GetV1ContentPostsTopData, GetV1ContentPostsTopErrors, GetV1ContentPostsTopResponses, GetV1CryptocurrencyAirdropData, GetV1CryptocurrencyAirdropErrors, GetV1CryptocurrencyAirdropResponses, GetV1CryptocurrencyAirdropsData, GetV1CryptocurrencyAirdropsErrors, GetV1CryptocurrencyAirdropsResponses, GetV1CryptocurrencyCategoriesData, GetV1CryptocurrencyCategoriesErrors, GetV1CryptocurrencyCategoriesResponses, GetV1CryptocurrencyCategoryData, GetV1CryptocurrencyCategoryErrors, GetV1CryptocurrencyCategoryResponses, GetV1CryptocurrencyInfoData, GetV1CryptocurrencyInfoErrors, GetV1CryptocurrencyInfoResponses, GetV1CryptocurrencyListingsHistoricalData, GetV1CryptocurrencyListingsHistoricalErrors, GetV1CryptocurrencyListingsHistoricalResponses, GetV1CryptocurrencyListingsLatestData, GetV1CryptocurrencyListingsLatestErrors, GetV1CryptocurrencyListingsLatestResponses, GetV1CryptocurrencyListingsNewData, GetV1CryptocurrencyListingsNewErrors, GetV1CryptocurrencyListingsNewResponses, GetV1CryptocurrencyMapData, GetV1CryptocurrencyMapErrors, GetV1CryptocurrencyMapResponses, GetV1CryptocurrencyMarketpairsLatestData, GetV1CryptocurrencyMarketpairsLatestErrors, GetV1CryptocurrencyMarketpairsLatestResponses, GetV1CryptocurrencyMultiplierData, GetV1CryptocurrencyMultiplierErrors, GetV1CryptocurrencyMultiplierResponses, GetV1CryptocurrencyOhlcvHistoricalData, GetV1CryptocurrencyOhlcvHistoricalErrors, GetV1CryptocurrencyOhlcvHistoricalResponses, GetV1CryptocurrencyOhlcvLatestData, GetV1CryptocurrencyOhlcvLatestErrors, GetV1CryptocurrencyOhlcvLatestResponses, GetV1CryptocurrencyPriceperformancestatsLatestData, GetV1CryptocurrencyPriceperformancestatsLatestErrors, GetV1CryptocurrencyPriceperformancestatsLatestResponses, GetV1CryptocurrencyQuotesHistoricalData, GetV1CryptocurrencyQuotesHistoricalErrors, GetV1CryptocurrencyQuotesHistoricalResponses, GetV1CryptocurrencyQuotesLatestData, GetV1CryptocurrencyQuotesLatestErrors, GetV1CryptocurrencyQuotesLatestResponses, GetV1CryptocurrencyTrendingGainerslosersData, GetV1CryptocurrencyTrendingGainerslosersErrors, GetV1CryptocurrencyTrendingGainerslosersResponses, GetV1CryptocurrencyTrendingLatestData, GetV1CryptocurrencyTrendingLatestErrors, GetV1CryptocurrencyTrendingLatestResponses, GetV1CryptocurrencyTrendingMostvisitedData, GetV1CryptocurrencyTrendingMostvisitedErrors, GetV1CryptocurrencyTrendingMostvisitedResponses, GetV1ExchangeAssetsData, GetV1ExchangeAssetsErrors, GetV1ExchangeAssetsResponses, GetV1ExchangeInfoData, GetV1ExchangeInfoErrors, GetV1ExchangeInfoResponses, GetV1ExchangeListingsLatestData, GetV1ExchangeListingsLatestErrors, GetV1ExchangeListingsLatestResponses, GetV1ExchangeMapData, GetV1ExchangeMapErrors, GetV1ExchangeMapResponses, GetV1ExchangeMarketpairsLatestData, GetV1ExchangeMarketpairsLatestErrors, GetV1ExchangeMarketpairsLatestResponses, GetV1ExchangeQuotesHistoricalData, GetV1ExchangeQuotesHistoricalErrors, GetV1ExchangeQuotesHistoricalResponses, GetV1ExchangeQuotesLatestData, GetV1ExchangeQuotesLatestErrors, GetV1ExchangeQuotesLatestResponses, GetV1FiatMapData, GetV1FiatMapErrors, GetV1FiatMapResponses, GetV1GlobalmetricsQuotesHistoricalData, GetV1GlobalmetricsQuotesHistoricalErrors, GetV1GlobalmetricsQuotesHistoricalResponses, GetV1GlobalmetricsQuotesLatestData, GetV1GlobalmetricsQuotesLatestErrors, GetV1GlobalmetricsQuotesLatestResponses, GetV1KeyInfoData, GetV1KeyInfoErrors, GetV1KeyInfoResponses, GetV1PartnersFlipsidecryptoFcasListingsLatestData, GetV1PartnersFlipsidecryptoFcasListingsLatestErrors, GetV1PartnersFlipsidecryptoFcasListingsLatestResponses, GetV1PartnersFlipsidecryptoFcasQuotesLatestData, GetV1PartnersFlipsidecryptoFcasQuotesLatestErrors, GetV1PartnersFlipsidecryptoFcasQuotesLatestResponses, GetV1SimplePriceData, GetV1SimplePriceErrors, GetV1SimplePriceResponses, GetV1ToolsPostmanData, GetV1ToolsPostmanErrors, GetV1ToolsPostmanResponses, GetV1ToolsPriceconversionData, GetV1ToolsPriceconversionErrors, GetV1ToolsPriceconversionResponses, GetV2CryptocurrencyInfoData, GetV2CryptocurrencyInfoErrors, GetV2CryptocurrencyInfoResponses, GetV2CryptocurrencyMarketpairsLatestData, GetV2CryptocurrencyMarketpairsLatestErrors, GetV2CryptocurrencyMarketpairsLatestResponses, GetV2CryptocurrencyOhlcvHistoricalData, GetV2CryptocurrencyOhlcvHistoricalErrors, GetV2CryptocurrencyOhlcvHistoricalResponses, GetV2CryptocurrencyOhlcvLatestData, GetV2CryptocurrencyOhlcvLatestErrors, GetV2CryptocurrencyOhlcvLatestResponses, GetV2CryptocurrencyPriceperformancestatsLatestData, GetV2CryptocurrencyPriceperformancestatsLatestErrors, GetV2CryptocurrencyPriceperformancestatsLatestResponses, GetV2CryptocurrencyQuotesHistoricalData, GetV2CryptocurrencyQuotesHistoricalErrors, GetV2CryptocurrencyQuotesHistoricalResponses, GetV2CryptocurrencyQuotesLatestData, GetV2CryptocurrencyQuotesLatestErrors, GetV2CryptocurrencyQuotesLatestResponses, GetV2DexMultiplierData, GetV2DexMultiplierErrors, GetV2DexMultiplierResponses, GetV2SimplePriceData, GetV2SimplePriceErrors, GetV2SimplePriceResponses, GetV2ToolsPriceconversionData, GetV2ToolsPriceconversionErrors, GetV2ToolsPriceconversionResponses, GetV3CryptocurrencyListingsLatestData, GetV3CryptocurrencyListingsLatestErrors, GetV3CryptocurrencyListingsLatestResponses, GetV3CryptocurrencyQuotesHistoricalData, GetV3CryptocurrencyQuotesHistoricalErrors, GetV3CryptocurrencyQuotesHistoricalResponses, GetV3CryptocurrencyQuotesLatestData, GetV3CryptocurrencyQuotesLatestResponses, GetV3FearandgreedHistoricalData, GetV3FearandgreedHistoricalErrors, GetV3FearandgreedHistoricalResponses, GetV3FearandgreedLatestData, GetV3FearandgreedLatestErrors, GetV3FearandgreedLatestResponses, GetV3IndexCmc100HistoricalData, GetV3IndexCmc100HistoricalErrors, GetV3IndexCmc100HistoricalResponses, GetV3IndexCmc100LatestData, GetV3IndexCmc100LatestErrors, GetV3IndexCmc100LatestResponses, GetV3IndexCmc20HistoricalData, GetV3IndexCmc20HistoricalErrors, GetV3IndexCmc20HistoricalResponses, GetV3IndexCmc20LatestData, GetV3IndexCmc20LatestErrors, GetV3IndexCmc20LatestResponses, GetV5BlockchainStatisticsLatestData, GetV5BlockchainStatisticsLatestErrors, GetV5BlockchainStatisticsLatestResponses, GetV5CmcAiCoinsLatestData, GetV5CmcAiCoinsLatestErrors, GetV5CmcAiCoinsLatestResponses, GetV5CmcAiCoinsMapData, GetV5CmcAiCoinsMapErrors, GetV5CmcAiCoinsMapResponses, GetV5CmcAiLatestData, GetV5CmcAiLatestErrors, GetV5CmcAiLatestResponses, GetV5CryptocurrencyDerivativesMarketPairsListLatestData, GetV5CryptocurrencyDerivativesMarketPairsListLatestErrors, GetV5CryptocurrencyDerivativesMarketPairsListLatestResponses, GetV5CryptocurrencyOhlcvHistoricalData, GetV5CryptocurrencyOhlcvHistoricalErrors, GetV5CryptocurrencyOhlcvHistoricalResponses, GetV5CryptocurrencyTokenUnlocksAllocationsData, GetV5CryptocurrencyTokenUnlocksAllocationsErrors, GetV5CryptocurrencyTokenUnlocksAllocationsResponses, GetV5CryptocurrencyTokenUnlocksEventsData, GetV5CryptocurrencyTokenUnlocksEventsErrors, GetV5CryptocurrencyTokenUnlocksEventsResponses, GetV5CryptocurrencyTokenUnlocksLatestData, GetV5CryptocurrencyTokenUnlocksLatestErrors, GetV5CryptocurrencyTokenUnlocksLatestResponses, GetV5CryptocurrencyTokenUnlocksListData, GetV5CryptocurrencyTokenUnlocksListErrors, GetV5CryptocurrencyTokenUnlocksListResponses, GetV5CryptocurrencyTokenUnlocksScheduleData, GetV5CryptocurrencyTokenUnlocksScheduleErrors, GetV5CryptocurrencyTokenUnlocksScheduleResponses, GetV5DerivativesLiquidationsCryptocurrencyListLatestData, GetV5DerivativesLiquidationsCryptocurrencyListLatestErrors, GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses, GetV5DerivativesLiquidationsExchangeListLatestData, GetV5DerivativesLiquidationsExchangeListLatestErrors, GetV5DerivativesLiquidationsExchangeListLatestResponses, GetV5DerivativesLiquidationsMapCryptocurrencyListData, GetV5DerivativesLiquidationsMapCryptocurrencyListErrors, GetV5DerivativesLiquidationsMapCryptocurrencyListResponses, GetV5DerivativesLiquidationsMapLatestData, GetV5DerivativesLiquidationsMapLatestErrors, GetV5DerivativesLiquidationsMapLatestResponses, GetV5DerivativesLiquidationsMapMarketPairsListData, GetV5DerivativesLiquidationsMapMarketPairsListErrors, GetV5DerivativesLiquidationsMapMarketPairsListResponses, GetV5DerivativesLiquidationsQuotesLatestData, GetV5DerivativesLiquidationsQuotesLatestErrors, GetV5DerivativesLiquidationsQuotesLatestResponses, GetV5ExchangeDerivativesListData, GetV5ExchangeDerivativesListErrors, GetV5ExchangeDerivativesListResponses, GetV5ExchangeDerivativesMarketPairsListLatestData, GetV5ExchangeDerivativesMarketPairsListLatestErrors, GetV5ExchangeDerivativesMarketPairsListLatestResponses, GetV5RealWorldAssetsAssetsListData, GetV5RealWorldAssetsAssetsListErrors, GetV5RealWorldAssetsAssetsListResponses, GetV5RealWorldAssetsInfoData, GetV5RealWorldAssetsInfoErrors, GetV5RealWorldAssetsInfoResponses, GetV5RealWorldAssetsIssuersData, GetV5RealWorldAssetsIssuersErrors, GetV5RealWorldAssetsIssuersListData, GetV5RealWorldAssetsIssuersListErrors, GetV5RealWorldAssetsIssuersListResponses, GetV5RealWorldAssetsIssuersResponses, GetV5RealWorldAssetsMapData, GetV5RealWorldAssetsMapErrors, GetV5RealWorldAssetsMapResponses, GetV5RealWorldAssetsMarketPairsListData, GetV5RealWorldAssetsMarketPairsListErrors, GetV5RealWorldAssetsMarketPairsListResponses, GetV5RealWorldAssetsQuotesHistoricalData, GetV5RealWorldAssetsQuotesHistoricalErrors, GetV5RealWorldAssetsQuotesHistoricalResponses, GetV5RealWorldAssetsQuotesLatestData, GetV5RealWorldAssetsQuotesLatestErrors, GetV5RealWorldAssetsQuotesLatestResponses, QueryTokenLiquidityData, QueryTokenLiquidityResponses, SearchData, SearchResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -57,7 +57,11 @@ export const getV1ContentLatest = <ThrowOnError extends boolean = false>(options
  *
  * **No credit is needed when querying this endpoint.**
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Mapping data is updated only as needed, every 30 seconds.
  * **CMC equivalent pages:** No equivalent, this data is only available via API.
@@ -101,7 +105,11 @@ export const getV1CryptocurrencyMap = <ThrowOnError extends boolean = false>(opt
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \`convert\` option beyond the first.
@@ -202,7 +210,11 @@ export const getV1CryptocurrencyListingsHistorical = <ThrowOnError extends boole
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \`convert\` option beyond the first.
@@ -428,7 +440,11 @@ export const getV2CryptocurrencyPriceperformancestatsLatest = <ThrowOnError exte
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/cryptocurrency/info`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/cryptocurrency/info`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Static data is updated only as needed, every 30 seconds.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up).
@@ -526,7 +542,11 @@ export const getV1CryptocurrencyTrendingMostvisited = <ThrowOnError extends bool
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.
@@ -552,10 +572,16 @@ export const getV2SimplePrice = <ThrowOnError extends boolean = false>(options?:
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 60 seconds.
  * **Plan credit use:** 1 API call credit per request.
+ *
+ * @deprecated
  */
 export const getV1SimplePrice = <ThrowOnError extends boolean = false>(options: Options<GetV1SimplePriceData, ThrowOnError>) => (options.client ?? client).get<GetV1SimplePriceResponses, GetV1SimplePriceErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -576,7 +602,11 @@ export const getV1SimplePrice = <ThrowOnError extends boolean = false>(options: 
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/categories`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/categories`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 to 15 minutes.
  * **Plan credit use:** 1 API call credit per request + 1 call credit per 200 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.
@@ -601,7 +631,11 @@ export const getV1CryptocurrencyCategories = <ThrowOnError extends boolean = fal
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/category`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/category`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** For cryptocurrency quotes, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 15 minutes for category statistics.
  * **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.
@@ -735,6 +769,60 @@ export const getV5CryptocurrencyTokenUnlocksAllocations = <ThrowOnError extends 
 });
 
 /**
+ * Token Unlock Events
+ *
+ * Returns the token unlock events of one cryptocurrency, upcoming or past, each with its date, size, split between allocations and value. This is the **Unlock Events** table on a coin page's **Token Unlocks** tab. By default it returns upcoming events, soonest first. Pass `type=past` for events that already happened, most recent first.
+ *
+ * By default small unlocks are left out, like the website with its **Small Unlocks** toggle switched off. Pass `include_small_unlocks=true` to include them. `total_size` counts the events after this filter.
+ *
+ * Upcoming events are valued at the current price. Past events are valued at the price at or just before the unlock, so the value shows what the tokens were worth then. `value` is `null` when CoinMarketCap has no price for that time, for example before the coin was listed. `quotes[].last_updated` is the time of the price used.
+ *
+ * For the running total of unlocked supply over time, use [/v5/cryptocurrency/token-unlocks/schedule](/pro-api-reference/cryptocurrency#token-unlock-schedule).
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * **Cache / Update frequency:** Every 60 seconds or faster.
+ * **Plan credit use:** 1 call credit per 100 events returned (rounded up, minimum 1), plus 1 credit per `convert` / `convert_id` option beyond the first.
+ * **CMC equivalent page:** the Unlock Events table on a coin page's Token Unlocks tab, e.g. [coinmarketcap.com/currencies/ethena/#token_unlocks](https://coinmarketcap.com/currencies/ethena/#token_unlocks)
+ */
+export const getV5CryptocurrencyTokenUnlocksEvents = <ThrowOnError extends boolean = false>(options?: Options<GetV5CryptocurrencyTokenUnlocksEventsData, ThrowOnError>) => (options?.client ?? client).get<GetV5CryptocurrencyTokenUnlocksEventsResponses, GetV5CryptocurrencyTokenUnlocksEventsErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/cryptocurrency/token-unlocks/events',
+    ...options
+});
+
+/**
+ * Token Unlock Schedule
+ *
+ * Returns how many tokens of one cryptocurrency are unlocked at each point in time, past and future, in total and per allocation. Use it to answer "how much will be unlocked by this date". This is the **Unlock Schedule** chart on a coin page's **Token Unlocks** tab.
+ *
+ * By default it returns one point per week for the whole schedule, from the first unlock to the date everything is vested. Points fall on 00:00 UTC, on Mondays for `interval=1w`, and run oldest first. Each point is a running total that includes every unlock up to that time.
+ *
+ * With `interval=1d`, a request covers at most 366 days. Without dates, it returns the 183 days before today to the 182 days after. With only `time_start` it ends 365 days later, and with only `time_end` it starts 365 days earlier. A date range outside the schedule isn't an error: `points` is empty.
+ *
+ * Allocations are in the same order as in [/v5/cryptocurrency/token-unlocks/allocations](/pro-api-reference/cryptocurrency#token-unlock-allocations). For single unlocks and their value, use [/v5/cryptocurrency/token-unlocks/events](/pro-api-reference/cryptocurrency#token-unlock-events).
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * **Cache / Update frequency:** Every 60 seconds or faster.
+ * **Plan credit use:** 1 call credit per request.
+ * **CMC equivalent page:** the Unlock Schedule chart on a coin page's Token Unlocks tab, e.g. [coinmarketcap.com/currencies/arbitrum/#token_unlocks](https://coinmarketcap.com/currencies/arbitrum/#token_unlocks)
+ */
+export const getV5CryptocurrencyTokenUnlocksSchedule = <ThrowOnError extends boolean = false>(options?: Options<GetV5CryptocurrencyTokenUnlocksScheduleData, ThrowOnError>) => (options?.client ?? client).get<GetV5CryptocurrencyTokenUnlocksScheduleResponses, GetV5CryptocurrencyTokenUnlocksScheduleErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/cryptocurrency/token-unlocks/schedule',
+    ...options
+});
+
+/**
  * Cryptocurrency Multiplier
  *
  * Returns a paginated list of cryptocurrencies that has a **ERC-8056 UI multiplier**.
@@ -748,6 +836,8 @@ export const getV5CryptocurrencyTokenUnlocksAllocations = <ThrowOnError extends 
  *
  * **Cache / Update frequency:** Refreshed whenever multiplier changes are applied.
  * **CMC equivalent pages:** Cryptocurrency detail pages that display adjusted supply or price using the UI multiplier.
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyMultiplier = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyMultiplierData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyMultiplierResponses, GetV1CryptocurrencyMultiplierErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -772,6 +862,8 @@ export const getV1CryptocurrencyMultiplier = <ThrowOnError extends boolean = fal
  * **Cache / Update frequency:** Static data is updated only as needed, every 30 seconds.
  * **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up).
  * **CMC equivalent pages:** Cryptocurrency detail page metadata like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyInfo = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyInfoData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyInfoResponses, GetV1CryptocurrencyInfoErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -794,7 +886,11 @@ export const getV1CryptocurrencyInfo = <ThrowOnError extends boolean = false>(op
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/exchange/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/exchange/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Mapping data is updated only as needed, every 30 seconds.
  * **Plan credit use:** 1 call credit per call.
@@ -1015,7 +1111,7 @@ export const getV1FiatMap = <ThrowOnError extends boolean = false>(options?: Opt
 /**
  * Key Info
  *
- * Returns API key details and usage stats. This endpoint can be used to programmatically monitor your key usage compared to the rate limit and daily/monthly credit limits available to your API plan. You may use the Developer Portal's account dashboard as an alternative to this endpoint.
+ * Returns API key details and usage stats. This endpoint can be used to programmatically monitor your key usage compared to the rate limit and monthly credit limit available to your API plan. You may use the Developer Portal's account dashboard as an alternative to this endpoint.
  *
  * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
  * - Basic
@@ -1027,7 +1123,7 @@ export const getV1FiatMap = <ThrowOnError extends boolean = false>(options?: Opt
  *
  * **Cache / Update frequency:** No cache, this endpoint updates as requests are made with your key.
  * **Plan credit use:** No API credit cost. Requests to this endpoint do contribute to your minute based rate limit however.
- * **CMC equivalent pages:** Our Developer Portal dashboard for your API Key at [pro.coinmarketcap.com/account](https://pro.coinmarketcap.com/account).
+ * **CMC equivalent pages:** Our Developer Portal dashboard for your API Key at [coinmarketcap.com/api/dashboard](https://coinmarketcap.com/api/dashboard/).
  */
 export const getV1KeyInfo = <ThrowOnError extends boolean = false>(options?: Options<GetV1KeyInfoData, ThrowOnError>) => (options?.client ?? client).get<GetV1KeyInfoResponses, GetV1KeyInfoErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1036,10 +1132,11 @@ export const getV1KeyInfo = <ThrowOnError extends boolean = false>(options?: Opt
 });
 
 /**
- * Postman Conversion v1
+ * Postman Collection
  *
- * Convert APIs into postman format. You can reference the operation from [this article](https://coinmarketcap.com/alexandria/article/register-for-coinmarketcap-api).
+ * Returns a Postman collection of the CoinMarketCap API, with a ready-made request for the current endpoints. Save the response as a `.json` file and import it into Postman.
  *
+ * The response is the collection itself, in Postman's v2.1 format, so you can import it as it is. It has no `data` or `status` object around it. After importing, set the collection's `API_KEY` variable to your own key. See [Postman Collection](/developer-tools/postman) for the steps.
  *
  * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
  * - Basic
@@ -1049,11 +1146,9 @@ export const getV1KeyInfo = <ThrowOnError extends boolean = false>(options?: Opt
  * - Professional
  * - Enterprise
  *
- * **Technical Notes**
- * - Set the env variables in the postman: {{baseUrl}}, {{API_KEY}}
- *
+ * **Plan credit use:** No credit is used.
  */
-export const getV1ToolsPostman = <ThrowOnError extends boolean = false>(options?: Options<GetV1ToolsPostmanData, ThrowOnError>) => (options?.client ?? client).get<unknown, GetV1ToolsPostmanErrors, ThrowOnError>({
+export const getV1ToolsPostman = <ThrowOnError extends boolean = false>(options?: Options<GetV1ToolsPostmanData, ThrowOnError>) => (options?.client ?? client).get<GetV1ToolsPostmanResponses, GetV1ToolsPostmanErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
     url: '/v1/tools/postman',
     ...options
@@ -1082,6 +1177,8 @@ export const getV1ToolsPostman = <ThrowOnError extends boolean = false>(options?
  * **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.
  * **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).
+ *
+ * @deprecated
  */
 export const getV1ToolsPriceconversion = <ThrowOnError extends boolean = false>(options: Options<GetV1ToolsPriceconversionData, ThrowOnError>) => (options.client ?? client).get<GetV1ToolsPriceconversionResponses, GetV1ToolsPriceconversionErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1090,7 +1187,7 @@ export const getV1ToolsPriceconversion = <ThrowOnError extends boolean = false>(
 });
 
 /**
- * Price Conversion v2
+ * Price Conversion
  *
  * Convert an amount of one cryptocurrency or fiat currency into one or more different currencies utilizing the latest market rate for each currency. You may optionally pass a historical timestamp as `time` to convert values based on historical rates (as your API plan supports).
  *
@@ -1111,7 +1208,11 @@ export const getV1ToolsPriceconversion = <ThrowOnError extends boolean = false>(
  * - Professional (Latest market price conversions + 12 months historical)
  * - Enterprise (Latest market price conversions + up to 6 years historical)
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.
  * **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
@@ -1138,7 +1239,11 @@ export const getV2ToolsPriceconversion = <ThrowOnError extends boolean = false>(
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 15 seconds.
  * **Plan credit use:** 1 API call credit per request no matter query size.
@@ -1165,7 +1270,11 @@ export const getV3FearandgreedHistorical = <ThrowOnError extends boolean = false
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:**  Every 15 minutes.
  * **Plan credit use:** 1 call credit per request.
@@ -1178,7 +1287,9 @@ export const getV3FearandgreedLatest = <ThrowOnError extends boolean = false>(op
 });
 
 /**
- * Statistics Latest
+ * Statistics Latest v1 (deprecated)
+ *
+ * **Deprecated.** Use [/v5/blockchain/statistics/latest](/pro-api-reference/crypto-others#blockchain-statistics-latest) instead.
  *
  * Returns the latest blockchain statistics data for 1 or more blockchains. Bitcoin, Litecoin, and Ethereum are currently supported. Additional blockchains will be made available on a regular basis.
  *
@@ -1192,13 +1303,37 @@ export const getV3FearandgreedLatest = <ThrowOnError extends boolean = false>(op
  * - ~~Professional~~
  * - Enterprise
  *
- * **Cache / Update frequency:** Every 15 seconds.
+ * **Cache / Update frequency:** Every 10 minutes for Bitcoin and Litecoin, and every 30 seconds for Ethereum.
  * **Plan credit use:** 1 call credit per request.
  * **CMC equivalent pages:** Our blockchain explorer pages like [blockchain.coinmarketcap.com/](https://blockchain.coinmarketcap.com/).
+ *
+ * @deprecated
  */
 export const getV1BlockchainStatisticsLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1BlockchainStatisticsLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1BlockchainStatisticsLatestResponses, GetV1BlockchainStatisticsLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
     url: '/v1/blockchain/statistics/latest',
+    ...options
+});
+
+/**
+ * Blockchain Statistics Latest
+ *
+ * Returns the latest network statistics of Bitcoin, Litecoin and Ethereum: the newest block, transaction counts, and for proof-of-work chains the mining difficulty, hashrate, block reward and next halving. Pass one or more of the three by `crypto_id`, `slug` or `symbol`.
+ *
+ * `latest_block_height` counts from 0, the genesis block. `latest_block_timestamp` is the time written in the block itself. On proof-of-work chains the miner sets it, so it can be up to 2 hours ahead of the real time and doesn't always increase from one block to the next.
+ *
+ * Ethereum is proof-of-stake, so its mining fields are `null`. Its `first_block_timestamp` is the time of block 1, because the genesis block has no timestamp.
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Enterprise
+ *
+ * **Cache / Update frequency:** Every 10 minutes for Bitcoin and Litecoin, and every 30 seconds for Ethereum.
+ * **Plan credit use:** 1 call credit per request.
+ * **CMC equivalent page:** No equivalent, this data is only available via API.
+ */
+export const getV5BlockchainStatisticsLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV5BlockchainStatisticsLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV5BlockchainStatisticsLatestResponses, GetV5BlockchainStatisticsLatestErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/blockchain/statistics/latest',
     ...options
 });
 
@@ -1340,6 +1475,8 @@ export const getV1ContentPostsTop = <ThrowOnError extends boolean = false>(optio
  * **CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).
  *
  * ***NOTE:** Use this endpoint if you need a sorted and paginated list of all cryptocurrencies. If you want to query for market data on a few specific cryptocurrencies use `/v1/cryptocurrency/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyListingsLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyListingsLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyListingsLatestResponses, GetV1CryptocurrencyListingsLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1365,6 +1502,8 @@ export const getV1CryptocurrencyListingsLatest = <ThrowOnError extends boolean =
  * **Cache / Update frequency:** Every 1 minute.
  * **Plan credit use:** 1 call credit per 100 market pairs returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our active cryptocurrency markets pages like [coinmarketcap.com/currencies/bitcoin/#markets](https://coinmarketcap.com/currencies/bitcoin/#markets).
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyMarketpairsLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyMarketpairsLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyMarketpairsLatestResponses, GetV1CryptocurrencyMarketpairsLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1418,6 +1557,8 @@ export const getV1CryptocurrencyMarketpairsLatest = <ThrowOnError extends boolea
  * **Cache / Update frequency:** Latest Daily OHLCV record is available ~5 to ~10 minutes after each midnight UTC. The latest hourly OHLCV record is available 5 minutes after each UTC hour.
  * **Plan credit use:** 1 call credit per 100 OHLCV data points returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our historical cryptocurrency data pages like [coinmarketcap.com/currencies/bitcoin/historical-data/](https://coinmarketcap.com/currencies/bitcoin/historical-data/).
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyOhlcvHistorical = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyOhlcvHistoricalData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyOhlcvHistoricalResponses, GetV1CryptocurrencyOhlcvHistoricalErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1477,6 +1618,8 @@ export const getV1CryptocurrencyOhlcvHistorical = <ThrowOnError extends boolean 
  * **Cache / Update frequency:** Latest Daily OHLCV record is available ~5 to ~10 minutes after each midnight UTC. The latest hourly OHLCV record is available 5 minutes after each UTC hour.
  * **Plan credit use:** 1 call credit per 100 OHLCV data points returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our historical cryptocurrency data pages like [coinmarketcap.com/currencies/bitcoin/historical-data/](https://coinmarketcap.com/currencies/bitcoin/historical-data/).
+ *
+ * @deprecated
  */
 export const getV2CryptocurrencyOhlcvHistorical = <ThrowOnError extends boolean = false>(options?: Options<GetV2CryptocurrencyOhlcvHistoricalData, ThrowOnError>) => (options?.client ?? client).get<GetV2CryptocurrencyOhlcvHistoricalResponses, GetV2CryptocurrencyOhlcvHistoricalErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1501,6 +1644,8 @@ export const getV2CryptocurrencyOhlcvHistorical = <ThrowOnError extends boolean 
  * **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the future.
  * **Plan credit use:** 1 call credit per 100 OHLCV values returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** No equivalent, this data is only available via API.
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyOhlcvLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyOhlcvLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyOhlcvLatestResponses, GetV1CryptocurrencyOhlcvLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1528,6 +1673,8 @@ export const getV1CryptocurrencyOhlcvLatest = <ThrowOnError extends boolean = fa
  * **CMC equivalent pages:** The statistics module displayed on cryptocurrency pages like [Bitcoin](https://coinmarketcap.com/currencies/bitcoin/).
  *
  * ***NOTE:** You may also use `/cryptocurrency/ohlcv/historical` for traditional OHLCV data at historical daily and hourly intervals. You may also use `/v1/cryptocurrency/ohlcv/latest` for OHLCV data for the current UTC day.*
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyPriceperformancestatsLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyPriceperformancestatsLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyPriceperformancestatsLatestResponses, GetV1CryptocurrencyPriceperformancestatsLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1580,6 +1727,8 @@ export const getV1CryptocurrencyPriceperformancestatsLatest = <ThrowOnError exte
  * **Cache / Update frequency:** Every 5 minutes.
  * **Plan credit use:** 1 call credit per 100 historical data points returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our historical cryptocurrency charts like [coinmarketcap.com/currencies/bitcoin/#charts](https://coinmarketcap.com/currencies/bitcoin/#charts).
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyQuotesHistorical = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyQuotesHistoricalData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyQuotesHistoricalResponses, GetV1CryptocurrencyQuotesHistoricalErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1606,6 +1755,8 @@ export const getV1CryptocurrencyQuotesHistorical = <ThrowOnError extends boolean
  * **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).
  *
  * ***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v1/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*
+ *
+ * @deprecated
  */
 export const getV1CryptocurrencyQuotesLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1CryptocurrencyQuotesLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1CryptocurrencyQuotesLatestResponses, GetV1CryptocurrencyQuotesLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -1761,6 +1912,102 @@ export const getV5DerivativesLiquidationsExchangeListLatest = <ThrowOnError exte
 export const getV5DerivativesLiquidationsCryptocurrencyListLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV5DerivativesLiquidationsCryptocurrencyListLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses, GetV5DerivativesLiquidationsCryptocurrencyListLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
     url: '/v5/derivatives/liquidations/cryptocurrency/list/latest',
+    ...options
+});
+
+/**
+ * Liquidation Map Cryptocurrency List
+ *
+ * Returns the cryptocurrencies that have a liquidation map, with the number of markets behind each one and the date its history starts. Start here to see which coins you can pass to [/v5/derivatives/liquidations-map/latest](/pro-api-reference/derivatives#liquidation-map-latest). The list is sorted by CoinMarketCap rank.
+ *
+ * A liquidation map shows the prices at which open leveraged positions would be liquidated. The levels cover Hyperliquid only, and come from the open positions on-chain (`method` is `exact`).
+ *
+ * For the single markets of a coin, use [/v5/derivatives/liquidations-map/market-pairs/list](/pro-api-reference/derivatives#liquidation-map-market-pairs-list).
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Basic
+ * - Builder
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v5/derivatives/liquidations-map/cryptocurrency/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
+ *
+ * **Cache / Update frequency:** Every 10 minutes.
+ * **Plan credit use:** No credit is used.
+ * **CMC equivalent page:** the coin selector on [coinmarketcap.com/charts/liquidation-map/](https://coinmarketcap.com/charts/liquidation-map/)
+ */
+export const getV5DerivativesLiquidationsMapCryptocurrencyList = <ThrowOnError extends boolean = false>(options?: Options<GetV5DerivativesLiquidationsMapCryptocurrencyListData, ThrowOnError>) => (options?.client ?? client).get<GetV5DerivativesLiquidationsMapCryptocurrencyListResponses, GetV5DerivativesLiquidationsMapCryptocurrencyListErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/derivatives/liquidations-map/cryptocurrency/list',
+    ...options
+});
+
+/**
+ * Liquidation Map Market Pairs List
+ *
+ * Returns the derivatives markets that have a liquidation map, one object per market, with its exchange and its base and quote currency. Pass a `market_id` from this list to [/v5/derivatives/liquidations-map/latest](/pro-api-reference/derivatives#liquidation-map-latest) to get the liquidation levels of that market alone.
+ *
+ * The list covers Hyperliquid only, where the levels come from the open positions on-chain (`method` is `exact`). You can filter it by base coin. The list is sorted by the CoinMarketCap rank of the base coin, then by `market_id`.
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Basic
+ * - Builder
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v5/derivatives/liquidations-map/market-pairs/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
+ *
+ * **Cache / Update frequency:** Every 60 seconds.
+ * **Plan credit use:** No credit is used.
+ * **CMC equivalent page:** the market selector on [coinmarketcap.com/charts/liquidation-map/](https://coinmarketcap.com/charts/liquidation-map/)
+ */
+export const getV5DerivativesLiquidationsMapMarketPairsList = <ThrowOnError extends boolean = false>(options?: Options<GetV5DerivativesLiquidationsMapMarketPairsListData, ThrowOnError>) => (options?.client ?? client).get<GetV5DerivativesLiquidationsMapMarketPairsListResponses, GetV5DerivativesLiquidationsMapMarketPairsListErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/derivatives/liquidations-map/market-pairs/list',
+    ...options
+});
+
+/**
+ * Liquidation Map Latest
+ *
+ * Returns the current liquidation levels of one cryptocurrency or one market: for each price band, the value of the long or short positions that would be liquidated if the price reached it. The levels cover Hyperliquid only, as on the [CoinMarketCap liquidation map](https://coinmarketcap.com/charts/liquidation-map/), and come from the open positions on-chain. For liquidations that already happened, use [/v5/derivatives/liquidations/cryptocurrency/list/latest](/pro-api-reference/derivatives#latest-liquidations-by-cryptocurrency).
+ *
+ * Choose one of two scopes:
+ *
+ * - **One coin:** pass `crypto_id`, `crypto_slug` or `symbol`, plus `method=exact`. All the coin's Hyperliquid markets are added together. [/v5/derivatives/liquidations-map/cryptocurrency/list](/pro-api-reference/derivatives#liquidation-map-cryptocurrency-list) lists the coins.
+ * - **One market:** pass `market_id` from [/v5/derivatives/liquidations-map/market-pairs/list](/pro-api-reference/derivatives#liquidation-map-market-pairs-list). `method` isn't needed.
+ *
+ * `long_levels` are the bands where long positions get liquidated, normally below the mark price. `short_levels` are the same for short positions, normally above it. `long_levels` run from the highest price down and `short_levels` from the lowest price up, and `cumulative_amount` adds up in that order.
+ *
+ * By default you get the levels within 20% of `mark_price`. Everything further away is summed in `amount_above_range` and `amount_below_range`. Change the range with `price_range_percent`, or pass `all` for every level.
+ *
+ * A coin or market without liquidation levels isn't an error: the lists are empty, the amounts are `0`, and `method` and `mark_price` are `null`.
+ *
+ * **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**
+ * - Startup
+ * - Growth
+ * - Professional
+ * - Enterprise
+ *
+ * **Cache / Update frequency:** Every 60 seconds. `last_updated` shows the time of the snapshot.
+ * **Plan credit use:** 1 call credit per request.
+ * **CMC equivalent page:** [coinmarketcap.com/charts/liquidation-map/](https://coinmarketcap.com/charts/liquidation-map/)
+ */
+export const getV5DerivativesLiquidationsMapLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV5DerivativesLiquidationsMapLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV5DerivativesLiquidationsMapLatestResponses, GetV5DerivativesLiquidationsMapLatestErrors, ThrowOnError>({
+    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
+    url: '/v5/derivatives/liquidations-map/latest',
     ...options
 });
 
@@ -1928,7 +2175,11 @@ export const getV1GlobalmetricsQuotesHistorical = <ThrowOnError extends boolean 
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.
  * **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
@@ -1987,6 +2238,8 @@ export const getV1GlobalmetricsQuotesLatest = <ThrowOnError extends boolean = fa
  * **Cache / Update frequency:** Every 5 minutes.
  * **Plan credit use:** 1 call credit per 100 historical data points returned (rounded up) and 1 call credit per `convert` option beyond the first.
  * **CMC equivalent pages:** Our historical cryptocurrency charts like [coinmarketcap.com/currencies/bitcoin/#charts](https://coinmarketcap.com/currencies/bitcoin/#charts).
+ *
+ * @deprecated
  */
 export const getV2CryptocurrencyQuotesHistorical = <ThrowOnError extends boolean = false>(options?: Options<GetV2CryptocurrencyQuotesHistoricalData, ThrowOnError>) => (options?.client ?? client).get<GetV2CryptocurrencyQuotesHistoricalResponses, GetV2CryptocurrencyQuotesHistoricalErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2015,6 +2268,8 @@ export const getV2CryptocurrencyQuotesHistorical = <ThrowOnError extends boolean
  * **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).
  *
  * ***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v1/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*
+ *
+ * @deprecated
  */
 export const getV2CryptocurrencyQuotesLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV2CryptocurrencyQuotesLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV2CryptocurrencyQuotesLatestResponses, GetV2CryptocurrencyQuotesLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2046,6 +2301,8 @@ export const getV2CryptocurrencyQuotesLatest = <ThrowOnError extends boolean = f
  * **CMC equivalent pages:** The FCAS ratings available under our cryptocurrency ratings tab like [coinmarketcap.com/currencies/bitcoin/#ratings](https://coinmarketcap.com/currencies/bitcoin/#ratings).
  *
  * ***NOTE:** Use this endpoint to request the latest FCAS score for all supported cryptocurrencies at the same time. If you require FCAS for only specific cryptocurrencies use `/v1/partners/flipside-crypto/fcas/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*
+ *
+ * @deprecated
  */
 export const getV1PartnersFlipsidecryptoFcasListingsLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1PartnersFlipsidecryptoFcasListingsLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1PartnersFlipsidecryptoFcasListingsLatestResponses, GetV1PartnersFlipsidecryptoFcasListingsLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2077,6 +2334,8 @@ export const getV1PartnersFlipsidecryptoFcasListingsLatest = <ThrowOnError exten
  * **CMC equivalent pages:** The FCAS ratings available under our cryptocurrency ratings tab like [coinmarketcap.com/currencies/bitcoin/#ratings](https://coinmarketcap.com/currencies/bitcoin/#ratings).
  *
  * ***NOTE:** Use this endpoint to request the latest FCAS score for specific cryptocurrencies. If you require FCAS for all supported cryptocurrencies use `/v1/partners/flipside-crypto/fcas/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*
+ *
+ * @deprecated
  */
 export const getV1PartnersFlipsidecryptoFcasQuotesLatest = <ThrowOnError extends boolean = false>(options?: Options<GetV1PartnersFlipsidecryptoFcasQuotesLatestData, ThrowOnError>) => (options?.client ?? client).get<GetV1PartnersFlipsidecryptoFcasQuotesLatestResponses, GetV1PartnersFlipsidecryptoFcasQuotesLatestErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2099,7 +2358,11 @@ export const getV1PartnersFlipsidecryptoFcasQuotesLatest = <ThrowOnError extends
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 minutes.
  * **Plan credit use:** 1 API call credit per request no matter query size.
@@ -2126,7 +2389,11 @@ export const getV3IndexCmc100Historical = <ThrowOnError extends boolean = false>
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 minutes.
  * **Plan credit use:** 1 call credit per API call.
@@ -2153,7 +2420,11 @@ export const getV3IndexCmc100Latest = <ThrowOnError extends boolean = false>(opt
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 minutes.
  * **Plan credit use:** 1 API call credit per request no matter query size.
@@ -2180,7 +2451,11 @@ export const getV3IndexCmc20Historical = <ThrowOnError extends boolean = false>(
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 5 minutes.
  * **Plan credit use:** 1 call credit per API call.
@@ -2330,6 +2605,8 @@ export const getGainerLoserList = <ThrowOnError extends boolean = false>(options
  * Pagination is controlled by `start` (1-based index) and `limit` (default 100, max 2000).
  *
  * **No credit is needed when querying this endpoint.**
+ *
+ * @deprecated
  */
 export const getV2DexMultiplier = <ThrowOnError extends boolean = false>(options?: Options<GetV2DexMultiplierData, ThrowOnError>) => (options?.client ?? client).get<GetV2DexMultiplierResponses, GetV2DexMultiplierErrors, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2350,22 +2627,15 @@ export const getV2DexMultiplier = <ThrowOnError extends boolean = false>(options
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/spot-pairs/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/spot-pairs/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getSpotPairsLatest = <ThrowOnError extends boolean = false>(options?: Options<GetSpotPairsLatestData, ThrowOnError>) => (options?.client ?? client).get<GetSpotPairsLatestResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
     url: '/v4/dex/spot-pairs/latest',
-    ...options
-});
-
-/**
- * Trades Latest
- *
- * Returns up to the latest 100 trades for 1 spot pair. Use the "convert" option to return market values in multiple fiat and cryptocurrency conversions in the same call.
- */
-export const getPairsLatestTrade = <ThrowOnError extends boolean = false>(options?: Options<GetPairsLatestTradeData, ThrowOnError>) => (options?.client ?? client).get<GetPairsLatestTradeResponses, unknown, ThrowOnError>({
-    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
-    url: '/v4/dex/pairs/trade/latest',
     ...options
 });
 
@@ -2382,69 +2652,15 @@ export const getPairsLatestTrade = <ThrowOnError extends boolean = false>(option
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/pairs/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/pairs/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getLatestPairsQuotes = <ThrowOnError extends boolean = false>(options?: Options<GetLatestPairsQuotesData, ThrowOnError>) => (options?.client ?? client).get<GetLatestPairsQuotesResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
     url: '/v4/dex/pairs/quotes/latest',
-    ...options
-});
-
-/**
- * OHLCV Latest
- *
- * Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more spot pairs for the current UTC day. Since the current UTC day is still active these values are updated frequently. You can find the final calculated OHLCV values for the last completed UTC day along with all historic days using /dex/pairs/ohlcv/historical.
- */
-export const getPairsLatestOhlcv = <ThrowOnError extends boolean = false>(options?: Options<GetPairsLatestOhlcvData, ThrowOnError>) => (options?.client ?? client).get<GetPairsLatestOhlcvResponses, unknown, ThrowOnError>({
-    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
-    url: '/v4/dex/pairs/ohlcv/latest',
-    ...options
-});
-
-/**
- * OHLCV Historical
- *
- * Returns historical OHLCV (Open, High, Low, Close, Volume) data along with market cap for any spot pairs using time interval parameters.
- */
-export const getPairsHistoricalOhlcv = <ThrowOnError extends boolean = false>(options?: Options<GetPairsHistoricalOhlcvData, ThrowOnError>) => (options?.client ?? client).get<GetPairsHistoricalOhlcvResponses, unknown, ThrowOnError>({
-    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
-    url: '/v4/dex/pairs/ohlcv/historical',
-    ...options
-});
-
-/**
- * CoinMarketCap ID Map
- *
- * Returns a list of all networks to unique CoinMarketCap ids.Per our Best Practices we recommend utilizing CMC ID instead of network symbols to securely identify networks with our other endpoints and in your own application logic. Each network returned includes typical identifiers such as name, symbol, and token_address for flexible mapping to id.
- */
-export const getNetworks = <ThrowOnError extends boolean = false>(options?: Options<GetNetworksData, ThrowOnError>) => (options?.client ?? client).get<GetNetworksResponses, unknown, ThrowOnError>({
-    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
-    url: '/v4/dex/networks/list',
-    ...options
-});
-
-/**
- * DEX Listings Latest
- *
- * Returns a paginated list of all decentralised cryptocurrency exchanges including
- * the latest aggregate market data for each exchange. Use the "convert" option to
- * return market values in multiple fiat and cryptocurrency conversions in the same call.
- */
-export const getLatestListings = <ThrowOnError extends boolean = false>(options?: Options<GetLatestListingsData, ThrowOnError>) => (options?.client ?? client).get<GetLatestListingsResponses, unknown, ThrowOnError>({
-    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
-    url: '/v4/dex/listings/quotes',
-    ...options
-});
-
-/**
- * DEX Metadata
- *
- * Returns all static metadata for one or more decentralised exchanges. This information includes details like launch
- * date, logo, official website URL, social links, and market fee documentation URL.
- */
-export const getListingsInfo = <ThrowOnError extends boolean = false>(options?: Options<GetListingsInfoData, ThrowOnError>) => (options?.client ?? client).get<GetListingsInfoResponses, unknown, ThrowOnError>({
-    security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
-    url: '/v4/dex/listings/info',
     ...options
 });
 
@@ -2468,7 +2684,11 @@ export const getListingsInfo = <ThrowOnError extends boolean = false>(options?: 
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/points`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/points`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getKlinePoints = <ThrowOnError extends boolean = false>(options?: Options<GetKlinePointsData, ThrowOnError>) => (options?.client ?? client).get<GetKlinePointsResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2500,7 +2720,11 @@ export const getKlinePoints = <ThrowOnError extends boolean = false>(options?: O
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/candles`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/candles`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getKlineCandles = <ThrowOnError extends boolean = false>(options?: Options<GetKlineCandlesData, ThrowOnError>) => (options?.client ?? client).get<GetKlineCandlesResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2521,7 +2745,11 @@ export const getKlineCandles = <ThrowOnError extends boolean = false>(options?: 
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getToken = <ThrowOnError extends boolean = false>(options?: Options<GetTokenData, ThrowOnError>) => (options?.client ?? client).get<GetTokenResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2542,7 +2770,11 @@ export const getToken = <ThrowOnError extends boolean = false>(options?: Options
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getTokenPrice = <ThrowOnError extends boolean = false>(options?: Options<GetTokenPriceData, ThrowOnError>) => (options?.client ?? client).get<GetTokenPriceResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2563,7 +2795,11 @@ export const getTokenPrice = <ThrowOnError extends boolean = false>(options?: Op
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/pools`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/pools`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getTokenPools = <ThrowOnError extends boolean = false>(options?: Options<GetTokenPoolsData, ThrowOnError>) => (options?.client ?? client).get<GetTokenPoolsResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2584,7 +2820,11 @@ export const getTokenPools = <ThrowOnError extends boolean = false>(options?: Op
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const queryTokenLiquidity = <ThrowOnError extends boolean = false>(options?: Options<QueryTokenLiquidityData, ThrowOnError>) => (options?.client ?? client).get<QueryTokenLiquidityResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2605,7 +2845,11 @@ export const queryTokenLiquidity = <ThrowOnError extends boolean = false>(option
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/tokens/transactions`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/tokens/transactions`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getSwapList = <ThrowOnError extends boolean = false>(options?: Options<GetSwapListData, ThrowOnError>) => (options?.client ?? client).get<GetSwapListResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2626,7 +2870,11 @@ export const getSwapList = <ThrowOnError extends boolean = false>(options?: Opti
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/security/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/security/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getSecurityDetail = <ThrowOnError extends boolean = false>(options?: Options<GetSecurityDetailData, ThrowOnError>) => (options?.client ?? client).get<GetSecurityDetailResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2647,7 +2895,11 @@ export const getSecurityDetail = <ThrowOnError extends boolean = false>(options?
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/search`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/search`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const search = <ThrowOnError extends boolean = false>(options?: Options<SearchData, ThrowOnError>) => (options?.client ?? client).get<SearchResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2668,7 +2920,11 @@ export const search = <ThrowOnError extends boolean = false>(options?: Options<S
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getPlatformList = <ThrowOnError extends boolean = false>(options?: Options<GetPlatformListData, ThrowOnError>) => (options?.client ?? client).get<GetPlatformListResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2689,7 +2945,11 @@ export const getPlatformList = <ThrowOnError extends boolean = false>(options?: 
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getPlatformDetail = <ThrowOnError extends boolean = false>(options?: Options<GetPlatformDetailData, ThrowOnError>) => (options?.client ?? client).get<GetPlatformDetailResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2710,7 +2970,11 @@ export const getPlatformDetail = <ThrowOnError extends boolean = false>(options?
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/liquidity-change/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/liquidity-change/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getLiquidityChangeList = <ThrowOnError extends boolean = false>(options?: Options<GetLiquidityChangeListData, ThrowOnError>) => (options?.client ?? client).get<GetLiquidityChangeListResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2731,7 +2995,11 @@ export const getLiquidityChangeList = <ThrowOnError extends boolean = false>(opt
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getHolders = <ThrowOnError extends boolean = false>(options: Options<GetHoldersData, ThrowOnError>) => (options.client ?? client).post<GetHoldersResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2756,7 +3024,11 @@ export const getHolders = <ThrowOnError extends boolean = false>(options: Option
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getHolderDetail = <ThrowOnError extends boolean = false>(options: Options<GetHolderDetailData, ThrowOnError>) => (options.client ?? client).post<GetHolderDetailResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2817,7 +3089,11 @@ export const getHolderTagCount = <ThrowOnError extends boolean = false>(options:
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/count`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/count`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  */
 export const getHolderCount = <ThrowOnError extends boolean = false>(options: Options<GetHolderCountData, ThrowOnError>) => (options.client ?? client).get<GetHolderCountResponses, unknown, ThrowOnError>({
     security: [{ name: 'X-CMC_PRO_API_KEY', type: 'apiKey' }],
@@ -2838,7 +3114,11 @@ export const getHolderCount = <ThrowOnError extends boolean = false>(options: Op
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 15 minutes.
  * **Plan credit use:** 1 API call credit per request.
@@ -2862,7 +3142,11 @@ export const getV1AltcoinSeasonIndexLatest = <ThrowOnError extends boolean = fal
  * - Professional
  * - Enterprise
  *
- * <Callout type="tip" title="Available with no API key">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+ * <Callout type="tip" title="Available with no API key">
+ *
+ * Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.
+ *
+ * </Callout>
  *
  * **Cache / Update frequency:** Every 15 minutes.
  * **Plan credit use:** 1 API call credit per request.
