@@ -10,6 +10,26 @@ import { ENVIRONMENTS } from './types.js';
 
 // ─── Shared infrastructure ────────────────────────────────────────────────────
 
+/**
+ * Reads the whole body and returns an equivalent response that serves it from
+ * memory, so a stalled or dropped body fails inside the retry loop. Event
+ * streams have no end to wait for and are returned as they are.
+ */
+async function bufferBody(response: Response): Promise<Response> {
+  if (!response.body || response.headers.get('content-type')?.startsWith('text/event-stream')) {
+    return response;
+  }
+  const buffered = new Response(await response.arrayBuffer(), {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+  // The Response constructor can't set these two.
+  Object.defineProperty(buffered, 'url', { value: response.url });
+  Object.defineProperty(buffered, 'redirected', { value: response.redirected });
+  return buffered;
+}
+
 function buildFetchWithRetry(
   baseFetch: typeof fetch,
   timeout: number,
@@ -49,7 +69,11 @@ function buildFetchWithRetry(
 
       try {
         // Clone per attempt so the buffered body can be replayed on retry.
-        const response = await baseFetch(baseRequest.clone(), { signal: controller.signal });
+        // The body is read here too, while the timeout and the caller's signal still
+        // apply: fetch resolves as soon as the headers arrive.
+        const response = await bufferBody(
+          await baseFetch(baseRequest.clone(), { signal: controller.signal }),
+        );
 
         if (response.ok || !shouldRetry(response.status, retryConfig)) {
           return response;

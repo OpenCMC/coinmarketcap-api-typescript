@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The TypeScript and Python SDKs share one version number (see Versioning in the README).
 
+## [Unreleased]
+
+### Fixed
+
+- The timeout, retries and the caller's `AbortSignal` now cover reading the response
+  body, not only waiting for the headers. A body that stalled used to hang the call
+  forever, and one that dropped threw an untyped `TypeError`.
+
 ## [7.0.0] - 2026-12-31
 
 Rebuilt from the OpenAPI spec of API docs v3.1.3 (spec version `3.0.3`,
