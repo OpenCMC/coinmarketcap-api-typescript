@@ -13,9 +13,9 @@ Total endpoints: **115**
 - [Community](#community) (2 endpoints)
 - [Content](#content) (4 endpoints)
 - [Crypto Others](#crypto-others) (1 endpoints)
-- [Cryptocurrency](#cryptocurrency) (22 endpoints)
-- [Deprecated](#deprecated) (23 endpoints)
-- [Derivatives](#derivatives) (6 endpoints)
+- [Cryptocurrency](#cryptocurrency) (24 endpoints)
+- [Deprecated](#deprecated) (18 endpoints)
+- [Derivatives](#derivatives) (9 endpoints)
 - [Exchange](#exchange) (7 endpoints)
 - [Global Metrics](#global-metrics) (6 endpoints)
 - [Holder](#holder) (5 endpoints)
@@ -243,19 +243,20 @@ Function: `getV1ContentPostsTop`
 
 ## Crypto Others
 
-### `GET` /v1/blockchain/statistics/latest
+### `GET` /v5/blockchain/statistics/latest
 
-**Statistics Latest**
+**Blockchain Statistics Latest**
 
-Function: `getV1BlockchainStatisticsLatest`
+Function: `getV5BlockchainStatisticsLatest`
 
 **Query parameters:**
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `id` | string | No | One or more comma-separated cryptocurrency CoinMarketCap IDs to return blockchai |
-| `symbol` | string | No | Alternatively pass one or more comma-separated cryptocurrency symbols. Pass `BTC |
-| `slug` | string | No | Alternatively pass a comma-separated list of cryptocurrency slugs. Pass `bitcoin |
+| `crypto_id` | string | No | One or more comma-separated CoinMarketCap IDs of the chains' native coins: `1` ( |
+| `slug` | string | No | Alternatively pass one or more comma-separated slugs. Example: `bitcoin,litecoin |
+| `symbol` | string | No | Alternatively pass one or more comma-separated symbols. Example: `BTC,LTC,ETH`. |
+| `skip_invalid` | boolean | No | Pass `true` to skip identifiers that don't exist or aren't supported, and still  |
 
 ---
 
@@ -666,6 +667,28 @@ Function: `getV5CryptocurrencyTokenUnlocksAllocations`
 
 ---
 
+### `GET` /v5/cryptocurrency/token-unlocks/events
+
+**Token Unlock Events**
+
+Function: `getV5CryptocurrencyTokenUnlocksEvents`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | One CoinMarketCap cryptocurrency ID. Example: `30171`. One of `crypto_id`, `cryp |
+| `crypto_slug` | string | No | Alternatively pass one cryptocurrency slug. Example: `ethena`. |
+| `symbol` | string | No | Alternatively pass one cryptocurrency symbol. Example: `ENA`. If several coins w |
+| `type` | string | No | `upcoming` returns unlocks from now on, soonest first. `past` returns unlocks th |
+| `include_small_unlocks` | boolean | No | Pass `true` to include small unlocks. By default they are left out. |
+| `start` | integer | No | Optionally offset the start (1-based index) of the paginated list of items to re |
+| `limit` | integer | No | Optionally specify the number of results to return. Use with `start` to page thr |
+| `convert` | string | No | Optionally calculate values in several fiat or cryptocurrency conversions at onc |
+| `convert_id` | string | No | Same as `convert`, but by CoinMarketCap currency ID instead of symbol, with the  |
+
+---
+
 ### `GET` /v5/cryptocurrency/token-unlocks/latest
 
 **Token Unlocks Latest**
@@ -710,9 +733,44 @@ Function: `getV5CryptocurrencyTokenUnlocksList`
 
 ---
 
+### `GET` /v5/cryptocurrency/token-unlocks/schedule
+
+**Token Unlock Schedule**
+
+Function: `getV5CryptocurrencyTokenUnlocksSchedule`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | One CoinMarketCap cryptocurrency ID. Example: `38616`. One of `crypto_id`, `cryp |
+| `crypto_slug` | string | No | Alternatively pass one cryptocurrency slug. Example: `coral-finance`. |
+| `symbol` | string | No | Alternatively pass one cryptocurrency symbol. Example: `CORL`. If several coins  |
+| `time_start` | string | No | Start of the range, inclusive, as ISO 8601 or `YYYY-MM-DD`. Can be in the future |
+| `time_end` | string | No | End of the range, inclusive, as ISO 8601 or `YYYY-MM-DD`. Can be in the future.  |
+| `interval` | string | No | Time between points. `1w` returns Mondays, `1d` returns every day. |
+
+---
+
 ## Deprecated
 
-### `GET` /v1/cryptocurrency/info
+### `GET` /v1/blockchain/statistics/latest ~~DEPRECATED~~
+
+**Statistics Latest v1 (deprecated)**
+
+Function: `getV1BlockchainStatisticsLatest`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `id` | string | No | One or more comma-separated cryptocurrency CoinMarketCap IDs to return blockchai |
+| `symbol` | string | No | Alternatively pass one or more comma-separated cryptocurrency symbols. Pass `BTC |
+| `slug` | string | No | Alternatively pass a comma-separated list of cryptocurrency slugs. Pass `bitcoin |
+
+---
+
+### `GET` /v1/cryptocurrency/info ~~DEPRECATED~~
 
 **Metadata v1 (deprecated)**
 
@@ -731,7 +789,7 @@ Function: `getV1CryptocurrencyInfo`
 
 ---
 
-### `GET` /v1/cryptocurrency/listings/latest
+### `GET` /v1/cryptocurrency/listings/latest ~~DEPRECATED~~
 
 **Listings Latest v1 (deprecated)**
 
@@ -771,7 +829,7 @@ Function: `getV1CryptocurrencyListingsLatest`
 
 ---
 
-### `GET` /v1/cryptocurrency/market-pairs/latest
+### `GET` /v1/cryptocurrency/market-pairs/latest ~~DEPRECATED~~
 
 **Market Pairs Latest v1 (deprecated)**
 
@@ -798,7 +856,7 @@ Function: `getV1CryptocurrencyMarketpairsLatest`
 
 ---
 
-### `GET` /v1/cryptocurrency/multiplier
+### `GET` /v1/cryptocurrency/multiplier ~~DEPRECATED~~
 
 **Cryptocurrency Multiplier**
 
@@ -818,7 +876,7 @@ Function: `getV1CryptocurrencyMultiplier`
 
 ---
 
-### `GET` /v1/cryptocurrency/ohlcv/historical
+### `GET` /v1/cryptocurrency/ohlcv/historical ~~DEPRECATED~~
 
 **OHLCV Historical v1 (deprecated)**
 
@@ -842,7 +900,7 @@ Function: `getV1CryptocurrencyOhlcvHistorical`
 
 ---
 
-### `GET` /v1/cryptocurrency/ohlcv/latest
+### `GET` /v1/cryptocurrency/ohlcv/latest ~~DEPRECATED~~
 
 **OHLCV Latest v1 (deprecated)**
 
@@ -860,7 +918,7 @@ Function: `getV1CryptocurrencyOhlcvLatest`
 
 ---
 
-### `GET` /v1/cryptocurrency/price-performance-stats/latest
+### `GET` /v1/cryptocurrency/price-performance-stats/latest ~~DEPRECATED~~
 
 **Price Performance Stats v1 (deprecated)**
 
@@ -880,7 +938,7 @@ Function: `getV1CryptocurrencyPriceperformancestatsLatest`
 
 ---
 
-### `GET` /v1/cryptocurrency/quotes/historical
+### `GET` /v1/cryptocurrency/quotes/historical ~~DEPRECATED~~
 
 **Quotes Historical v1 (deprecated)**
 
@@ -903,7 +961,7 @@ Function: `getV1CryptocurrencyQuotesHistorical`
 
 ---
 
-### `GET` /v1/cryptocurrency/quotes/latest
+### `GET` /v1/cryptocurrency/quotes/latest ~~DEPRECATED~~
 
 **Quotes Latest v1 (deprecated)**
 
@@ -923,7 +981,7 @@ Function: `getV1CryptocurrencyQuotesLatest`
 
 ---
 
-### `GET` /v1/partners/flipside-crypto/fcas/listings/latest
+### `GET` /v1/partners/flipside-crypto/fcas/listings/latest ~~DEPRECATED~~
 
 **FCAS Listings Latest (deprecated)**
 
@@ -939,7 +997,7 @@ Function: `getV1PartnersFlipsidecryptoFcasListingsLatest`
 
 ---
 
-### `GET` /v1/partners/flipside-crypto/fcas/quotes/latest
+### `GET` /v1/partners/flipside-crypto/fcas/quotes/latest ~~DEPRECATED~~
 
 **FCAS Quotes Latest (deprecated)**
 
@@ -956,7 +1014,7 @@ Function: `getV1PartnersFlipsidecryptoFcasQuotesLatest`
 
 ---
 
-### `GET` /v1/simple/price
+### `GET` /v1/simple/price ~~DEPRECATED~~
 
 **Simple Price v1 (deprecated)**
 
@@ -974,7 +1032,7 @@ Function: `getV1SimplePrice`
 
 ---
 
-### `GET` /v1/tools/price-conversion
+### `GET` /v1/tools/price-conversion ~~DEPRECATED~~
 
 **Price Conversion v1 (deprecated)**
 
@@ -993,7 +1051,7 @@ Function: `getV1ToolsPriceconversion`
 
 ---
 
-### `GET` /v2/cryptocurrency/ohlcv/historical
+### `GET` /v2/cryptocurrency/ohlcv/historical ~~DEPRECATED~~
 
 **OHLCV Historical v2 (deprecated)**
 
@@ -1017,7 +1075,7 @@ Function: `getV2CryptocurrencyOhlcvHistorical`
 
 ---
 
-### `GET` /v2/cryptocurrency/quotes/historical
+### `GET` /v2/cryptocurrency/quotes/historical ~~DEPRECATED~~
 
 **Quotes Historical v2**
 
@@ -1040,7 +1098,7 @@ Function: `getV2CryptocurrencyQuotesHistorical`
 
 ---
 
-### `GET` /v2/cryptocurrency/quotes/latest
+### `GET` /v2/cryptocurrency/quotes/latest ~~DEPRECATED~~
 
 **Quotes Latest v2**
 
@@ -1060,7 +1118,7 @@ Function: `getV2CryptocurrencyQuotesLatest`
 
 ---
 
-### `GET` /v2/dex/multiplier
+### `GET` /v2/dex/multiplier ~~DEPRECATED~~
 
 **Get token multiplier**
 
@@ -1075,124 +1133,6 @@ Function: `getV2DexMultiplier`
 | `token_address` | string | No | Token address. If provided, at least one of `platform` or `platform_id` is requi |
 | `start` | integer | No | Pagination start (1-based index). Default: 1. |
 | `limit` | integer | No | Number of results per page. Default: 100. |
-
----
-
-### `GET` /v4/dex/listings/info
-
-**DEX Metadata**
-
-Function: `getListingsInfo`
-
-**Query parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `id` | string | No | One or more comma-separated CoinMarketCap cryptocurrency exchange ids. |
-| `aux` | string | No | Default:`""` Valid values: `"urls"` `"logo"` `"description"` `"date_launched"` ` |
-
----
-
-### `GET` /v4/dex/listings/quotes
-
-**DEX Listings Latest**
-
-Function: `getLatestListings`
-
-**Query parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `start` | string | No | Optionally offset the start (1-based index) of the paginated list of items to re |
-| `limit` | string | No | Optionally specify the number of results to return. Use this parameter and the   |
-| `sort` | string | No | Default:`"volume_24h"` Valid values: `"name"` `"volume_24h"` `"market_share"` `" |
-| `sort_dir` | string | No | Default:`"desc"` Valid values: `"desc"` `"asc"` The direction in which to order  |
-| `type` | string | No | Default:`"all"` Valid values: `"all"` `"orderbook"` `"swap"` `"aggregator"` The  |
-| `aux` | string | No | Default:`""` Valid values: `"date_launched"` Optionally specify a comma-separate |
-| `convert_id` | string | No | Optionally calculate market quotes in up to 30 currencies at once by passing a c |
-
----
-
-### `GET` /v4/dex/networks/list
-
-**CoinMarketCap ID Map**
-
-Function: `getNetworks`
-
-**Query parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `start` | string | No | Optionally offset the start (1-based index) of the paginated list of items to re |
-| `limit` | string | No | Optionally specify the number of results to return. Use this parameter and the   |
-| `sort` | string | No | Default:`"id"` Valid values: `"id"` `"name"` What field to sort the list of netw |
-| `sort_dir` | string | No | Default:`"desc"` Valid values: `"desc"` `"asc"` The direction in which to order  |
-| `aux` | string | No | Default:`""` Valid values: `"alternativeName"` `"cryptocurrencyId"` `"cryptocurr |
-
----
-
-### `GET` /v4/dex/pairs/ohlcv/historical
-
-**OHLCV Historical**
-
-Function: `getPairsHistoricalOHLCV`
-
-**Query parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `contract_address` | string | No | One contract address. Example:"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640". If n |
-| `network_id` | string | No | One or more CoinMarketCap cryptocurrency network ids |
-| `network_slug` | string | No | Alternatively, one network names in URL friendly shorthand "slug" format (all lo |
-| `time_period` | string | No | Default:`"daily"` Valid values: `"daily"` `"hourly"` `"1m"` `"5m"` `"15m"` `"4h" |
-| `time_start` | string | No | Timestamp (Unix or ISO 8601) to start returning OHLCV time periods for. Only the |
-| `time_end` | string | No | Timestamp (Unix or ISO 8601) to stop returning OHLCV time periods for (inclusive |
-| `count` | string | No | Optionally limit the number of time periods to return results for. The default i |
-| `interval` | string | No | Default:`"daily"` Valid values: `"1m"` `"5m"` `"15m"` `"30m"` `"1h"` `"4h"` `"8h |
-| `aux` | string | No | Default:`""` Valid values: `"pool_created"` `"percent_pooled_base_asset"` `"num_ |
-| `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This o |
-| `skip_invalid` | string | No | Pass true to relax request validation rules. When requesting records on multiple |
-| `reverse_order` | string | No | Pass true to invert the order of a spot pair. For example, a trading pair is set |
-
----
-
-### `GET` /v4/dex/pairs/ohlcv/latest
-
-**OHLCV Latest**
-
-Function: `getPairsLatestOHLCV`
-
-**Query parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `contract_address` | string | No | One or more comma-separated contract addresses. |
-| `network_id` | string | No | One or more CoinMarketCap cryptocurrency network ids |
-| `network_slug` | string | No | Alternatively, one network names in URL friendly shorthand "slug" format (all lo |
-| `aux` | string | No | Default:`""` Valid values: `"pool_created"` `"percent_pooled_base_asset"` `"num_ |
-| `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This o |
-| `skip_invalid` | string | No | Pass true to relax request validation rules. When requesting records on multiple |
-| `reverse_order` | string | No | Pass true to invert the order of a spot pair. For example, a trading pair is set |
-
----
-
-### `GET` /v4/dex/pairs/trade/latest
-
-**Trades Latest**
-
-Function: `getPairsLatestTrade`
-
-**Query parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `contract_address` | string | No | One or more comma-separated contract addresses. |
-| `network_id` | string | No | One CoinMarketCap cryptocurrency network id. |
-| `network_slug` | string | No | Alternatively, one network names in URL friendly shorthand "slug"  format (all l |
-| `aux` | string | No | Default:`""` Valid values: `"transaction_hash"` `"blockchain_explorer_link"` Opt |
-| `convert_id` | string | No | Optionally calculate market quotes in up to 30 currencies at once by passing a c |
-| `skip_invalid` | string | No | Pass true to relax request validation rules. When requesting records on multiple |
-| `reverse_order` | string | No | Pass true to invert the order of a spot pair. For example, a trading pair is set |
 
 ---
 
@@ -1222,6 +1162,70 @@ Function: `getV5CryptocurrencyDerivativesMarketPairsListLatest`
 | `center_type` | string | No | Optionally filter by exchange center type. Options: `all`, `cex`, `dex`. |
 | `convert` | string | No | Optionally calculate market quotes in multiple currencies at once by passing a c |
 | `convert_id` | string | No | Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This o |
+
+---
+
+### `GET` /v5/derivatives/liquidations-map/cryptocurrency/list
+
+**Liquidation Map Cryptocurrency List**
+
+Function: `getV5DerivativesLiquidationsMapCryptocurrencyList`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency ID |
+| `crypto_slug` | string | No | Alternatively filter by comma-separated cryptocurrency slugs. Example: `bitcoin, |
+| `symbol` | string | No | Alternatively filter by comma-separated cryptocurrency symbols. Example: `BTC,ET |
+| `method` | string | No | `exact` (Hyperliquid) or `all`. Both return the same coins, because `exact` is t |
+| `skip_invalid` | boolean | No | Pass `true` to skip identifiers that don't exist and still return the valid ones |
+| `start` | integer | No | Optionally offset the start (1-based index) of the paginated list of items to re |
+| `limit` | integer | No | Optionally specify the number of results to return. Use with `start` to page thr |
+
+---
+
+### `GET` /v5/derivatives/liquidations-map/latest
+
+**Liquidation Map Latest**
+
+Function: `getV5DerivativesLiquidationsMapLatest`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | One CoinMarketCap cryptocurrency ID. Example: `1`. One of `crypto_id`, `crypto_s |
+| `crypto_slug` | string | No | Alternatively pass one cryptocurrency slug. Example: `bitcoin`. |
+| `symbol` | string | No | Alternatively pass one cryptocurrency symbol. Example: `BTC`. If several coins s |
+| `market_id` | string | No | One market ID from [/v5/derivatives/liquidations-map/market-pairs/list](/pro-api |
+| `method` | string | No | Pass `exact` (Hyperliquid), the only method available. Required with a coin, not |
+| `price_range_percent` | string | No | Return the levels whose band midpoint is within this percentage of `mark_price`: |
+| `amount_min` | number | No | Optionally leave out levels whose `amount` is below this value, in the response  |
+| `convert` | string | No | Optionally return prices and amounts in one other fiat or cryptocurrency, by sym |
+| `convert_id` | string | No | Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example:  |
+
+---
+
+### `GET` /v5/derivatives/liquidations-map/market-pairs/list
+
+**Liquidation Map Market Pairs List**
+
+Function: `getV5DerivativesLiquidationsMapMarketPairsList`
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `crypto_id` | string | No | Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency ID |
+| `crypto_slug` | string | No | Alternatively filter by comma-separated cryptocurrency slugs of the base coin. E |
+| `symbol` | string | No | Alternatively filter by comma-separated cryptocurrency symbols of the base coin. |
+| `exchange_id` | string | No | Optionally filter by one or more comma-separated CoinMarketCap exchange IDs. Exa |
+| `exchange_slug` | string | No | Alternatively filter by comma-separated exchange slugs. Example: `hyperliquid`.  |
+| `method` | string | No | `exact` (Hyperliquid) or `all`. Both return the same markets, because `exact` is |
+| `skip_invalid` | boolean | No | Pass `true` to skip identifiers that don't exist and still return the valid ones |
+| `start` | integer | No | Optionally offset the start (1-based index) of the paginated list of items to re |
+| `limit` | integer | No | Optionally specify the number of results to return. Use with `start` to page thr |
 
 ---
 
@@ -2131,7 +2135,7 @@ Function: `getV1KeyInfo`
 
 ### `GET` /v1/tools/postman
 
-**Postman Conversion v1**
+**Postman Collection**
 
 Function: `getV1ToolsPostman`
 
@@ -2139,7 +2143,7 @@ Function: `getV1ToolsPostman`
 
 ### `GET` /v2/tools/price-conversion
 
-**Price Conversion v2**
+**Price Conversion**
 
 Function: `getV2ToolsPriceconversion`
 

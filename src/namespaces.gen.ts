@@ -16,16 +16,10 @@ import {
   getHolders,
   getKlineCandles,
   getKlinePoints,
-  getLatestListings,
   getLatestPairsQuotes,
   getLiquidityChangeList,
-  getListingsInfo,
   getMemeList,
-  getNetworks,
   getNewList,
-  getPairsHistoricalOhlcv,
-  getPairsLatestOhlcv,
-  getPairsLatestTrade,
   getPlatformDetail,
   getPlatformList,
   getSecurityDetail,
@@ -98,16 +92,22 @@ import {
   getV3IndexCmc100Latest,
   getV3IndexCmc20Historical,
   getV3IndexCmc20Latest,
+  getV5BlockchainStatisticsLatest,
   getV5CmcAiCoinsLatest,
   getV5CmcAiCoinsMap,
   getV5CmcAiLatest,
   getV5CryptocurrencyDerivativesMarketPairsListLatest,
   getV5CryptocurrencyOhlcvHistorical,
   getV5CryptocurrencyTokenUnlocksAllocations,
+  getV5CryptocurrencyTokenUnlocksEvents,
   getV5CryptocurrencyTokenUnlocksLatest,
   getV5CryptocurrencyTokenUnlocksList,
+  getV5CryptocurrencyTokenUnlocksSchedule,
   getV5DerivativesLiquidationsCryptocurrencyListLatest,
   getV5DerivativesLiquidationsExchangeListLatest,
+  getV5DerivativesLiquidationsMapCryptocurrencyList,
+  getV5DerivativesLiquidationsMapLatest,
+  getV5DerivativesLiquidationsMapMarketPairsList,
   getV5DerivativesLiquidationsQuotesLatest,
   getV5ExchangeDerivativesList,
   getV5ExchangeDerivativesMarketPairsListLatest,
@@ -177,8 +177,8 @@ export function createNamespaces(client: Client) {
     },
     /** Crypto Others */
     cryptoOthers: {
-      /** GET /v1/blockchain/statistics/latest — Statistics Latest */
-      blockchainStatisticsLatest: ((opts: Omit<Parameters<typeof getV1BlockchainStatisticsLatest>[0], 'client'>) => getV1BlockchainStatisticsLatest({ ...opts, client })) as OmitClient<typeof getV1BlockchainStatisticsLatest>,
+      /** GET /v5/blockchain/statistics/latest — Blockchain Statistics Latest */
+      blockchainStatisticsLatest: ((opts: Omit<Parameters<typeof getV5BlockchainStatisticsLatest>[0], 'client'>) => getV5BlockchainStatisticsLatest({ ...opts, client })) as OmitClient<typeof getV5BlockchainStatisticsLatest>,
     },
     /** Cryptocurrency */
     cryptocurrency: {
@@ -226,6 +226,10 @@ export function createNamespaces(client: Client) {
       tokenUnlocksLatest: ((opts: Omit<Parameters<typeof getV5CryptocurrencyTokenUnlocksLatest>[0], 'client'>) => getV5CryptocurrencyTokenUnlocksLatest({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyTokenUnlocksLatest>,
       /** GET /v5/cryptocurrency/token-unlocks/allocations — Token Unlock Allocations */
       tokenUnlocksAllocations: ((opts: Omit<Parameters<typeof getV5CryptocurrencyTokenUnlocksAllocations>[0], 'client'>) => getV5CryptocurrencyTokenUnlocksAllocations({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyTokenUnlocksAllocations>,
+      /** GET /v5/cryptocurrency/token-unlocks/events — Token Unlock Events */
+      tokenUnlocksEvents: ((opts: Omit<Parameters<typeof getV5CryptocurrencyTokenUnlocksEvents>[0], 'client'>) => getV5CryptocurrencyTokenUnlocksEvents({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyTokenUnlocksEvents>,
+      /** GET /v5/cryptocurrency/token-unlocks/schedule — Token Unlock Schedule */
+      tokenUnlocksSchedule: ((opts: Omit<Parameters<typeof getV5CryptocurrencyTokenUnlocksSchedule>[0], 'client'>) => getV5CryptocurrencyTokenUnlocksSchedule({ ...opts, client })) as OmitClient<typeof getV5CryptocurrencyTokenUnlocksSchedule>,
     },
     /** Deprecated */
     deprecated: {
@@ -237,6 +241,8 @@ export function createNamespaces(client: Client) {
       cryptocurrencyInfo: ((opts: Omit<Parameters<typeof getV1CryptocurrencyInfo>[0], 'client'>) => getV1CryptocurrencyInfo({ ...opts, client })) as OmitClient<typeof getV1CryptocurrencyInfo>,
       /** GET /v1/tools/price-conversion — Price Conversion v1 (deprecated) */
       toolsPriceconversion: ((opts: Omit<Parameters<typeof getV1ToolsPriceconversion>[0], 'client'>) => getV1ToolsPriceconversion({ ...opts, client })) as OmitClient<typeof getV1ToolsPriceconversion>,
+      /** GET /v1/blockchain/statistics/latest — Statistics Latest v1 (deprecated) */
+      blockchainStatisticsLatest: ((opts: Omit<Parameters<typeof getV1BlockchainStatisticsLatest>[0], 'client'>) => getV1BlockchainStatisticsLatest({ ...opts, client })) as OmitClient<typeof getV1BlockchainStatisticsLatest>,
       /** GET /v1/cryptocurrency/listings/latest — Listings Latest v1 (deprecated) */
       cryptocurrencyListingsLatest: ((opts: Omit<Parameters<typeof getV1CryptocurrencyListingsLatest>[0], 'client'>) => getV1CryptocurrencyListingsLatest({ ...opts, client })) as OmitClient<typeof getV1CryptocurrencyListingsLatest>,
       /** GET /v1/cryptocurrency/market-pairs/latest — Market Pairs Latest v1 (deprecated) */
@@ -263,18 +269,6 @@ export function createNamespaces(client: Client) {
       partnersFlipsidecryptoFcasQuotesLatest: ((opts: Omit<Parameters<typeof getV1PartnersFlipsidecryptoFcasQuotesLatest>[0], 'client'>) => getV1PartnersFlipsidecryptoFcasQuotesLatest({ ...opts, client })) as OmitClient<typeof getV1PartnersFlipsidecryptoFcasQuotesLatest>,
       /** GET /v2/dex/multiplier — Get token multiplier */
       dexMultiplier: ((opts: Omit<Parameters<typeof getV2DexMultiplier>[0], 'client'>) => getV2DexMultiplier({ ...opts, client })) as OmitClient<typeof getV2DexMultiplier>,
-      /** GET /v4/dex/pairs/trade/latest — Trades Latest */
-      pairsLatestTrade: ((opts: Omit<Parameters<typeof getPairsLatestTrade>[0], 'client'>) => getPairsLatestTrade({ ...opts, client })) as OmitClient<typeof getPairsLatestTrade>,
-      /** GET /v4/dex/pairs/ohlcv/latest — OHLCV Latest */
-      pairsLatestOHLCV: ((opts: Omit<Parameters<typeof getPairsLatestOhlcv>[0], 'client'>) => getPairsLatestOhlcv({ ...opts, client })) as OmitClient<typeof getPairsLatestOhlcv>,
-      /** GET /v4/dex/pairs/ohlcv/historical — OHLCV Historical */
-      pairsHistoricalOHLCV: ((opts: Omit<Parameters<typeof getPairsHistoricalOhlcv>[0], 'client'>) => getPairsHistoricalOhlcv({ ...opts, client })) as OmitClient<typeof getPairsHistoricalOhlcv>,
-      /** GET /v4/dex/networks/list — CoinMarketCap ID Map */
-      networks: ((opts: Omit<Parameters<typeof getNetworks>[0], 'client'>) => getNetworks({ ...opts, client })) as OmitClient<typeof getNetworks>,
-      /** GET /v4/dex/listings/quotes — DEX Listings Latest */
-      latestListings: ((opts: Omit<Parameters<typeof getLatestListings>[0], 'client'>) => getLatestListings({ ...opts, client })) as OmitClient<typeof getLatestListings>,
-      /** GET /v4/dex/listings/info — DEX Metadata */
-      listingsInfo: ((opts: Omit<Parameters<typeof getListingsInfo>[0], 'client'>) => getListingsInfo({ ...opts, client })) as OmitClient<typeof getListingsInfo>,
     },
     /** Derivatives */
     derivatives: {
@@ -290,6 +284,12 @@ export function createNamespaces(client: Client) {
       liquidationsExchangeListLatest: ((opts: Omit<Parameters<typeof getV5DerivativesLiquidationsExchangeListLatest>[0], 'client'>) => getV5DerivativesLiquidationsExchangeListLatest({ ...opts, client })) as OmitClient<typeof getV5DerivativesLiquidationsExchangeListLatest>,
       /** GET /v5/derivatives/liquidations/cryptocurrency/list/latest — Latest Liquidations by Cryptocurrency */
       liquidationsCryptocurrencyListLatest: ((opts: Omit<Parameters<typeof getV5DerivativesLiquidationsCryptocurrencyListLatest>[0], 'client'>) => getV5DerivativesLiquidationsCryptocurrencyListLatest({ ...opts, client })) as OmitClient<typeof getV5DerivativesLiquidationsCryptocurrencyListLatest>,
+      /** GET /v5/derivatives/liquidations-map/cryptocurrency/list — Liquidation Map Cryptocurrency List */
+      liquidationsMapCryptocurrencyList: ((opts: Omit<Parameters<typeof getV5DerivativesLiquidationsMapCryptocurrencyList>[0], 'client'>) => getV5DerivativesLiquidationsMapCryptocurrencyList({ ...opts, client })) as OmitClient<typeof getV5DerivativesLiquidationsMapCryptocurrencyList>,
+      /** GET /v5/derivatives/liquidations-map/market-pairs/list — Liquidation Map Market Pairs List */
+      liquidationsMapMarketPairsList: ((opts: Omit<Parameters<typeof getV5DerivativesLiquidationsMapMarketPairsList>[0], 'client'>) => getV5DerivativesLiquidationsMapMarketPairsList({ ...opts, client })) as OmitClient<typeof getV5DerivativesLiquidationsMapMarketPairsList>,
+      /** GET /v5/derivatives/liquidations-map/latest — Liquidation Map Latest */
+      liquidationsMapLatest: ((opts: Omit<Parameters<typeof getV5DerivativesLiquidationsMapLatest>[0], 'client'>) => getV5DerivativesLiquidationsMapLatest({ ...opts, client })) as OmitClient<typeof getV5DerivativesLiquidationsMapLatest>,
     },
     /** Exchange */
     exchange: {
@@ -410,9 +410,9 @@ export function createNamespaces(client: Client) {
       fiatMap: ((opts: Omit<Parameters<typeof getV1FiatMap>[0], 'client'>) => getV1FiatMap({ ...opts, client })) as OmitClient<typeof getV1FiatMap>,
       /** GET /v1/key/info — Key Info */
       keyInfo: ((opts: Omit<Parameters<typeof getV1KeyInfo>[0], 'client'>) => getV1KeyInfo({ ...opts, client })) as OmitClient<typeof getV1KeyInfo>,
-      /** GET /v1/tools/postman — Postman Conversion v1 */
+      /** GET /v1/tools/postman — Postman Collection */
       postman: ((opts: Omit<Parameters<typeof getV1ToolsPostman>[0], 'client'>) => getV1ToolsPostman({ ...opts, client })) as OmitClient<typeof getV1ToolsPostman>,
-      /** GET /v2/tools/price-conversion — Price Conversion v2 */
+      /** GET /v2/tools/price-conversion — Price Conversion */
       priceconversion: ((opts: Omit<Parameters<typeof getV2ToolsPriceconversion>[0], 'client'>) => getV2ToolsPriceconversion({ ...opts, client })) as OmitClient<typeof getV2ToolsPriceconversion>,
     },
   } as const;

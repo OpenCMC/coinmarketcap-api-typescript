@@ -5,6 +5,670 @@ export type ClientOptions = {
 };
 
 /**
+ * Results of your query returned as an object.
+ */
+export type TokenUnlockEventsResultsObject = {
+    /**
+     * CoinMarketCap cryptocurrency ID.
+     */
+    crypto_id?: number;
+    /**
+     * Cryptocurrency name.
+     */
+    name?: string;
+    /**
+     * Cryptocurrency symbol.
+     */
+    symbol?: string;
+    /**
+     * Cryptocurrency slug.
+     */
+    slug?: string;
+    /**
+     * One object per unlock date, ordered as `type` describes. Empty when the coin has no events of this type.
+     */
+    events?: Array<{
+        /**
+         * Time of the unlock.
+         */
+        date?: string;
+        /**
+         * Tokens released.
+         */
+        amount?: number;
+        /**
+         * `amount` as percentage points of the coin's supply base (`1.1458` means 1.1458%), the same base as in [/v5/cryptocurrency/token-unlocks/list](/pro-api-reference/cryptocurrency#token-unlocks-list).
+         */
+        amount_percentage?: number | null;
+        /**
+         * `true` when CoinMarketCap counts this unlock as small, the same rule as the website's **Small Unlocks** toggle. Can only be `true` with `include_small_unlocks=true`.
+         */
+        is_small_unlock?: boolean;
+        /**
+         * How the unlock splits between the coin's allocations.
+         */
+        allocations?: Array<{
+            /**
+             * The project's own label for the allocation, for example `Investors` or `Team`. Names are not normalised across projects.
+             */
+            allocation_name?: string;
+            /**
+             * How the allocation is released, for example `linear` or `cliff`.
+             */
+            vesting_type?: string;
+            /**
+             * Tokens released to this allocation.
+             */
+            amount?: number;
+        }>;
+        /**
+         * Value of the unlock, one entry per convert currency.
+         */
+        quotes?: Array<{
+            /**
+             * CoinMarketCap ID of the convert currency.
+             */
+            crypto_id?: number;
+            /**
+             * Symbol of the convert currency.
+             */
+            symbol?: string;
+            /**
+             * `amount` × price: the current price for upcoming events, the price at or just before the unlock for past ones. `null` when there is no price for that time.
+             */
+            value?: number | null;
+            /**
+             * Time of the price used. `null` when `value` is `null`.
+             */
+            last_updated?: string | null;
+        }>;
+    }>;
+    /**
+     * Total number of events of this type across all pages.
+     */
+    total_size?: number;
+    /**
+     * `true` if more events exist beyond this page, else `false`.
+     */
+    has_more?: boolean;
+};
+
+export type TokenUnlockEventsResponseModel = {
+    data: TokenUnlockEventsResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type TokenUnlockScheduleResultsObject = {
+    /**
+     * CoinMarketCap cryptocurrency ID.
+     */
+    crypto_id?: number;
+    /**
+     * Cryptocurrency name.
+     */
+    name?: string;
+    /**
+     * Cryptocurrency symbol.
+     */
+    symbol?: string;
+    /**
+     * Cryptocurrency slug.
+     */
+    slug?: string;
+    /**
+     * The coin's allocations, in the order used in every point.
+     */
+    allocation_names?: Array<string>;
+    /**
+     * One object per interval, oldest first. Empty when the range is outside the schedule.
+     */
+    points?: Array<{
+        /**
+         * Time of the point, at 00:00 UTC.
+         */
+        date?: string;
+        /**
+         * Total tokens unlocked up to this time, across all allocations.
+         */
+        unlocked_amount?: number;
+        /**
+         * One entry per allocation, in the order of `allocation_names`.
+         */
+        allocations?: Array<{
+            /**
+             * The project's own label for the allocation.
+             */
+            allocation_name?: string;
+            /**
+             * Tokens of this allocation unlocked up to this time. `0` before its first unlock.
+             */
+            unlocked_amount?: number;
+        }>;
+    }>;
+};
+
+export type TokenUnlockScheduleResponseModel = {
+    data: TokenUnlockScheduleResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type LiquidationMapCryptocurrencyListResultsObject = {
+    /**
+     * One object per cryptocurrency, sorted by `cmc_rank`. Unranked coins come last, sorted by `crypto_id`.
+     */
+    cryptocurrencies?: Array<{
+        /**
+         * Cryptocurrency symbol.
+         */
+        symbol?: string;
+        /**
+         * One entry per method the coin has.
+         */
+        methods?: Array<{
+            /**
+             * Where the levels come from. `exact` is Hyperliquid.
+             */
+            method?: string;
+            /**
+             * Number of markets of the coin with this method.
+             */
+            num_market_pairs?: number;
+            /**
+             * Time of the coin's first snapshot with this method.
+             */
+            first_historical_data?: string;
+        }>;
+        /**
+         * CoinMarketCap cryptocurrency ID.
+         */
+        crypto_id?: number;
+        /**
+         * Cryptocurrency name.
+         */
+        crypto_name?: string;
+        /**
+         * Cryptocurrency slug.
+         */
+        crypto_slug?: string;
+        /**
+         * The coin's CoinMarketCap market-cap rank. `null` when the coin is unranked.
+         */
+        cmc_rank?: number | null;
+        /**
+         * Number of markets of the coin across the returned methods.
+         */
+        num_market_pairs?: number;
+        /**
+         * The earliest `first_historical_data` among the returned methods.
+         */
+        first_historical_data?: string;
+    }>;
+    /**
+     * Total number of matching cryptocurrencies across all pages.
+     */
+    total_size?: number;
+    /**
+     * `true` if more records exist beyond this page, else `false`.
+     */
+    has_more?: boolean;
+};
+
+export type LiquidationMapCryptocurrencyListResponseModel = {
+    data: LiquidationMapCryptocurrencyListResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type LiquidationMapMarketPairsListResultsObject = {
+    /**
+     * One object per market.
+     */
+    market_pairs?: Array<{
+        /**
+         * Type of derivatives market.
+         */
+        category?: 'perpetual' | 'futures';
+        /**
+         * Where the levels come from. `exact` is Hyperliquid.
+         */
+        method?: string;
+        /**
+         * The exchange the market trades on.
+         */
+        exchange?: {
+            /**
+             * CoinMarketCap exchange ID.
+             */
+            exchange_id?: number;
+            /**
+             * Exchange name.
+             */
+            exchange_name?: string;
+            /**
+             * Exchange slug.
+             */
+            exchange_slug?: string;
+        };
+        /**
+         * CoinMarketCap market ID.
+         */
+        market_id?: number;
+        /**
+         * Name of the market pair.
+         */
+        market_pair?: string;
+        /**
+         * The base currency of the market.
+         */
+        market_pair_base?: {
+            /**
+             * CoinMarketCap ID of the currency.
+             */
+            currency_id?: number;
+            /**
+             * CoinMarketCap symbol of the currency.
+             */
+            currency_symbol?: string;
+            /**
+             * Symbol of the currency on the exchange.
+             */
+            exchange_symbol?: string;
+            /**
+             * Type of the currency.
+             */
+            currency_type?: 'cryptocurrency' | 'fiat';
+        };
+        /**
+         * The quote currency of the market.
+         */
+        market_pair_quote?: {
+            /**
+             * CoinMarketCap ID of the currency.
+             */
+            currency_id?: number;
+            /**
+             * CoinMarketCap symbol of the currency.
+             */
+            currency_symbol?: string;
+            /**
+             * Symbol of the currency on the exchange.
+             */
+            exchange_symbol?: string;
+            /**
+             * Type of the currency.
+             */
+            currency_type?: 'cryptocurrency' | 'fiat';
+        };
+        /**
+         * Time of the market's first snapshot.
+         */
+        first_historical_data?: string;
+    }>;
+    /**
+     * Total number of matching markets across all pages.
+     */
+    total_size?: number;
+    /**
+     * `true` if more records exist beyond this page, else `false`.
+     */
+    has_more?: boolean;
+};
+
+export type LiquidationMapMarketPairsListResponseModel = {
+    data: LiquidationMapMarketPairsListResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * The liquidation level of one price band.
+ */
+export type LiquidationMapLevelObject = {
+    /**
+     * Value of the positions that would be liquidated in this band, in `currency`.
+     */
+    amount?: number;
+    /**
+     * Leverage at which a position opened now would be liquidated in this band, rounded down. `null` when the band is on the other side of `mark_price`.
+     */
+    leverage?: number | null;
+    /**
+     * Lower edge of the band, included.
+     */
+    price_low?: number;
+    /**
+     * Upper edge of the band, not included.
+     */
+    price_high?: number;
+    /**
+     * Size of those positions in the coin.
+     */
+    amount_base?: number;
+    /**
+     * Sum of `amount` from the first band of the list through this one.
+     */
+    cumulative_amount?: number;
+    /**
+     * Sum of `amount_base` from the first band of the list through this one.
+     */
+    cumulative_amount_base?: number;
+    /**
+     * The range `leverage` falls in: `1x-4x`, `5x-9x`, `10x-24x`, `25x-49x`, `50x-99x`, `100x-124x` or `125x+`. `null` when `leverage` is `null`.
+     */
+    leverage_band?: string | null;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type LiquidationMapLatestResultsObject = {
+    /**
+     * Cryptocurrency symbol.
+     */
+    symbol?: string;
+    /**
+     * Where the levels come from. `exact` is Hyperliquid. `null` when there are no liquidation levels.
+     */
+    method?: string | null;
+    /**
+     * The currency of every price and amount, except the `*_base` amounts, which are in the coin.
+     */
+    currency?: {
+        /**
+         * Currency symbol.
+         */
+        symbol?: string;
+        /**
+         * CoinMarketCap ID of the currency.
+         */
+        crypto_id?: number;
+    };
+    /**
+     * CoinMarketCap cryptocurrency ID.
+     */
+    crypto_id?: number;
+    /**
+     * Cryptocurrency name.
+     */
+    crypto_name?: string;
+    /**
+     * Cryptocurrency slug.
+     */
+    crypto_slug?: string;
+    /**
+     * The market when you pass `market_id`, else `null`.
+     */
+    market_pair?: {
+        /**
+         * Type of derivatives market.
+         */
+        category?: 'perpetual' | 'futures';
+        /**
+         * The exchange the market trades on.
+         */
+        exchange?: {
+            /**
+             * CoinMarketCap exchange ID.
+             */
+            exchange_id?: number;
+            /**
+             * Exchange name.
+             */
+            exchange_name?: string;
+            /**
+             * Exchange slug.
+             */
+            exchange_slug?: string;
+        };
+        /**
+         * CoinMarketCap market ID.
+         */
+        market_id?: number;
+        /**
+         * Name of the market pair.
+         */
+        market_pair?: string;
+        /**
+         * The base currency of the market.
+         */
+        market_pair_base?: {
+            /**
+             * CoinMarketCap ID of the currency.
+             */
+            currency_id?: number;
+            /**
+             * CoinMarketCap symbol of the currency.
+             */
+            currency_symbol?: string;
+            /**
+             * Symbol of the currency on the exchange.
+             */
+            exchange_symbol?: string;
+            /**
+             * Type of the currency.
+             */
+            currency_type?: 'cryptocurrency' | 'fiat';
+        };
+        /**
+         * The quote currency of the market.
+         */
+        market_pair_quote?: {
+            /**
+             * CoinMarketCap ID of the currency.
+             */
+            currency_id?: number;
+            /**
+             * CoinMarketCap symbol of the currency.
+             */
+            currency_symbol?: string;
+            /**
+             * Symbol of the currency on the exchange.
+             */
+            exchange_symbol?: string;
+            /**
+             * Type of the currency.
+             */
+            currency_type?: 'cryptocurrency' | 'fiat';
+        };
+    } | null;
+    /**
+     * Number of markets added together. `1` with `market_id`, `0` when there are no levels.
+     */
+    num_market_pairs?: number;
+    /**
+     * The price the levels are measured against. For one market it is the market's mark price, for several markets the CoinMarketCap price of the coin.
+     */
+    mark_price?: number | null;
+    /**
+     * Lower end of the returned range. `null` with `price_range_percent=all`, or when there are no levels.
+     */
+    price_range_low?: number | null;
+    /**
+     * Upper end of the returned range. `null` with `price_range_percent=all`, or when there are no levels.
+     */
+    price_range_high?: number | null;
+    /**
+     * Time of the snapshot. `null` when there are no levels.
+     */
+    last_updated?: string | null;
+    /**
+     * Bands where long positions get liquidated, from the highest price down. Bands with no amount are left out.
+     */
+    long_levels?: Array<LiquidationMapLevelObject>;
+    /**
+     * Bands where short positions get liquidated, from the lowest price up. Bands with no amount are left out.
+     */
+    short_levels?: Array<LiquidationMapLevelObject>;
+    /**
+     * Total value of the levels above `price_range_high`, long and short. `0` with `price_range_percent=all`.
+     */
+    amount_above_range?: number;
+    /**
+     * The same total in the coin.
+     */
+    amount_above_range_base?: number;
+    /**
+     * Total value of the levels below `price_range_low`, long and short. `0` with `price_range_percent=all`.
+     */
+    amount_below_range?: number;
+    /**
+     * The same total in the coin.
+     */
+    amount_below_range_base?: number;
+};
+
+export type LiquidationMapLatestResponseModel = {
+    data: LiquidationMapLatestResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * Results of your query returned as an object.
+ */
+export type BlockchainStatisticsLatestV5ResultsObject = {
+    /**
+     * One object per requested blockchain, in request order.
+     */
+    blockchains?: Array<{
+        /**
+         * Name of the chain's native coin.
+         */
+        name?: string;
+        /**
+         * Symbol of the chain's native coin.
+         */
+        symbol?: string;
+        /**
+         * Slug of the chain's native coin.
+         */
+        slug?: string;
+        /**
+         * The same chain in the DEX endpoints. `null` for Bitcoin and Litecoin, which are not DEX platforms.
+         */
+        platform?: {
+            /**
+             * DEX platform ID.
+             */
+            platform_id?: number;
+            /**
+             * DEX platform name.
+             */
+            platform_name?: string;
+            /**
+             * DEX platform slug.
+             */
+            platform_slug?: string;
+        } | null;
+        /**
+         * Current mining difficulty. `null` for proof-of-stake chains.
+         */
+        difficulty?: number | null;
+        /**
+         * CoinMarketCap ID of the chain's native coin.
+         */
+        crypto_id?: number;
+        /**
+         * How the chain agrees on new blocks.
+         */
+        consensus_mechanism?: 'proof_of_work' | 'proof_of_stake';
+        /**
+         * Height of the newest block. The genesis block is height `0`.
+         */
+        latest_block_height?: number;
+        /**
+         * Hash of the newest block.
+         */
+        latest_block_hash?: string;
+        /**
+         * Time in the header of the newest block.
+         */
+        latest_block_timestamp?: string;
+        /**
+         * Time of the genesis block. For Ethereum, the time of block 1.
+         */
+        first_block_timestamp?: string;
+        /**
+         * Number of transactions since the genesis block.
+         */
+        num_transactions?: number;
+        /**
+         * Number of transactions waiting to be included in a block.
+         */
+        num_pending_transactions?: number;
+        /**
+         * Average transactions per second over the last 24 hours.
+         */
+        tps_24h?: number;
+        /**
+         * Average hashrate over the last 24 hours, in hashes per second. Returned as a string because it can be larger than the biggest integer many languages handle safely. `null` for proof-of-stake chains.
+         */
+        hashrate_24h?: string | null;
+        /**
+         * Reward of the newest block in the native coin, without fees. `null` for proof-of-stake chains.
+         */
+        block_reward_static?: number | null;
+        /**
+         * How much each halving cuts the block reward, in percent (`50` means 50%). `null` for proof-of-stake chains.
+         */
+        reduction_rate?: number | null;
+        /**
+         * Number of blocks between halvings. `null` for proof-of-stake chains.
+         */
+        halving_interval_blocks?: number | null;
+        /**
+         * Block height of the next halving. `null` for proof-of-stake chains.
+         */
+        next_halving_block_height?: number | null;
+        /**
+         * When CoinMarketCap last refreshed this record.
+         */
+        last_updated?: string;
+    }>;
+};
+
+export type BlockchainStatisticsLatestV5ResponseModel = {
+    data: BlockchainStatisticsLatestV5ResultsObject;
+    status?: ApiStatusObject;
+};
+
+/**
+ * A Postman collection (format v2.1). Import it into Postman as it is.
+ */
+export type ToolsPostmanCollectionObject = {
+    /**
+     * Name, description and format version of the collection.
+     */
+    info?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Folders of requests, one per API category.
+     */
+    item?: Array<{
+        [key: string]: unknown;
+    }>;
+    /**
+     * Sends your key in the `X-CMC_PRO_API_KEY` header of every request.
+     */
+    auth?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Collection variables: `baseUrl` and `API_KEY`.
+     */
+    variable?: Array<{
+        [key: string]: unknown;
+    }>;
+};
+
+/**
  * One cryptocurrency's token unlock state.
  */
 export type TokenUnlocksCryptocurrencyObject = {
@@ -306,38 +970,8 @@ export type V3CryptocurrencyQuotesLatestResponseModel = {
     status?: ApiStatusObject;
 };
 
-export type V4DexListingsInfoResponseModel = {
-    data: Array<DexCommonInfoDto>;
-    status?: ApiStatusObject;
-};
-
-export type V4DexListingsQuotesResponseModel = {
-    data: Array<DexInfoDto>;
-    status?: ApiStatusObject;
-};
-
-export type V4DexNetworksListResponseModel = {
-    data: Array<NetworkInfoDto>;
-    status?: ApiStatusObject;
-};
-
-export type V4DexPairsOhlcvHistoricalResponseModel = {
-    data: Array<DexPairsOhlcvHistoricalDto>;
-    status?: ApiStatusObject;
-};
-
-export type V4DexPairsOhlcvLatestResponseModel = {
-    data: Array<DexPairsOhlcvDto>;
-    status?: ApiStatusObject;
-};
-
 export type V4DexPairsQuotesLatestResponseModel = {
     data: Array<DexParisQuotesDto>;
-    status?: ApiStatusObject;
-};
-
-export type V4DexPairsTradeLatestResponseModel = {
-    data: Array<DexPairsTradeDto>;
     status?: ApiStatusObject;
 };
 
@@ -1758,9 +2392,9 @@ export type Platform = {
      */
     slug: string;
     /**
-     * The token address on the parent platform cryptocurrency.
+     * The token address on the parent platform cryptocurrency. Not returned when the coin has no token address on this platform, for example for Bitcoin.
      */
-    token_address: string;
+    token_address?: string;
 } | null;
 
 /**
@@ -1826,7 +2460,7 @@ export type Blog = Array<string>;
 export type Fee = Array<string>;
 
 /**
- * Object containing rate limit and daily/monthly credit limit details for your API Key.
+ * Object containing rate limit and monthly credit limit details for your API Key.
  */
 export type Plan = {
     /**
@@ -1862,17 +2496,13 @@ export type CurrentMinute = {
 };
 
 /**
- * Usage stats around the daily API credit limit.
+ * Credits used in the current day. There is no daily credit limit.
  */
 export type CurrentDay = {
     /**
      * The number of API credits used during the current daily period.
      */
     credits_used: number;
-    /**
-     * The number of remaining API credits that can be used during the current daily period before receiving a HTTP 429 rate limit error. This limit resets at the end of each daily period.
-     */
-    credits_left?: number;
 };
 
 /**
@@ -3074,344 +3704,6 @@ export type GainerLeaderBoardResponseDto = {
     nextPageIndex?: string;
 };
 
-export type GlobalMetricsBatchRequestDto = {
-    scores?: Array<number>;
-};
-
-export type GlobalMetricsQuoteDto = {
-    /**
-     * Score value for sorting or ranking
-     */
-    score?: number;
-    /**
-     * Unique identifier
-     */
-    id?: number;
-    /**
-     * Total market capitalization by available supply in USD
-     */
-    marketCapByAvailableSupplyUsd?: number;
-    /**
-     * Total market capitalization by total supply in USD
-     */
-    marketCapByTotalSupplyUsd?: number;
-    /**
-     * 24-hour trading volume in USD
-     */
-    volumeUsd?: number;
-    /**
-     * Reported 24-hour trading volume in USD
-     */
-    volumeUsdReported?: number;
-    /**
-     * Altcoin market capitalization by available supply in USD
-     */
-    altCoinMarketCapByAvailableSupplyUsd?: number;
-    /**
-     * Altcoin 24-hour trading volume in USD
-     */
-    altCoinVolumeUsd?: number;
-    /**
-     * Reported altcoin 24-hour trading volume in USD
-     */
-    altCoinVolumeUsdReported?: number;
-    /**
-     * Bitcoin percentage of total market cap
-     */
-    bitcoinPercentageOfMarketCap?: number;
-    /**
-     * Ethereum percentage of total market cap
-     */
-    ethPercentageOfMarketCap?: number;
-    /**
-     * Number of active cryptocurrencies
-     */
-    activeCryptocurrencies?: number;
-    /**
-     * Number of active exchanges
-     */
-    activeExchanges?: number;
-    /**
-     * Number of active market pairs
-     */
-    activeMarketPairs?: number;
-    /**
-     * DeFi 24-hour trading volume
-     */
-    defiVolume24h?: number;
-    /**
-     * Reported DeFi 24-hour trading volume
-     */
-    defiVolume24hReported?: number;
-    /**
-     * DeFi market capitalization
-     */
-    defiMarketCap?: number;
-    /**
-     * Stablecoin 24-hour trading volume
-     */
-    stableCoinVolume24h?: number;
-    /**
-     * Reported stablecoin 24-hour trading volume
-     */
-    stableCoinVolume24hReported?: number;
-    /**
-     * Stablecoin market capitalization
-     */
-    stableCoinMarketCap?: number;
-    /**
-     * Derivatives 24-hour trading volume
-     */
-    derivativesVolume24h?: number;
-    /**
-     * Reported derivatives 24-hour trading volume
-     */
-    derivativesVolume24hReported?: number;
-    /**
-     * Total number of cryptocurrencies
-     */
-    totalCryptocurrencies?: number;
-    /**
-     * Total number of exchanges
-     */
-    totalExchanges?: number;
-};
-
-export type ExchangeBatchRequestDto = {
-    exchangeId?: number;
-    scores?: Array<number>;
-};
-
-export type ExchangeQuoteDto = {
-    /**
-     * Exchange ID
-     */
-    exchangeId?: number;
-    /**
-     * Number of trade pairs
-     */
-    numTradePairs?: number;
-    /**
-     * Volume in USD
-     */
-    volumeUsd?: number;
-    /**
-     * Original score
-     */
-    originalScore?: number;
-    /**
-     * Score
-     */
-    score?: number;
-    /**
-     * Time in UTC
-     */
-    time_utc?: string;
-};
-
-/**
- * fetch batch snapshot data points request body
- */
-export type SnapshotBatchQueryRequestDto = {
-    /**
-     * The date of the snapshot data was created (2022-04-29 as an example). required.
-     */
-    targetDate?: string;
-    /**
-     * The crypto ids of the snapshot data will be retrieved.
-     */
-    cryptoIds?: Array<number>;
-};
-
-export type CryptoSnapshotDto = {
-    /**
-     * Cryptocurrency symbol
-     */
-    symbol?: string;
-    /**
-     * Cryptocurrency name
-     */
-    name?: string;
-    /**
-     * Cryptocurrency slug
-     */
-    slug?: string;
-    /**
-     * Cryptocurrency rank
-     */
-    rank?: number;
-    /**
-     * Cryptocurrency ID
-     */
-    id?: number;
-    /**
-     * Tag names
-     */
-    tag_names?: string;
-    /**
-     * Tag groups
-     */
-    tag_groups?: string;
-    /**
-     * Number of market pairs
-     */
-    num_market_pairs?: number;
-    /**
-     * Target date
-     */
-    target_date?: string;
-    /**
-     * Last update time
-     */
-    last_update?: string;
-    /**
-     * Price in USD
-     */
-    price_usd?: number;
-    /**
-     * Max supply
-     */
-    max_supply?: number;
-    /**
-     * Volume in USD
-     */
-    volume_usd?: number;
-    /**
-     * Available supply
-     */
-    available_supply?: number;
-    /**
-     * Total supply
-     */
-    total_supply?: number;
-    /**
-     * Market capitalization
-     */
-    market_cap?: number;
-    /**
-     * Percentage change in price USD in 1 hour
-     */
-    percentage_change_price_usd_1h?: number;
-    /**
-     * Percentage change in price USD in 24 hours
-     */
-    percentage_change_price_usd_24h?: number;
-    /**
-     * Percentage change in price USD in 7 days
-     */
-    percentage_change_price_usd_7d?: number;
-};
-
-export type CommonBatchRequestDto = {
-    cryptoId?: number;
-    scores?: Array<number>;
-};
-
-export type CryptoQuoteDto = {
-    /**
-     * Score value for sorting or ranking
-     */
-    score?: number;
-    /**
-     * Current price in USD
-     */
-    price?: number;
-    /**
-     * 24-hour trading volume in USD
-     */
-    volume?: number;
-    /**
-     * Market capitalization in USD
-     */
-    marketCap?: number;
-    /**
-     * Total supply of the cryptocurrency
-     */
-    totalSupply?: number;
-    /**
-     * Circulating supply of the cryptocurrency
-     */
-    circulatingSupply?: number;
-    /**
-     * 1-hour percentage change in USD price
-     */
-    percentageChangePriceUsd1h?: number;
-    /**
-     * 24-hour percentage change in USD price
-     */
-    percentageChangePriceUsd24h?: number;
-    /**
-     * 7-day percentage change in USD price
-     */
-    percentageChangePriceUsd7d?: number;
-    /**
-     * 30-day percentage change in USD price
-     */
-    percentageChangePriceUsd30d?: number;
-};
-
-export type OhlcvBatchRequestDto = {
-    /**
-     * valid paratmers: 1d/1h, 1d for daily ohlcv data and 1h for houly data.
-     */
-    interval?: string;
-    /**
-     * crypto id, required.
-     */
-    cryptoId?: number;
-    /**
-     * scores of the batch, required.
-     */
-    scores?: Array<number>;
-};
-
-export type CryptoOhlcvQuoteDto = {
-    /**
-     * Open price
-     */
-    open?: number;
-    /**
-     * High price
-     */
-    high?: number;
-    /**
-     * Low price
-     */
-    low?: number;
-    /**
-     * Close price
-     */
-    close?: number;
-    /**
-     * Volume
-     */
-    volume?: number;
-    /**
-     * Score
-     */
-    score?: number;
-    /**
-     * Market capitalization
-     */
-    market_cap?: number;
-    /**
-     * Time of high price
-     */
-    time_high?: string;
-    /**
-     * Time of low price
-     */
-    time_low?: string;
-    /**
-     * Time of open price
-     */
-    time_open?: string;
-    /**
-     * Time of close price
-     */
-    time_close?: string;
-};
-
 /**
  * A map of market quotes in different currency conversions. The default map included is USD.
  */
@@ -3658,208 +3950,6 @@ export type SecurityScanResult = {
     aggregated?: SecurityScanAggregatedResult;
 };
 
-export type DexPairsTradeDto = {
-    /**
-     * A map of market quotes in different currency conversions. The default map included is USD.
-     */
-    trades?: Array<DexTransactionDto>;
-    /**
-     * The unique contract address for this spot pair.
-     */
-    contract_address?: string;
-    /**
-     * The name of this spot pair.
-     */
-    name?: string;
-    /**
-     * The id of this base asset in the spot pair.
-     */
-    base_asset_id?: string;
-    /**
-     * The ucid of this base asset in the spot pair.
-     */
-    base_asset_ucid?: string;
-    /**
-     * The name of this base asset in the spot pair.
-     */
-    base_asset_name?: string;
-    /**
-     * The symbol of this base asset in the spot pair.
-     */
-    base_asset_symbol?: string;
-    /**
-     * The contract addres of this base asset in the spot pair.
-     */
-    base_asset_contract_address?: string;
-    /**
-     * The id of this quote asset in the spot pair.
-     */
-    quote_asset_id?: string;
-    /**
-     * The ucid of this quote asset in the spot pair.
-     */
-    quote_asset_ucid?: string;
-    /**
-     * The name of this quote asset in the spot pair.
-     */
-    quote_asset_name?: string;
-    /**
-     * The symbol of this quote asset in the spot pair.
-     */
-    quote_asset_symbol?: string;
-    /**
-     * The contract addresss of this quote asset in the spot pair.
-     */
-    quote_asset_contract_address?: string;
-    /**
-     * The id of this dex the spot pair is on.
-     */
-    dex_id?: string;
-    /**
-     * The name of this dex the spot pair is on.
-     */
-    dex_slug?: string;
-    /**
-     * The id of the network the spot pair is on.
-     */
-    network_id?: string;
-    /**
-     * The slug of the network the spot pair is on.
-     */
-    network_slug?: string;
-    /**
-     * Timestamp (ISO 8601) of the last time this record was updated.
-     */
-    last_updated?: string;
-    /**
-     * Timestamp (ISO 8601) when we started tracking this asset.
-     */
-    created_at?: string;
-    /**
-     * Number of transactions in past 24 hours
-     */
-    num_transactions_24h?: number;
-    /**
-     * Number of holders of the asset
-     */
-    holders?: number;
-    /**
-     * Number of asset buys in the past 24 hours
-     */
-    '24h_no_of_buys'?: number;
-    /**
-     * Number of asset sells in the past 24 hours
-     */
-    '24h_no_of_sells'?: number;
-    /**
-     * When the pool of the asset was created
-     */
-    pool_created?: string;
-    /**
-     * Buy tax on the asset
-     */
-    buy_tax?: number;
-    /**
-     * Sell tax on the asset
-     */
-    sell_tax?: number;
-    /**
-     * Security scan by Go+.
-     *
-     *
-     * All infomation and data relating to contract detection are based on public third party information. CoinMarketCap does not confirm or verify the accuracy or timeliness of such information and data.
-     *
-     * CoinMarketCap shall have no responsibility or liability for the accuracy of data, nor have the duty to review, confirm, verify or otherwise perform any inquiry or investigation as to the completeness, accuracy, sufficiency, integrity, reliability or timeliness of any such information or data provided.
-     *
-     * Only returned if passed in aux.
-     */
-    security_scan?: Array<SecurityScanResult>;
-    /**
-     * Base asset in the pool
-     */
-    pool_base_asset?: number;
-    /**
-     * Quote asset in the pool
-     */
-    pool_quote_asset?: number;
-    /**
-     * Percentage of the base asset in the pool
-     */
-    percent_pooled_base_asset?: number;
-    /**
-     * 24 hours volume of the quote asset
-     */
-    '24h_volume_quote_asset'?: number;
-    /**
-     * Total supply of the quote asset
-     */
-    total_supply_quote_asset?: number;
-    /**
-     * Total supply of the quote asset
-     */
-    total_supply_base_asset?: number;
-    /**
-     * Timestamp (ISO 8601) of the launch date for this exchange.
-     */
-    date_launched?: string;
-};
-
-/**
- * DEX transaction data
- */
-export type DexTransactionDto = {
-    /**
-     * Timestamp (ISO 8601) of specified transaction.
-     */
-    date?: string;
-    /**
-     * Buy or sell trade.
-     */
-    type?: string;
-    /**
-     * A map of market quotes in different currency conversions. The default map included is USD.
-     */
-    quote?: Array<DexTransactionQuoteDto>;
-    /**
-     * Transaction hash of the trade. Only returned if passed in aux.
-     */
-    transaction_hash?: string;
-    /**
-     * Link to the transaction on a blockchain explorer if available. Only returned if passed in aux.
-     */
-    blockchain_explorer_link?: string;
-};
-
-/**
- * DEX transaction quote data
- */
-export type DexTransactionQuoteDto = {
-    /**
-     * Price of the base asset in the specified currency.
-     */
-    price?: number;
-    /**
-     * Total value of trade in the specified currency.
-     */
-    total?: number;
-    /**
-     * id of specified currency.
-     */
-    convert_id?: string;
-    /**
-     * Price of the base asset in quote asset.
-     */
-    price_by_quote_asset?: number;
-    /**
-     * Amount of base asset traded.
-     */
-    amount_base_asset?: number;
-    /**
-     * Amount of quote asset traded.
-     */
-    amount_quote_asset?: number;
-};
-
 /**
  * DEX pairs quotes data
  */
@@ -4009,714 +4099,6 @@ export type DexParisQuotesDto = {
     date_launched?: string;
 };
 
-/**
- * DEX OHLCV (Open, High, Low, Close, Volume) quote data
- */
-export type DexOhlcvQuote = {
-    /**
-     * Price from first datapoint of today in UTC time for the convert option requested.
-     */
-    open?: number;
-    /**
-     * Highest price so far today in UTC time for the convert option requested.
-     */
-    high?: number;
-    /**
-     * Lowest price today in UTC time for the convert option requested.
-     */
-    low?: number;
-    /**
-     * Latest price today in UTC time for the convert option requested. This is not the final price during close as the current day period is not over.
-     */
-    close?: number;
-    /**
-     * Adjusted volume for this time series interval.
-     */
-    volume?: number;
-    /**
-     * id of specified currency.
-     */
-    convert_id?: string;
-    /**
-     * Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this conversion.
-     */
-    last_updated?: string;
-    /**
-     * 24 hours buy volume of the asset
-     */
-    '24h_buy_volume'?: number;
-    /**
-     * 24 hours sell volume of the asset
-     */
-    '24h_sell_volume'?: number;
-};
-
-export type DexPairsOhlcvDto = {
-    /**
-     * A map of market quotes in different currency conversions. The default map included is USD.
-     */
-    quote?: Array<DexOhlcvQuote>;
-    /**
-     * The unique contract address for this spot pair.
-     */
-    contract_address?: string;
-    /**
-     * The name of this spot pair.
-     */
-    name?: string;
-    /**
-     * The id of this base asset in the spot pair.
-     */
-    base_asset_id?: string;
-    /**
-     * The ucid of this base asset in the spot pair.
-     */
-    base_asset_ucid?: string;
-    /**
-     * The name of this base asset in the spot pair.
-     */
-    base_asset_name?: string;
-    /**
-     * The symbol of this base asset in the spot pair.
-     */
-    base_asset_symbol?: string;
-    /**
-     * The contract addres of this base asset in the spot pair.
-     */
-    base_asset_contract_address?: string;
-    /**
-     * The id of this quote asset in the spot pair.
-     */
-    quote_asset_id?: string;
-    /**
-     * The ucid of this quote asset in the spot pair.
-     */
-    quote_asset_ucid?: string;
-    /**
-     * The name of this quote asset in the spot pair.
-     */
-    quote_asset_name?: string;
-    /**
-     * The symbol of this quote asset in the spot pair.
-     */
-    quote_asset_symbol?: string;
-    /**
-     * The contract addresss of this quote asset in the spot pair.
-     */
-    quote_asset_contract_address?: string;
-    /**
-     * The id of this dex the spot pair is on.
-     */
-    dex_id?: string;
-    /**
-     * The name of this dex the spot pair is on.
-     */
-    dex_slug?: string;
-    /**
-     * The id of the network the spot pair is on.
-     */
-    network_id?: string;
-    /**
-     * The slug of the network the spot pair is on.
-     */
-    network_slug?: string;
-    /**
-     * Timestamp (ISO 8601) of the last time this record was updated.
-     */
-    last_updated?: string;
-    /**
-     * Timestamp (ISO 8601) when we started tracking this asset.
-     */
-    created_at?: string;
-    /**
-     * Number of transactions in past 24 hours
-     */
-    num_transactions_24h?: number;
-    /**
-     * Number of holders of the asset
-     */
-    holders?: number;
-    /**
-     * Number of asset buys in the past 24 hours
-     */
-    '24h_no_of_buys'?: number;
-    /**
-     * Number of asset sells in the past 24 hours
-     */
-    '24h_no_of_sells'?: number;
-    /**
-     * When the pool of the asset was created
-     */
-    pool_created?: string;
-    /**
-     * Buy tax on the asset
-     */
-    buy_tax?: number;
-    /**
-     * Sell tax on the asset
-     */
-    sell_tax?: number;
-    /**
-     * Security scan by Go+.
-     *
-     *
-     * All infomation and data relating to contract detection are based on public third party information. CoinMarketCap does not confirm or verify the accuracy or timeliness of such information and data.
-     *
-     * CoinMarketCap shall have no responsibility or liability for the accuracy of data, nor have the duty to review, confirm, verify or otherwise perform any inquiry or investigation as to the completeness, accuracy, sufficiency, integrity, reliability or timeliness of any such information or data provided.
-     *
-     * Only returned if passed in aux.
-     */
-    security_scan?: Array<SecurityScanResult>;
-    /**
-     * Base asset in the pool
-     */
-    pool_base_asset?: number;
-    /**
-     * Quote asset in the pool
-     */
-    pool_quote_asset?: number;
-    /**
-     * Percentage of the base asset in the pool
-     */
-    percent_pooled_base_asset?: number;
-    /**
-     * 24 hours volume of the quote asset
-     */
-    '24h_volume_quote_asset'?: number;
-    /**
-     * Total supply of the quote asset
-     */
-    total_supply_quote_asset?: number;
-    /**
-     * Total supply of the quote asset
-     */
-    total_supply_base_asset?: number;
-    /**
-     * Timestamp (ISO 8601) of the launch date for this exchange.
-     */
-    date_launched?: string;
-    /**
-     * Timestamp (ISO 8601) of the start of this OHLCV period.
-     */
-    time_open?: string;
-    /**
-     * Timestamp (ISO 8601) of the end of this OHLCV period. Always null as the current day is incomplete. See last_updated for the last UTC time included in the current OHLCV calculation.
-     */
-    time_close?: string;
-};
-
-/**
- * DEX pairs OHLCV historical data
- */
-export type DexPairsOhlcvHistoricalDto = {
-    /**
-     * Collection of historical OHLCV quotes for the DEX pair
-     */
-    quotes?: Array<DexPairsOhlcvHistoricalQuotes>;
-    /**
-     * The unique contract address for this spot pair.
-     */
-    contract_address?: string;
-    /**
-     * The name of this spot pair.
-     */
-    name?: string;
-    /**
-     * The id of this base asset in the spot pair.
-     */
-    base_asset_id?: string;
-    /**
-     * The ucid of this base asset in the spot pair.
-     */
-    base_asset_ucid?: string;
-    /**
-     * The name of this base asset in the spot pair.
-     */
-    base_asset_name?: string;
-    /**
-     * The symbol of this base asset in the spot pair.
-     */
-    base_asset_symbol?: string;
-    /**
-     * The contract addres of this base asset in the spot pair.
-     */
-    base_asset_contract_address?: string;
-    /**
-     * The id of this quote asset in the spot pair.
-     */
-    quote_asset_id?: string;
-    /**
-     * The ucid of this quote asset in the spot pair.
-     */
-    quote_asset_ucid?: string;
-    /**
-     * The name of this quote asset in the spot pair.
-     */
-    quote_asset_name?: string;
-    /**
-     * The symbol of this quote asset in the spot pair.
-     */
-    quote_asset_symbol?: string;
-    /**
-     * The contract addresss of this quote asset in the spot pair.
-     */
-    quote_asset_contract_address?: string;
-    /**
-     * The id of this dex the spot pair is on.
-     */
-    dex_id?: string;
-    /**
-     * The name of this dex the spot pair is on.
-     */
-    dex_slug?: string;
-    /**
-     * The id of the network the spot pair is on.
-     */
-    network_id?: string;
-    /**
-     * The slug of the network the spot pair is on.
-     */
-    network_slug?: string;
-    /**
-     * Timestamp (ISO 8601) of the last time this record was updated.
-     */
-    last_updated?: string;
-    /**
-     * Timestamp (ISO 8601) when we started tracking this asset.
-     */
-    created_at?: string;
-    /**
-     * Number of transactions in past 24 hours
-     */
-    num_transactions_24h?: number;
-    /**
-     * Number of holders of the asset
-     */
-    holders?: number;
-    /**
-     * Number of asset buys in the past 24 hours
-     */
-    '24h_no_of_buys'?: number;
-    /**
-     * Number of asset sells in the past 24 hours
-     */
-    '24h_no_of_sells'?: number;
-    /**
-     * When the pool of the asset was created
-     */
-    pool_created?: string;
-    /**
-     * Buy tax on the asset
-     */
-    buy_tax?: number;
-    /**
-     * Sell tax on the asset
-     */
-    sell_tax?: number;
-    /**
-     * Security scan by Go+.
-     *
-     *
-     * All infomation and data relating to contract detection are based on public third party information. CoinMarketCap does not confirm or verify the accuracy or timeliness of such information and data.
-     *
-     * CoinMarketCap shall have no responsibility or liability for the accuracy of data, nor have the duty to review, confirm, verify or otherwise perform any inquiry or investigation as to the completeness, accuracy, sufficiency, integrity, reliability or timeliness of any such information or data provided.
-     *
-     * Only returned if passed in aux.
-     */
-    security_scan?: Array<SecurityScanResult>;
-    /**
-     * Base asset in the pool
-     */
-    pool_base_asset?: number;
-    /**
-     * Quote asset in the pool
-     */
-    pool_quote_asset?: number;
-    /**
-     * Percentage of the base asset in the pool
-     */
-    percent_pooled_base_asset?: number;
-    /**
-     * 24 hours volume of the quote asset
-     */
-    '24h_volume_quote_asset'?: number;
-    /**
-     * Total supply of the quote asset
-     */
-    total_supply_quote_asset?: number;
-    /**
-     * Total supply of the quote asset
-     */
-    total_supply_base_asset?: number;
-    /**
-     * Timestamp (ISO 8601) of the launch date for this exchange.
-     */
-    date_launched?: string;
-};
-
-/**
- * Historical OHLCV quotes data
- */
-export type DexPairsOhlcvHistoricalQuotes = {
-    /**
-     * A map of market quotes in different currency conversions. The default map included is USD.
-     */
-    quote?: Array<DexOhlcvQuote>;
-    /**
-     * Timestamp (ISO 8601) of the start of this OHLCV period.
-     */
-    time_open?: string;
-    /**
-     * Timestamp (ISO 8601) of the end of this OHLCV period. Always null as the current day is incomplete. See last_updated for the last UTC time included in the current OHLCV calculation.
-     */
-    time_close?: string;
-};
-
-export type NetworkInfoDto = {
-    /**
-     * The unique CoinMarketCap ID for this network.
-     */
-    id?: number;
-    /**
-     * The name of this network.
-     */
-    name?: string;
-    /**
-     * The alternate name for this network.
-     */
-    alternativeName?: string;
-    /**
-     * The unique CoinMarketCap identifier for the cryptocurrency associated with this network.
-     */
-    cryptocurrencyId?: string;
-    /**
-     * The slug(URL-friendly name) for the associated cryptocurrency
-     */
-    cryptocurrencySlug?: string;
-    /**
-     * The unique identifier for the wrapped token on this network.
-     */
-    wrappedTokenId?: string;
-    /**
-     * The slug(URL-friendly name) for the wrapped token on this network.
-     */
-    wrappedTokenSlug?: string;
-    /**
-     * The URL for exploring tokens on this network.
-     */
-    tokenExplorerUrl?: string;
-    /**
-     * The URL for exploring liquidity pools on this network.
-     */
-    poolExplorerUrl?: string;
-    /**
-     * The URL for exploring transaction hashes on this network.
-     */
-    transactionHashUrl?: string;
-    /**
-     * The slug of the network the spot pair is on.
-     */
-    network_slug?: string;
-};
-
-export type DexInfoDto = {
-    /**
-     * The unique CoinMarketCap ID for this exchange.
-     */
-    id?: number;
-    /**
-     * The name of this exchange.
-     */
-    name?: string;
-    /**
-     * The web URL friendly shorthand version of this exchange name.
-     */
-    slug?: string;
-    /**
-     * Link to a CoinMarketCap hosted logo png for this exchange. 64px is default size returned. Replace "64x64" in the image path with these alternative sizes: 16, 32, 64, 128, 200
-     */
-    logo?: string;
-    /**
-     * Current status of the DEX. Can be "active" or "inactive".
-     */
-    status?: string;
-    /**
-     * A CoinMarketCap supplied brief description of this DEX pair. This field will return null if a description is not available.
-     */
-    description?: string;
-    /**
-     * A Markdown formatted message outlining a condition that is impacting the availability of the exchange's market data or the secure use of the exchange, otherwise null. This may include a maintenance event on the exchange's end or CoinMarketCap's end, an alert about reported issues with withdrawls from this exchange, or another condition that may be impacting the exchange and it's markets. If present, this notice is also displayed in an alert banner at the top of the exchange's page on coinmarketcap.com.
-     */
-    notice?: string;
-    urls?: DexUrls;
-    /**
-     * The type of DEX this exchange is, such as, Orderbook, Swap, and Aggregator.
-     */
-    type?: string;
-    /**
-     * A map of market quotes in different currency conversions. The default map included is USD.
-     */
-    quote?: Array<DexInfoQuote>;
-    /**
-     * Timestamp (ISO 8601) of the date this exchange launched. This field is only returned if requested through the aux request parameter.
-     */
-    date_launched?: string;
-    /**
-     * The number of trading pairs actively tracked on this exchange.
-     */
-    num_market_pairs?: string;
-    /**
-     * Timestamp (ISO 8601) of the last time this record was updated.
-     */
-    last_updated?: string;
-    /**
-     * Percentage of DEX market share based on volume.
-     */
-    market_share?: number;
-};
-
-/**
- * DEX exchange quote information
- */
-export type DexInfoQuote = {
-    /**
-     * id of specified currency.
-     */
-    convert_id?: string;
-    /**
-     * Type of market data being returned, such as Spot, Perpetual, and Futures.
-     */
-    market_type?: string;
-    /**
-     * Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this conversion.
-     */
-    last_updated?: string;
-    /**
-     * Reported 24 hour volume in the specified currency.
-     */
-    volume_24h?: number;
-    /**
-     * 24 hour volume change percentage in the specified currency. Only applicable for fiat conversions.
-     */
-    percent_change_volume_24h?: number;
-    /**
-     * Total number of transactions in the past 24 hours. This field will return null if not available.
-     */
-    num_transactions_24h?: number;
-};
-
-/**
- * An object containing various resource URLs for this exchange.
- */
-export type DexUrls = {
-    /**
-     * Official website URLs.
-     */
-    website?: Array<string>;
-    /**
-     * Official blog URLs.
-     */
-    blog?: Array<string>;
-    /**
-     * Official chat URLs.
-     */
-    chat?: Array<string>;
-    /**
-     * Official web URLs covering exchange fees.
-     */
-    fee?: Array<string>;
-    /**
-     * Official twitter profile URLs.
-     */
-    twitter?: Array<string>;
-};
-
-export type DexCommonInfoDto = {
-    /**
-     * The unique CoinMarketCap ID for this exchange.
-     */
-    id?: number;
-    /**
-     * The name of this exchange.
-     */
-    name?: string;
-    /**
-     * The web URL friendly shorthand version of this exchange name.
-     */
-    slug?: string;
-    /**
-     * Link to a CoinMarketCap hosted logo png for this exchange. 64px is default size returned. Replace "64x64" in the image path with these alternative sizes: 16, 32, 64, 128, 200
-     */
-    logo?: string;
-    /**
-     * Current status of the DEX. Can be "active" or "inactive".
-     */
-    status?: string;
-    /**
-     * A CoinMarketCap supplied brief description of this DEX pair. This field will return null if a description is not available.
-     */
-    description?: string;
-    /**
-     * A Markdown formatted message outlining a condition that is impacting the availability of the exchange's market data or the secure use of the exchange, otherwise null. This may include a maintenance event on the exchange's end or CoinMarketCap's end, an alert about reported issues with withdrawls from this exchange, or another condition that may be impacting the exchange and it's markets. If present, this notice is also displayed in an alert banner at the top of the exchange's page on coinmarketcap.com.
-     */
-    notice?: string;
-    urls?: DexUrls;
-    /**
-     * Timestamp (ISO 8601) of the date this exchange launched. This field is only returned if requested through the aux request parameter.
-     */
-    date_launched?: string;
-};
-
-/**
- * The breakdown of the next token unlock.
- */
-export type NextUnlockedDto = {
-    /**
-     * Timestamp (ISO 8601) of when the next token unlock is.
-     */
-    date?: string;
-    /**
-     * The amount of token that will be unlocked in terms of your specified currency. Only USD is supported at the moment.
-     */
-    token_amount?: number;
-    /**
-     * The amount of tokens that will be unlocked.
-     */
-    token_amount_by_base_asset?: number;
-    /**
-     * The percentage of the tokens that will be unlocked.
-     */
-    token_amount_percentage?: number;
-};
-
-/**
- * Timestamp (ISO 8601) of when this was last updated.
- */
-export type NextUnlockedDetailDto = {
-    /**
-     * The name of the allocation.
-     */
-    allocation_name?: string;
-    /**
-     * The type of vesting schedule. One of these 4:
-     *
-     * Cliff = single event where some tokens are released.
-     * Linear = when the same amount of tokens is released with a certain frequency until a certain date.
-     * Inflationary = when an increasing amount of tokens is released with a certain rate and frequency until a certain date.
-     * Deflationary = when a decreasing amount of tokens is released with a certain rate and frequency until a certain date.
-     */
-    vesting_type?: string;
-    /**
-     * The amount of token that will be unlocked in terms of your specified currency. Only USD is supported at the moment.
-     */
-    token_amount?: number;
-    /**
-     * The amount of token that will be unlocked.
-     */
-    token_amount_by_base_asset?: number;
-};
-
-export type TokenUnlockInfoDto = {
-    /**
-     * The unique CoinMarketCap ID for this cryptocurrency.
-     */
-    id?: number;
-    /**
-     * The name of this cryptocurrency.
-     */
-    name?: string;
-    /**
-     * The ticker symbol for this cryptocurrency.
-     */
-    symbol?: string;
-    /**
-     *   The web URL friendly shorthand version of this cryptocurrency name.
-     */
-    slug?: string;
-    /**
-     * Current status of the cryptocurrency. Can be "active" or "inactive".
-     */
-    status?: string;
-    /**
-     * Timestamp (ISO 8601) of when the next token unlock is.
-     */
-    lastUpdated?: string;
-    /**
-     * Timestamp (ISO 8601) of when the token unlock data is reviewed and approved.
-     */
-    approveTime?: string;
-    /**
-     * CoinMarketCap's market cap rank as outlined in our methodology (https://coinmarketcap.com/methodology/).
-     */
-    cmc_rank?: number;
-    /**
-     * The approximate number of coins circulating for this cryptocurrency at the end of the requested UTC day.
-     */
-    circulating_supply?: number;
-    /**
-     * The expected maximum limit of coins ever to be available for this cryptocurrency.
-     */
-    max_supply?: number;
-    /**
-     * The approximate total amount of coins in existence right now (minus any coins that have been verifiably burned).
-     */
-    total_supply?: number;
-    /**
-     * The cryptocurrency is known to have an infinite supply.
-     */
-    infinite_supply?: boolean;
-    /**
-     * The self reported number of coins circulating for this cryptocurrency.
-     */
-    self_reported_circulating_supply?: number;
-    /**
-     * The total amount of tokens of this cryptocurrency is locked at the moment.
-     */
-    token_locked_amount?: number;
-    /**
-     * The total amount of tokens of this cryptocurrency that has been unlocked at the moment.
-     */
-    token_unlocked_amount?: number;
-    next_unlock?: NextUnlockedDto;
-    /**
-     * Timestamp (ISO 8601) of when this was last updated.
-     */
-    next_unlock_detail?: Array<NextUnlockedDetailDto>;
-};
-
-/**
- * The breakdown of the next token unlock.
- */
-export type TokenEventDto = {
-    /**
-     * Timestamp (ISO 8601) of when the next token unlock is.
-     */
-    time?: string;
-    /**
-     * The details of the allocations.
-     */
-    allocations?: Array<NextUnlockedDetailDto>;
-    /**
-     * The amount of token that will be unlocked in terms of your specified currency. Only USD is supported at the moment.
-     */
-    total_token_amount?: number;
-    /**
-     * The amount of tokens that will be unlocked.
-     */
-    total_token_amount_by_base_asset?: number;
-};
-
-export type TokenUnlockEventDto = {
-    /**
-     * The unique CoinMarketCap ID for this cryptocurrency.
-     */
-    id?: number;
-    /**
-     * The breakdown of the next token unlock.
-     */
-    token_event?: Array<TokenEventDto>;
-};
-
 export type IndexDetailDto = {
     /**
      * The unique CoinMarketCap ID for this cryptocurrency.
@@ -4779,18 +4161,6 @@ export type IndexHistoricalDto = {
      * Value of CoinMarketCap 100 Index.
      */
     value?: number;
-};
-
-export type FearGreedLatestDto = {
-    value?: number;
-    update_time?: string;
-    value_classification?: string;
-};
-
-export type FearGreedHistoricalDto = {
-    timestamp?: string;
-    value?: number;
-    value_classification?: string;
 };
 
 export type CryptoQuoteV3Dto = {
@@ -5789,7 +5159,7 @@ export type ApiStatusObject = {
      */
     credit_count: number;
     /**
-     * Optional notice about API key information.
+     * A message about your API key or the request, for example a warning that needs your attention. Usually missing, `null` or empty.
      */
     notice?: string | null;
     /**
@@ -9464,6 +8834,10 @@ export type GlobalMetricsQuotesLatestResultsObject = {
      */
     today_incremental_crypto_number?: number;
     /**
+     * Percentage change in the number of tracked cryptocurrencies and DEX tokens from yesterday to today (UTC). `0.5` means 0.5%.
+     */
+    today_change_percent?: number;
+    /**
      * Number of new cryptocurrencies and DEX tokens tracked in the past 24 hours.
      */
     past_24h_incremental_crypto_number?: number;
@@ -11443,7 +10817,7 @@ export type GetV2SimplePriceData = {
          */
         symbol?: string;
         /**
-         * Optionally calculate price in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`.
+         * Optionally calculate price in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.
          */
         convert?: string;
         /**
@@ -12027,6 +11401,150 @@ export type GetV5CryptocurrencyTokenUnlocksAllocationsResponses = {
 };
 
 export type GetV5CryptocurrencyTokenUnlocksAllocationsResponse = GetV5CryptocurrencyTokenUnlocksAllocationsResponses[keyof GetV5CryptocurrencyTokenUnlocksAllocationsResponses];
+
+export type GetV5CryptocurrencyTokenUnlocksEventsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One CoinMarketCap cryptocurrency ID. Example: `30171`. One of `crypto_id`, `crypto_slug` or `symbol` is required, and only one of them can be used per request.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively pass one cryptocurrency slug. Example: `ethena`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively pass one cryptocurrency symbol. Example: `ENA`. If several coins with an unlock schedule share the symbol, the one with the highest market cap is used.
+         */
+        symbol?: string;
+        /**
+         * `upcoming` returns unlocks from now on, soonest first. `past` returns unlocks that already happened, most recent first.
+         */
+        type?: 'upcoming' | 'past';
+        /**
+         * Pass `true` to include small unlocks. By default they are left out.
+         */
+        include_small_unlocks?: boolean;
+        /**
+         * Optionally offset the start (1-based index) of the paginated list of items to return.
+         */
+        start?: number;
+        /**
+         * Optionally specify the number of results to return. Use with `start` to page through the list.
+         */
+        limit?: number;
+        /**
+         * Optionally calculate values in several fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols: up to 120, or up to 3 with `type=past`. Example: `EUR,BTC`. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.
+         */
+        convert?: string;
+        /**
+         * Same as `convert`, but by CoinMarketCap currency ID instead of symbol, with the same limits. Example: `convert_id=2781`. Cannot be used with `convert`. Defaults to `2781` (USD) when both are omitted.
+         */
+        convert_id?: string;
+    };
+    url: '/v5/cryptocurrency/token-unlocks/events';
+};
+
+export type GetV5CryptocurrencyTokenUnlocksEventsErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksEventsError = GetV5CryptocurrencyTokenUnlocksEventsErrors[keyof GetV5CryptocurrencyTokenUnlocksEventsErrors];
+
+export type GetV5CryptocurrencyTokenUnlocksEventsResponses = {
+    /**
+     * Successful
+     */
+    200: TokenUnlockEventsResponseModel;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksEventsResponse = GetV5CryptocurrencyTokenUnlocksEventsResponses[keyof GetV5CryptocurrencyTokenUnlocksEventsResponses];
+
+export type GetV5CryptocurrencyTokenUnlocksScheduleData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One CoinMarketCap cryptocurrency ID. Example: `38616`. One of `crypto_id`, `crypto_slug` or `symbol` is required, and only one of them can be used per request.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively pass one cryptocurrency slug. Example: `coral-finance`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively pass one cryptocurrency symbol. Example: `CORL`. If several coins with an unlock schedule share the symbol, the one with the highest market cap is used.
+         */
+        symbol?: string;
+        /**
+         * Start of the range, inclusive, as ISO 8601 or `YYYY-MM-DD`. Can be in the future. With `interval=1w`, defaults to the first point of the schedule. With `interval=1d`, the default depends on `time_end`, see the description above.
+         */
+        time_start?: string;
+        /**
+         * End of the range, inclusive, as ISO 8601 or `YYYY-MM-DD`. Can be in the future. With `interval=1w`, defaults to the last point of the schedule. With `interval=1d`, the default depends on `time_start`, see the description above.
+         */
+        time_end?: string;
+        /**
+         * Time between points. `1w` returns Mondays, `1d` returns every day.
+         */
+        interval?: '1w' | '1d';
+    };
+    url: '/v5/cryptocurrency/token-unlocks/schedule';
+};
+
+export type GetV5CryptocurrencyTokenUnlocksScheduleErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksScheduleError = GetV5CryptocurrencyTokenUnlocksScheduleErrors[keyof GetV5CryptocurrencyTokenUnlocksScheduleErrors];
+
+export type GetV5CryptocurrencyTokenUnlocksScheduleResponses = {
+    /**
+     * Successful
+     */
+    200: TokenUnlockScheduleResponseModel;
+};
+
+export type GetV5CryptocurrencyTokenUnlocksScheduleResponse = GetV5CryptocurrencyTokenUnlocksScheduleResponses[keyof GetV5CryptocurrencyTokenUnlocksScheduleResponses];
 
 export type GetV1CryptocurrencyMultiplierData = {
     body?: never;
@@ -12765,6 +12283,15 @@ export type GetV1ToolsPostmanErrors = {
 
 export type GetV1ToolsPostmanError = GetV1ToolsPostmanErrors[keyof GetV1ToolsPostmanErrors];
 
+export type GetV1ToolsPostmanResponses = {
+    /**
+     * Successful
+     */
+    200: ToolsPostmanCollectionObject;
+};
+
+export type GetV1ToolsPostmanResponse = GetV1ToolsPostmanResponses[keyof GetV1ToolsPostmanResponses];
+
 export type GetV1ToolsPriceconversionData = {
     body?: never;
     path?: never;
@@ -13041,6 +12568,64 @@ export type GetV1BlockchainStatisticsLatestResponses = {
 };
 
 export type GetV1BlockchainStatisticsLatestResponse = GetV1BlockchainStatisticsLatestResponses[keyof GetV1BlockchainStatisticsLatestResponses];
+
+export type GetV5BlockchainStatisticsLatestData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One or more comma-separated CoinMarketCap IDs of the chains' native coins: `1` (Bitcoin), `2` (Litecoin) and `1027` (Ethereum). One of `crypto_id`, `slug` or `symbol` is required, and only one of them can be used per request.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively pass one or more comma-separated slugs. Example: `bitcoin,litecoin,ethereum`.
+         */
+        slug?: string;
+        /**
+         * Alternatively pass one or more comma-separated symbols. Example: `BTC,LTC,ETH`.
+         */
+        symbol?: string;
+        /**
+         * Pass `true` to skip identifiers that don't exist or aren't supported, and still return the valid ones. When `false`, any such identifier fails the request with `4001`. If every value is invalid, the request still fails with error `4001`.
+         */
+        skip_invalid?: boolean;
+    };
+    url: '/v5/blockchain/statistics/latest';
+};
+
+export type GetV5BlockchainStatisticsLatestErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5BlockchainStatisticsLatestError = GetV5BlockchainStatisticsLatestErrors[keyof GetV5BlockchainStatisticsLatestErrors];
+
+export type GetV5BlockchainStatisticsLatestResponses = {
+    /**
+     * Successful
+     */
+    200: BlockchainStatisticsLatestV5ResponseModel;
+};
+
+export type GetV5BlockchainStatisticsLatestResponse = GetV5BlockchainStatisticsLatestResponses[keyof GetV5BlockchainStatisticsLatestResponses];
 
 export type GetV1CommunityTrendingTokenData = {
     body?: never;
@@ -14111,7 +13696,7 @@ export type GetV5ExchangeDerivativesMarketPairsListLatestData = {
          */
         matched_symbol?: string;
         /**
-         * Optionally calculate market quotes in multiple currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols. Each additional convert option beyond the first requires an additional call credit. A list of supported fiat options can be found [here](/guides/standards-and-conventions). Each conversion is returned in its own `quote` object.
+         * Optionally calculate market quotes in multiple currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols. Each additional convert option beyond the first requires an additional call credit. A list of supported fiat options can be found [here](/guides/standards-and-conventions). Each conversion is returned in its own `quote` object. Cannot be used with `convert_id`. Defaults to USD when both are omitted.
          */
         convert?: string;
         /**
@@ -14209,7 +13794,7 @@ export type GetV5CryptocurrencyDerivativesMarketPairsListLatestData = {
          */
         center_type?: 'all' | 'cex' | 'dex';
         /**
-         * Optionally calculate market quotes in multiple currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols. Each additional convert option beyond the first requires an additional call credit. A list of supported fiat options can be found [here](/guides/standards-and-conventions). Each conversion is returned in its own `quote` object.
+         * Optionally calculate market quotes in multiple currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols. Each additional convert option beyond the first requires an additional call credit. A list of supported fiat options can be found [here](/guides/standards-and-conventions). Each conversion is returned in its own `quote` object. Cannot be used with `convert_id`. Defaults to USD when both are omitted.
          */
         convert?: string;
         /**
@@ -14463,6 +14048,232 @@ export type GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses = {
 };
 
 export type GetV5DerivativesLiquidationsCryptocurrencyListLatestResponse = GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses[keyof GetV5DerivativesLiquidationsCryptocurrencyListLatestResponses];
+
+export type GetV5DerivativesLiquidationsMapCryptocurrencyListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `1,1027`. Cannot be combined with `crypto_slug` or `symbol`.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively filter by comma-separated cryptocurrency slugs. Example: `bitcoin,ethereum`. Cannot be combined with `crypto_id` or `symbol`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively filter by comma-separated cryptocurrency symbols. Example: `BTC,ETH`. If several coins share a symbol, all of them are matched. Cannot be combined with `crypto_id` or `crypto_slug`.
+         */
+        symbol?: string;
+        /**
+         * `exact` (Hyperliquid) or `all`. Both return the same coins, because `exact` is the only method available.
+         */
+        method?: 'exact' | 'all';
+        /**
+         * Pass `true` to skip identifiers that don't exist and still return the valid ones. When `false`, any such identifier fails the request with `4001`. If every value is invalid, the request still fails with error `4001`.
+         */
+        skip_invalid?: boolean;
+        /**
+         * Optionally offset the start (1-based index) of the paginated list of items to return.
+         */
+        start?: number;
+        /**
+         * Optionally specify the number of results to return. Use with `start` to page through the list.
+         */
+        limit?: number;
+    };
+    url: '/v5/derivatives/liquidations-map/cryptocurrency/list';
+};
+
+export type GetV5DerivativesLiquidationsMapCryptocurrencyListErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5DerivativesLiquidationsMapCryptocurrencyListError = GetV5DerivativesLiquidationsMapCryptocurrencyListErrors[keyof GetV5DerivativesLiquidationsMapCryptocurrencyListErrors];
+
+export type GetV5DerivativesLiquidationsMapCryptocurrencyListResponses = {
+    /**
+     * Successful
+     */
+    200: LiquidationMapCryptocurrencyListResponseModel;
+};
+
+export type GetV5DerivativesLiquidationsMapCryptocurrencyListResponse = GetV5DerivativesLiquidationsMapCryptocurrencyListResponses[keyof GetV5DerivativesLiquidationsMapCryptocurrencyListResponses];
+
+export type GetV5DerivativesLiquidationsMapMarketPairsListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency IDs of the base coin. Example: `1,1027`. Cannot be combined with `crypto_slug` or `symbol`.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively filter by comma-separated cryptocurrency slugs of the base coin. Example: `bitcoin,ethereum`. Cannot be combined with `crypto_id` or `symbol`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively filter by comma-separated cryptocurrency symbols of the base coin. Example: `BTC,ETH`. If several coins share a symbol, all of them are matched. Cannot be combined with `crypto_id` or `crypto_slug`.
+         */
+        symbol?: string;
+        /**
+         * Optionally filter by one or more comma-separated CoinMarketCap exchange IDs. Example: `8112`. Cannot be combined with `exchange_slug`.
+         */
+        exchange_id?: string;
+        /**
+         * Alternatively filter by comma-separated exchange slugs. Example: `hyperliquid`. Cannot be combined with `exchange_id`.
+         */
+        exchange_slug?: string;
+        /**
+         * `exact` (Hyperliquid) or `all`. Both return the same markets, because `exact` is the only method available.
+         */
+        method?: 'exact' | 'all';
+        /**
+         * Pass `true` to skip identifiers that don't exist and still return the valid ones. When `false`, any such identifier fails the request with `4001`. If every value is invalid, the request still fails with error `4001`.
+         */
+        skip_invalid?: boolean;
+        /**
+         * Optionally offset the start (1-based index) of the paginated list of items to return.
+         */
+        start?: number;
+        /**
+         * Optionally specify the number of results to return. Use with `start` to page through the list.
+         */
+        limit?: number;
+    };
+    url: '/v5/derivatives/liquidations-map/market-pairs/list';
+};
+
+export type GetV5DerivativesLiquidationsMapMarketPairsListErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5DerivativesLiquidationsMapMarketPairsListError = GetV5DerivativesLiquidationsMapMarketPairsListErrors[keyof GetV5DerivativesLiquidationsMapMarketPairsListErrors];
+
+export type GetV5DerivativesLiquidationsMapMarketPairsListResponses = {
+    /**
+     * Successful
+     */
+    200: LiquidationMapMarketPairsListResponseModel;
+};
+
+export type GetV5DerivativesLiquidationsMapMarketPairsListResponse = GetV5DerivativesLiquidationsMapMarketPairsListResponses[keyof GetV5DerivativesLiquidationsMapMarketPairsListResponses];
+
+export type GetV5DerivativesLiquidationsMapLatestData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One CoinMarketCap cryptocurrency ID. Example: `1`. One of `crypto_id`, `crypto_slug`, `symbol` or `market_id` is required. Cannot be combined with `crypto_slug` or `symbol`.
+         */
+        crypto_id?: string;
+        /**
+         * Alternatively pass one cryptocurrency slug. Example: `bitcoin`.
+         */
+        crypto_slug?: string;
+        /**
+         * Alternatively pass one cryptocurrency symbol. Example: `BTC`. If several coins share the symbol, the one with liquidation levels is used. If more than one of them has levels, the request fails with `4001`: use `crypto_id` instead.
+         */
+        symbol?: string;
+        /**
+         * One market ID from [/v5/derivatives/liquidations-map/market-pairs/list](/pro-api-reference/derivatives#liquidation-map-market-pairs-list). Example: `1351165` (BTC/USDC on Hyperliquid). If you also pass a coin, it must be the market's base coin.
+         */
+        market_id?: string;
+        /**
+         * Pass `exact` (Hyperliquid), the only method available. Required with a coin, not needed with `market_id`.
+         */
+        method?: 'exact';
+        /**
+         * Return the levels whose band midpoint is within this percentage of `mark_price`: a number from 1 to 100, decimals allowed, or `all` for every level. Example: `10` for ±10%.
+         */
+        price_range_percent?: string;
+        /**
+         * Optionally leave out levels whose `amount` is below this value, in the response currency. Example: `100`. Hidden levels still count in `cumulative_amount`, `amount_above_range` and `amount_below_range`.
+         */
+        amount_min?: number;
+        /**
+         * Optionally return prices and amounts in one other fiat or cryptocurrency, by symbol. Example: `EUR`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.
+         */
+        convert?: string;
+        /**
+         * Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example: `convert_id=2781`. Cannot be used with `convert`. Defaults to `2781` (USD) when both are omitted.
+         */
+        convert_id?: string;
+    };
+    url: '/v5/derivatives/liquidations-map/latest';
+};
+
+export type GetV5DerivativesLiquidationsMapLatestErrors = {
+    /**
+     * Bad Request
+     */
+    400: HttpStatus400ErrorObject;
+    /**
+     * Unauthorized
+     */
+    401: HttpStatus401ErrorObject;
+    /**
+     * Forbidden
+     */
+    403: HttpStatus403ErrorObject;
+    /**
+     * Too Many Requests
+     */
+    429: HttpStatus429ErrorObject;
+    /**
+     * Internal Server Error
+     */
+    500: HttpStatus500ErrorObject;
+};
+
+export type GetV5DerivativesLiquidationsMapLatestError = GetV5DerivativesLiquidationsMapLatestErrors[keyof GetV5DerivativesLiquidationsMapLatestErrors];
+
+export type GetV5DerivativesLiquidationsMapLatestResponses = {
+    /**
+     * Successful
+     */
+    200: LiquidationMapLatestResponseModel;
+};
+
+export type GetV5DerivativesLiquidationsMapLatestResponse = GetV5DerivativesLiquidationsMapLatestResponses[keyof GetV5DerivativesLiquidationsMapLatestResponses];
 
 export type GetV5CmcAiCoinsMapData = {
     body?: never;
@@ -15521,60 +15332,6 @@ export type GetSpotPairsLatestResponses = {
 
 export type GetSpotPairsLatestResponse = GetSpotPairsLatestResponses[keyof GetSpotPairsLatestResponses];
 
-export type GetPairsLatestTradeData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * One or more comma-separated contract addresses.
-         */
-        contract_address?: string;
-        /**
-         * One CoinMarketCap cryptocurrency network id.
-         */
-        network_id?: string;
-        /**
-         * Alternatively, one network names in URL friendly shorthand "slug"
-         * format (all lowercase, spaces replaced with hyphens).
-         */
-        network_slug?: string;
-        /**
-         * Default:`""`
-         * Valid values: `"transaction_hash"` `"blockchain_explorer_link"`
-         * Optionally specify a comma-separated list of supplemental data fields to return.
-         */
-        aux?: string;
-        /**
-         * Optionally calculate market quotes in up to 30 currencies at once by passing a comma-separated list of cryptocurrency
-         * or fiat currency IDs. Each additional convert option beyond the first requires an additional call credit. A list of supported fiat options can be found in our API document. Each conversion is returned in its
-         * own "trade" object.
-         */
-        convert_id?: string;
-        /**
-         * Pass true to relax request validation rules. When requesting records on multiple spot pairs an error is returned
-         * if no match is found for 1 or more requested spot pairs. If set to true, invalid lookups will be skipped allowing valid
-         * spot pairs to still be returned.
-         */
-        skip_invalid?: string;
-        /**
-         * Pass true to invert the order of a spot pair. For example, a trading pair is set up as Token B/Token A in the contract and
-         * is commonly referred to as Token A/Token B. Using reverse_order would change the order to reflect the true
-         * Token B/Token A pairing as it exists in the pool.
-         */
-        reverse_order?: string;
-    };
-    url: '/v4/dex/pairs/trade/latest';
-};
-
-export type GetPairsLatestTradeResponses = {
-    /**
-     * OK
-     */
-    200: V4DexPairsTradeLatestResponseModel;
-};
-
-export type GetPairsLatestTradeResponse = GetPairsLatestTradeResponses[keyof GetPairsLatestTradeResponses];
-
 export type GetLatestPairsQuotesData = {
     body?: never;
     path?: never;
@@ -15621,257 +15378,6 @@ export type GetLatestPairsQuotesResponses = {
 };
 
 export type GetLatestPairsQuotesResponse = GetLatestPairsQuotesResponses[keyof GetLatestPairsQuotesResponses];
-
-export type GetPairsLatestOhlcvData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * One or more comma-separated contract addresses.
-         */
-        contract_address?: string;
-        /**
-         * One or more CoinMarketCap cryptocurrency network ids
-         */
-        network_id?: string;
-        /**
-         * Alternatively, one network names in URL friendly shorthand "slug" format (all lowercase, spaces replaced with hyphens).
-         */
-        network_slug?: string;
-        /**
-         * Default:`""`
-         * Valid values: `"pool_created"` `"percent_pooled_base_asset"` `"num_transactions_24h"` `"pool_base_asset"` `"pool_quote_asset"` `"24h_volume_quote_asset"` `"total_supply_quote_asset"` `"total_supply_base_asset"` `"holders"` `"buy_tax"` `"sell_tax"` `"security_scan"` `"24h_no_of_buys"` `"24h_no_of_sells"` `"24h_buy_volume"` `"24h_sell_volume"`
-         * Optionally specify a comma-separated list of supplemental data fields to return.
-         */
-        aux?: string;
-        /**
-         * Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This option is identical to convert outside of ID format. Ex: convert_id=1,2781 would replace convert=BTC,USD in your query. This parameter cannot be used when convert is used.
-         */
-        convert_id?: string;
-        /**
-         * Pass true to relax request validation rules. When requesting records on multiple spot pairs an error is returned if no match is found for 1 or more requested spot pairs. If set to true, invalid lookups will be skipped allowing valid spot pairs to still be returned.
-         */
-        skip_invalid?: string;
-        /**
-         * Pass true to invert the order of a spot pair. For example, a trading pair is set up as Token B/Token A in the contract and is commonly referred to as Token A/Token B. Using reverse_order would change the order to reflect the true Token B/Token A pairing as it exists in the pool.
-         */
-        reverse_order?: string;
-    };
-    url: '/v4/dex/pairs/ohlcv/latest';
-};
-
-export type GetPairsLatestOhlcvResponses = {
-    /**
-     * OK
-     */
-    200: V4DexPairsOhlcvLatestResponseModel;
-};
-
-export type GetPairsLatestOhlcvResponse = GetPairsLatestOhlcvResponses[keyof GetPairsLatestOhlcvResponses];
-
-export type GetPairsHistoricalOhlcvData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * One contract address. Example:"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640".
-         * If network/dex/base asset/quote asset information is passed, contract address cannot be passed.
-         * Note: contract_address is case sensitive for all non-EVM chains and not case sensitive for all EVM chains. EVM chains contract address addresses begin with 0x, and are followed by 40 alphanumeric characters(numerals and letters)
-         */
-        contract_address?: string;
-        /**
-         * One or more CoinMarketCap cryptocurrency network ids
-         */
-        network_id?: string;
-        /**
-         * Alternatively, one network names in URL friendly shorthand "slug" format (all lowercase, spaces replaced with hyphens).
-         */
-        network_slug?: string;
-        /**
-         * Default:`"daily"`
-         * Valid values: `"daily"` `"hourly"` `"1m"` `"5m"` `"15m"` `"4h"`
-         * Time period to return OHLCV data for. If hourly, the open will be 01:00 and the close will be 01:59. If daily, the open will be 00:00:00 for the day and close will be 23:59:99 for the same day. See the main endpoint description for details.
-         */
-        time_period?: string;
-        /**
-         * Timestamp (Unix or ISO 8601) to start returning OHLCV time periods for. Only the date portion of the timestamp
-         * is used for daily OHLCV so it's recommended to send an ISO date format like "2018-09-19" without time.
-         */
-        time_start?: string;
-        /**
-         * Timestamp (Unix or ISO 8601) to stop returning OHLCV time periods for (inclusive). Optional, if not passed we'll default
-         * to the current time. Only the date portion of the timestamp is used for daily OHLCV so it's recommended to send an
-         * ISO date format like "2018-09-19" without time.
-         */
-        time_end?: string;
-        /**
-         * Optionally limit the number of time periods to return results for. The default is 10 items. The current query
-         * limit is 500 items.
-         */
-        count?: string;
-        /**
-         * Default:`"daily"`
-         * Valid values: `"1m"` `"5m"` `"15m"` `"30m"` `"1h"` `"4h"` `"8h"` `"12h"` `"daily"` `"weekly"` `"monthly"`
-         * Optionally adjust the interval that "time_period" is sampled. For example with interval=monthly&time_period=daily you will see a daily OHLCV record for January, February, March and so on. See main endpoint description for available options.
-         */
-        interval?: string;
-        /**
-         * Default:`""`
-         * Valid values: `"pool_created"` `"percent_pooled_base_asset"` `"num_transactions_24h"` `"pool_base_asset"` `"pool_quote_asset"` `"24h_volume_quote_asset"` `"total_supply_quote_asset"` `"total_supply_base_asset"` `"holders"` `"buy_tax"` `"sell_tax"` `"security_scan"` `"24h_no_of_buys"` `"24h_no_of_sells"` `"24h_buy_volume"` `"24h_sell_volume"`
-         * Optionally specify a comma-separated list of supplemental data fields to return.
-         */
-        aux?: string;
-        /**
-         * Optionally calculate market quotes by CoinMarketCap ID instead of symbol. This option is identical to convert outside of ID format. Ex: convert_id=1,2781 would replace convert=BTC,USD in your query. This parameter cannot be used when convert is used.
-         */
-        convert_id?: string;
-        /**
-         * Pass true to relax request validation rules. When requesting records on multiple spot pairs an error is returned if no match is found for 1 or more requested spot pairs. If set to true, invalid lookups will be skipped allowing valid spot pairs to still be returned.
-         */
-        skip_invalid?: string;
-        /**
-         * Pass true to invert the order of a spot pair. For example, a trading pair is set up as Token B/Token A in the contract and is commonly referred to as Token A/Token B. Using reverse_order would change the order to reflect the true Token B/Token A pairing as it exists in the pool.
-         */
-        reverse_order?: string;
-    };
-    url: '/v4/dex/pairs/ohlcv/historical';
-};
-
-export type GetPairsHistoricalOhlcvResponses = {
-    /**
-     * OK
-     */
-    200: V4DexPairsOhlcvHistoricalResponseModel;
-};
-
-export type GetPairsHistoricalOhlcvResponse = GetPairsHistoricalOhlcvResponses[keyof GetPairsHistoricalOhlcvResponses];
-
-export type GetNetworksData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Optionally offset the start (1-based index) of the paginated list of items to return.
-         */
-        start?: string;
-        /**
-         * Optionally specify the number of results to return. Use this parameter and the
-         * "start" parameter to determine your own pagination size.
-         */
-        limit?: string;
-        /**
-         * Default:`"id"`
-         * Valid values: `"id"` `"name"`
-         * What field to sort the list of networks by.
-         */
-        sort?: string;
-        /**
-         * Default:`"desc"`
-         * Valid values: `"desc"` `"asc"`
-         * The direction in which to order networks against the specified sort.
-         */
-        sort_dir?: string;
-        /**
-         * Default:`""`
-         * Valid values: `"alternativeName"` `"cryptocurrencyId"` `"cryptocurrenySlug"` `"wrappedTokenId"` `"wrappedTokenSlug"` `"tokenExplorerUrl"` `"poolExplorerUrl"` `"transactionHashUrl"`
-         * Optionally specify a comma-separated list of supplemental data fields to return.
-         */
-        aux?: string;
-    };
-    url: '/v4/dex/networks/list';
-};
-
-export type GetNetworksResponses = {
-    /**
-     * OK
-     */
-    200: V4DexNetworksListResponseModel;
-};
-
-export type GetNetworksResponse = GetNetworksResponses[keyof GetNetworksResponses];
-
-export type GetLatestListingsData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Optionally offset the start (1-based index) of the paginated list of items to return.
-         */
-        start?: string;
-        /**
-         * Optionally specify the number of results to return. Use this parameter and the
-         * "start" parameter to determine your own pagination size.
-         */
-        limit?: string;
-        /**
-         * Default:`"volume_24h"`
-         * Valid values: `"name"` `"volume_24h"` `"market_share"` `"num_markets"`
-         * What field to sort the list of exchanges by.
-         */
-        sort?: string;
-        /**
-         * Default:`"desc"`
-         * Valid values: `"desc"` `"asc"`
-         * The direction in which to order exchanges against the specified sort.
-         */
-        sort_dir?: string;
-        /**
-         * Default:`"all"`
-         * Valid values: `"all"` `"orderbook"` `"swap"` `"aggregator"`
-         * The category for this exchange.
-         */
-        type?: string;
-        /**
-         * Default:`""`
-         * Valid values: `"date_launched"`
-         * Optionally specify a comma-separated list of supplemental data fields to return.
-         */
-        aux?: string;
-        /**
-         * Optionally calculate market quotes in up to 30 currencies at once by passing a comma-separated list of cryptocurrency
-         * or fiat currency IDs. Each additional convert option beyond the first requires an additional call credit. A list of
-         * supported fiat options can be found in our API document. Each conversion is returned in its own "quote" object.
-         */
-        convert_id?: string;
-    };
-    url: '/v4/dex/listings/quotes';
-};
-
-export type GetLatestListingsResponses = {
-    /**
-     * OK
-     */
-    200: V4DexListingsQuotesResponseModel;
-};
-
-export type GetLatestListingsResponse = GetLatestListingsResponses[keyof GetLatestListingsResponses];
-
-export type GetListingsInfoData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * One or more comma-separated CoinMarketCap cryptocurrency exchange ids.
-         */
-        id?: string;
-        /**
-         * Default:`""`
-         * Valid values: `"urls"` `"logo"` `"description"` `"date_launched"` `"notice"`
-         * Optionally specify a comma-separated list of supplemental data fields to return.
-         */
-        aux?: string;
-    };
-    url: '/v4/dex/listings/info';
-};
-
-export type GetListingsInfoResponses = {
-    /**
-     * OK
-     */
-    200: V4DexListingsInfoResponseModel;
-};
-
-export type GetListingsInfoResponse = GetListingsInfoResponses[keyof GetListingsInfoResponses];
 
 export type GetKlinePointsData = {
     body?: never;
